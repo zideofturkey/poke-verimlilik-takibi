@@ -1,5 +1,5 @@
 {
-  "uretim_zamani": "2026-11-29T00:55:26.637640+03:00",
+  "uretim_zamani": "2026-11-29T00:57:11.105599+03:00",
   "heroStats": {
     "haftaTamamlamaYuzdesi": 54
   },
@@ -1227,7 +1227,7 @@
     },
     {
       "isim": "Sabah telefonsuzluğu",
-      "oran": 40
+      "oran": 38
     },
     {
       "isim": "Gece telefonsuzluğu",
@@ -2462,17 +2462,38 @@
   "workflowGecmisi": [
     {
       "ad": "Panel",
+      "zaman": "2026-11-28T21:56:55Z",
+      "durum": "warn",
+      "runId": "46194146191",
+      "sureSn": 4
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-11-28T21:56:42Z",
+      "durum": "warn",
+      "runId": "46194128867",
+      "sureSn": 2
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-11-28T21:56:31Z",
+      "durum": "ok",
+      "runId": "46194115109",
+      "sureSn": 28
+    },
+    {
+      "ad": "Panel",
       "zaman": "2026-11-28T21:55:02Z",
       "durum": "warn",
       "runId": "46193993054",
-      "sureSn": 2
+      "sureSn": 64
     },
     {
       "ad": "Panel",
       "zaman": "2026-11-28T21:54:54Z",
-      "durum": "warn",
+      "durum": "ok",
       "runId": "46193982190",
-      "sureSn": 8
+      "sureSn": 55
     },
     {
       "ad": "Webhook",
@@ -2543,27 +2564,6 @@
       "durum": "ok",
       "runId": "46177649814",
       "sureSn": 26
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-11-28T18:01:06Z",
-      "durum": "ok",
-      "runId": "46173544286",
-      "sureSn": 51
-    },
-    {
-      "ad": "Gönder",
-      "zaman": "2026-11-28T18:00:46Z",
-      "durum": "ok",
-      "runId": "46173508537",
-      "sureSn": 22
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-11-28T14:01:00Z",
-      "durum": "ok",
-      "runId": "46152466596",
-      "sureSn": 38
     }
   ],
   "workflowTurOzet": [
@@ -2571,13 +2571,13 @@
       "ad": "Panel",
       "toplam": 17,
       "oran": 82,
-      "ortSureSn": 35
+      "ortSureSn": 40
     },
     {
       "ad": "Webhook",
       "toplam": 13,
-      "oran": 69,
-      "ortSureSn": 65
+      "oran": 62,
+      "ortSureSn": 63
     },
     {
       "ad": "Aforizma",
