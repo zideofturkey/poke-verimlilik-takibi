@@ -1,5 +1,5 @@
 {
-  "uretim_zamani": "2026-11-29T00:58:31.922366+03:00",
+  "uretim_zamani": "2026-11-29T02:12:54.153741+03:00",
   "heroStats": {
     "haftaTamamlamaYuzdesi": 60
   },
@@ -1573,7 +1573,7 @@
         },
         {
           "metin": "OtoHemen yeni kurulumları test etme",
-          "durum": "Bekliyor"
+          "durum": "Yapıldı"
         }
       ]
     },
@@ -2461,18 +2461,39 @@
   ],
   "workflowGecmisi": [
     {
+      "ad": "Panel",
+      "zaman": "2026-11-28T23:12:39Z",
+      "durum": "warn",
+      "runId": "46200478687",
+      "sureSn": 3
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-11-28T23:12:13Z",
+      "durum": "ok",
+      "runId": "46200441254",
+      "sureSn": 30
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-11-28T21:58:56Z",
+      "durum": "warn",
+      "runId": "46194300377",
+      "sureSn": 16
+    },
+    {
       "ad": "Webhook",
       "zaman": "2026-11-28T21:58:21Z",
-      "durum": "warn",
+      "durum": "ok",
       "runId": "46194256387",
-      "sureSn": 3
+      "sureSn": 41
     },
     {
       "ad": "Panel",
       "zaman": "2026-11-28T21:57:53Z",
-      "durum": "warn",
+      "durum": "ok",
       "runId": "46194221772",
-      "sureSn": 24
+      "sureSn": 61
     },
     {
       "ad": "Panel",
@@ -2543,41 +2564,20 @@
       "durum": "ok",
       "runId": "46194128867",
       "sureSn": 34
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-11-28T21:56:31Z",
-      "durum": "ok",
-      "runId": "46194115109",
-      "sureSn": 28
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-11-28T21:55:02Z",
-      "durum": "warn",
-      "runId": "46193993054",
-      "sureSn": 64
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-11-28T21:54:54Z",
-      "durum": "ok",
-      "runId": "46193982190",
-      "sureSn": 55
     }
   ],
   "workflowTurOzet": [
     {
-      "ad": "Webhook",
-      "toplam": 16,
-      "oran": 75,
-      "ortSureSn": 58
+      "ad": "Panel",
+      "toplam": 18,
+      "oran": 67,
+      "ortSureSn": 36
     },
     {
-      "ad": "Panel",
-      "toplam": 17,
-      "oran": 71,
-      "ortSureSn": 37
+      "ad": "Webhook",
+      "toplam": 15,
+      "oran": 80,
+      "ortSureSn": 36
     },
     {
       "ad": "Aforizma",
