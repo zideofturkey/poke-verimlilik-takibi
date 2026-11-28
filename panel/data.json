@@ -1,36 +1,9 @@
 {
-  "uretim_zamani": "2026-11-28T23:46:17.506794+03:00",
+  "uretim_zamani": "2026-11-29T00:54:40.339226+03:00",
   "heroStats": {
-    "haftaTamamlamaYuzdesi": 66
+    "haftaTamamlamaYuzdesi": 51
   },
   "heatmap": [
-    {
-      "tarih": "15 October 2026",
-      "tarih_iso": "2026-10-15",
-      "level": 4,
-      "rutinler": [
-        {
-          "isim": "Fransızca çalışma",
-          "durum": "Yapıldı"
-        },
-        {
-          "isim": "Sabah telefonsuzluğu",
-          "durum": "Yapılmadı"
-        },
-        {
-          "isim": "Gece telefonsuzluğu",
-          "durum": "Yapıldı"
-        },
-        {
-          "isim": "Verimli video izleme",
-          "durum": "Yapıldı"
-        },
-        {
-          "isim": "Mewing",
-          "durum": "Yapıldı"
-        }
-      ]
-    },
     {
       "tarih": "16 October 2026",
       "tarih_iso": "2026-10-16",
@@ -1218,6 +1191,33 @@
           "durum": null
         }
       ]
+    },
+    {
+      "tarih": "29 November 2026",
+      "tarih_iso": "2026-11-29",
+      "level": 0,
+      "rutinler": [
+        {
+          "isim": "Fransızca çalışma",
+          "durum": null
+        },
+        {
+          "isim": "Sabah telefonsuzluğu",
+          "durum": null
+        },
+        {
+          "isim": "Gece telefonsuzluğu",
+          "durum": null
+        },
+        {
+          "isim": "Verimli video izleme",
+          "durum": null
+        },
+        {
+          "isim": "Mewing",
+          "durum": null
+        }
+      ]
     }
   ],
   "rutinOranlari": [
@@ -1569,7 +1569,7 @@
         },
         {
           "metin": "DoğruSpot nihai tabela ve Sultangazi yazısı & Hizmet sayfaları",
-          "durum": "Bekliyor"
+          "durum": "Yapılmadı"
         },
         {
           "metin": "OtoHemen yeni kurulumları test etme",
@@ -2461,11 +2461,46 @@
   ],
   "workflowGecmisi": [
     {
+      "ad": "Webhook",
+      "zaman": "2026-11-28T21:54:35Z",
+      "durum": "warn",
+      "runId": "46193957690",
+      "sureSn": 3
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-11-28T21:54:25Z",
+      "durum": "warn",
+      "runId": "46193945064",
+      "sureSn": 4
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-11-28T21:54:20Z",
+      "durum": "warn",
+      "runId": "46193937966",
+      "sureSn": 3
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-11-28T21:54:16Z",
+      "durum": "warn",
+      "runId": "46193933394",
+      "sureSn": 4
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-11-28T21:54:00Z",
+      "durum": "ok",
+      "runId": "46193909882",
+      "sureSn": 29
+    },
+    {
       "ad": "Panel",
       "zaman": "2026-11-28T20:46:01Z",
-      "durum": "warn",
+      "durum": "ok",
       "runId": "46188100689",
-      "sureSn": 2
+      "sureSn": 42
     },
     {
       "ad": "Aforizma",
@@ -2529,44 +2564,15 @@
       "durum": "ok",
       "runId": "46146197865",
       "sureSn": 45
-    },
-    {
-      "ad": "Aforizma",
-      "zaman": "2026-11-28T11:00:10Z",
-      "durum": "ok",
-      "runId": "46137768833",
-      "sureSn": 14
-    },
-    {
-      "ad": "Dinle",
-      "zaman": "2026-11-28T10:06:12Z",
-      "durum": "ok",
-      "runId": "46133558834",
-      "sureSn": 34
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-11-28T10:01:04Z",
-      "durum": "ok",
-      "runId": "46133143876",
-      "sureSn": 43
-    },
-    {
-      "ad": "Gönder",
-      "zaman": "2026-11-28T10:00:47Z",
-      "durum": "ok",
-      "runId": "46133116537",
-      "sureSn": 21
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-11-28T08:49:47Z",
-      "durum": "ok",
-      "runId": "46127617523",
-      "sureSn": 43
     }
   ],
   "workflowTurOzet": [
+    {
+      "ad": "Webhook",
+      "toplam": 12,
+      "oran": 67,
+      "ortSureSn": 57
+    },
     {
       "ad": "Panel",
       "toplam": 18,
@@ -2590,12 +2596,6 @@
       "toplam": 4,
       "oran": 100,
       "ortSureSn": 20
-    },
-    {
-      "ad": "Webhook",
-      "toplam": 12,
-      "oran": 92,
-      "ortSureSn": 65
     }
   ],
   "kocKararlari": [],
