@@ -1,5 +1,5 @@
 {
-  "uretim_zamani": "2026-11-29T13:01:19.312242+03:00",
+  "uretim_zamani": "2026-11-29T17:01:20.214218+03:00",
   "heroStats": {
     "haftaTamamlamaYuzdesi": 60
   },
@@ -2458,10 +2458,24 @@
   "workflowGecmisi": [
     {
       "ad": "Panel",
-      "zaman": "2026-11-29T10:01:01Z",
+      "zaman": "2026-11-29T14:01:03Z",
       "durum": "warn",
+      "runId": "46270495577",
+      "sureSn": 4
+    },
+    {
+      "ad": "Gönder",
+      "zaman": "2026-11-29T14:00:46Z",
+      "durum": "ok",
+      "runId": "46270467019",
+      "sureSn": 21
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-11-29T10:01:01Z",
+      "durum": "ok",
       "runId": "46250200746",
-      "sureSn": 3
+      "sureSn": 40
     },
     {
       "ad": "Gönder",
@@ -2546,40 +2560,26 @@
       "durum": "ok",
       "runId": "46231568329",
       "sureSn": 23
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-11-29T01:53:57Z",
-      "durum": "ok",
-      "runId": "46213268802",
-      "sureSn": 41
-    },
-    {
-      "ad": "Dinle",
-      "zaman": "2026-11-29T00:22:46Z",
-      "durum": "ok",
-      "runId": "46206094698",
-      "sureSn": 30
     }
   ],
   "workflowTurOzet": [
     {
       "ad": "Panel",
-      "toplam": 18,
-      "oran": 67,
+      "toplam": 19,
+      "oran": 68,
       "ortSureSn": 35
     },
     {
       "ad": "Gönder",
-      "toplam": 3,
+      "toplam": 4,
       "oran": 100,
       "ortSureSn": 22
     },
     {
       "ad": "Webhook",
-      "toplam": 15,
-      "oran": 80,
-      "ortSureSn": 59
+      "toplam": 13,
+      "oran": 85,
+      "ortSureSn": 61
     },
     {
       "ad": "Dinle",
