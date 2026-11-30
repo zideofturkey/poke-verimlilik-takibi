@@ -1,5 +1,5 @@
 {
-  "uretim_zamani": "2026-11-30T13:20:01.801227+03:00",
+  "uretim_zamani": "2026-11-30T17:01:29.226806+03:00",
   "heroStats": {
     "haftaTamamlamaYuzdesi": 63
   },
@@ -2449,10 +2449,31 @@
   "workflowGecmisi": [
     {
       "ad": "Panel",
-      "zaman": "2026-11-30T10:19:44Z",
+      "zaman": "2026-11-30T14:01:05Z",
       "durum": "warn",
-      "runId": "46398950738",
+      "runId": "46434332314",
       "sureSn": 4
+    },
+    {
+      "ad": "Gönder",
+      "zaman": "2026-11-30T14:00:46Z",
+      "durum": "ok",
+      "runId": "46434272094",
+      "sureSn": 23
+    },
+    {
+      "ad": "Temizle",
+      "zaman": "2026-11-30T13:01:48Z",
+      "durum": "ok",
+      "runId": "46424284229",
+      "sureSn": 20
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-11-30T10:19:44Z",
+      "durum": "ok",
+      "runId": "46398950738",
+      "sureSn": 43
     },
     {
       "ad": "Panel",
@@ -2530,47 +2551,32 @@
       "durum": "ok",
       "runId": "46363378711",
       "sureSn": 25
-    },
-    {
-      "ad": "Aforizma",
-      "zaman": "2026-11-30T03:49:10Z",
-      "durum": "ok",
-      "runId": "46349409353",
-      "sureSn": 14
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-11-30T01:08:45Z",
-      "durum": "ok",
-      "runId": "46333090008",
-      "sureSn": 42
-    },
-    {
-      "ad": "Dinle",
-      "zaman": "2026-11-29T23:55:05Z",
-      "durum": "ok",
-      "runId": "46325871711",
-      "sureSn": 26
     }
   ],
   "workflowTurOzet": [
     {
       "ad": "Panel",
-      "toplam": 19,
-      "oran": 47,
-      "ortSureSn": 30
+      "toplam": 18,
+      "oran": 44,
+      "ortSureSn": 29
     },
     {
       "ad": "Gönder",
-      "toplam": 2,
+      "toplam": 3,
       "oran": 100,
-      "ortSureSn": 22
+      "ortSureSn": 23
+    },
+    {
+      "ad": "Temizle",
+      "toplam": 1,
+      "oran": 100,
+      "ortSureSn": 20
     },
     {
       "ad": "Webhook",
-      "toplam": 14,
-      "oran": 93,
-      "ortSureSn": 54
+      "toplam": 13,
+      "oran": 92,
+      "ortSureSn": 55
     },
     {
       "ad": "Dinle",
