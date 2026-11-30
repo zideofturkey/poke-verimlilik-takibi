@@ -1,5 +1,5 @@
 {
-  "uretim_zamani": "2026-11-30T13:02:07.024087+03:00",
+  "uretim_zamani": "2026-11-30T13:20:01.801227+03:00",
   "heroStats": {
     "haftaTamamlamaYuzdesi": 63
   },
@@ -1535,6 +1535,36 @@
   ],
   "gunlukGorevGecmisi": [
     {
+      "tarih": "30 November",
+      "gunAdi": "Pazartesi",
+      "gorevler": [
+        {
+          "metin": "10.30 okulu",
+          "durum": "Bekliyor"
+        },
+        {
+          "metin": "Doğru Spot kontrolleri ve rutin işler",
+          "durum": "Bekliyor"
+        },
+        {
+          "metin": "OtoHemen kontrolleri ve rutin işler",
+          "durum": "Bekliyor"
+        },
+        {
+          "metin": "Az randevuna eşlik etme",
+          "durum": "Bekliyor"
+        },
+        {
+          "metin": "Kitaplı kahve",
+          "durum": "Bekliyor"
+        },
+        {
+          "metin": "Bazı fitcheck problemlerini düzeltme",
+          "durum": "Bekliyor"
+        }
+      ]
+    },
+    {
       "tarih": "29 November",
       "gunAdi": "Pazar",
       "gorevler": [
@@ -2295,28 +2325,6 @@
           "durum": "Yapıldı"
         }
       ]
-    },
-    {
-      "tarih": "13 October",
-      "gunAdi": "Salı",
-      "gorevler": [
-        {
-          "metin": "14.00 Lojistik Sunumu",
-          "durum": "Yapıldı"
-        },
-        {
-          "metin": "Müsaitlik durumunda okul sonrası sevi görüşmesi",
-          "durum": "Yapıldı"
-        },
-        {
-          "metin": "Seminer için konu belirleme",
-          "durum": "Yapıldı"
-        },
-        {
-          "metin": "Kitap okuma",
-          "durum": "Yapıldı"
-        }
-      ]
     }
   ],
   "haftalikHedefGecmisi": [
@@ -2441,10 +2449,17 @@
   "workflowGecmisi": [
     {
       "ad": "Panel",
-      "zaman": "2026-11-30T10:01:44Z",
+      "zaman": "2026-11-30T10:19:44Z",
       "durum": "warn",
-      "runId": "46396087963",
+      "runId": "46398950738",
       "sureSn": 4
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-11-30T10:01:44Z",
+      "durum": "ok",
+      "runId": "46396087963",
+      "sureSn": 47
     },
     {
       "ad": "Panel",
@@ -2536,25 +2551,18 @@
       "durum": "ok",
       "runId": "46325871711",
       "sureSn": 26
-    },
-    {
-      "ad": "Analiz",
-      "zaman": "2026-11-29T23:24:55Z",
-      "durum": "ok",
-      "runId": "46323192343",
-      "sureSn": 543
     }
   ],
   "workflowTurOzet": [
     {
       "ad": "Panel",
-      "toplam": 18,
-      "oran": 44,
-      "ortSureSn": 29
+      "toplam": 19,
+      "oran": 47,
+      "ortSureSn": 30
     },
     {
       "ad": "Gönder",
-      "toplam": 3,
+      "toplam": 2,
       "oran": 100,
       "ortSureSn": 22
     },
