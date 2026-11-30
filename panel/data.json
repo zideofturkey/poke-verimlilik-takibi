@@ -1,5 +1,5 @@
 {
-  "uretim_zamani": "2026-11-30T17:01:29.226806+03:00",
+  "uretim_zamani": "2026-11-30T21:01:31.718471+03:00",
   "heroStats": {
     "haftaTamamlamaYuzdesi": 63
   },
@@ -2449,10 +2449,31 @@
   "workflowGecmisi": [
     {
       "ad": "Panel",
-      "zaman": "2026-11-30T14:01:05Z",
+      "zaman": "2026-11-30T18:01:12Z",
       "durum": "warn",
-      "runId": "46434332314",
+      "runId": "46479681877",
       "sureSn": 4
+    },
+    {
+      "ad": "Gönder",
+      "zaman": "2026-11-30T18:00:46Z",
+      "durum": "ok",
+      "runId": "46479599225",
+      "sureSn": 30
+    },
+    {
+      "ad": "Aforizma",
+      "zaman": "2026-11-30T14:40:27Z",
+      "durum": "ok",
+      "runId": "46441583877",
+      "sureSn": 15
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-11-30T14:01:05Z",
+      "durum": "ok",
+      "runId": "46434332314",
+      "sureSn": 51
     },
     {
       "ad": "Gönder",
@@ -2530,41 +2551,26 @@
       "durum": "ok",
       "runId": "46394921979",
       "sureSn": 52
-    },
-    {
-      "ad": "Dinle",
-      "zaman": "2026-11-30T07:47:41Z",
-      "durum": "ok",
-      "runId": "46376467750",
-      "sureSn": 29
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-11-30T06:01:06Z",
-      "durum": "ok",
-      "runId": "46363421308",
-      "sureSn": 44
-    },
-    {
-      "ad": "Gönder",
-      "zaman": "2026-11-30T06:00:46Z",
-      "durum": "ok",
-      "runId": "46363378711",
-      "sureSn": 25
     }
   ],
   "workflowTurOzet": [
     {
       "ad": "Panel",
-      "toplam": 18,
-      "oran": 44,
-      "ortSureSn": 29
+      "toplam": 19,
+      "oran": 47,
+      "ortSureSn": 31
     },
     {
       "ad": "Gönder",
+      "toplam": 4,
+      "oran": 100,
+      "ortSureSn": 24
+    },
+    {
+      "ad": "Aforizma",
       "toplam": 3,
       "oran": 100,
-      "ortSureSn": 23
+      "ortSureSn": 15
     },
     {
       "ad": "Temizle",
@@ -2574,21 +2580,15 @@
     },
     {
       "ad": "Webhook",
-      "toplam": 13,
-      "oran": 92,
-      "ortSureSn": 55
+      "toplam": 10,
+      "oran": 100,
+      "ortSureSn": 61
     },
     {
       "ad": "Dinle",
       "toplam": 2,
       "oran": 100,
       "ortSureSn": 28
-    },
-    {
-      "ad": "Aforizma",
-      "toplam": 2,
-      "oran": 100,
-      "ortSureSn": 16
     },
     {
       "ad": "Analiz",
