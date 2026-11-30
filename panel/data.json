@@ -1,5 +1,5 @@
 {
-  "uretim_zamani": "2026-11-30T21:53:07.454935+03:00",
+  "uretim_zamani": "2026-11-30T21:54:47.275354+03:00",
   "heroStats": {
     "haftaTamamlamaYuzdesi": 69
   },
@@ -1540,7 +1540,7 @@
       "gorevler": [
         {
           "metin": "10.30 okulu",
-          "durum": "Bekliyor"
+          "durum": "Yapıldı"
         },
         {
           "metin": "Doğru Spot kontrolleri ve rutin işler",
@@ -2453,10 +2453,31 @@
   "workflowGecmisi": [
     {
       "ad": "Panel",
-      "zaman": "2026-11-30T18:52:49Z",
+      "zaman": "2026-11-30T18:54:28Z",
       "durum": "warn",
-      "runId": "46489112168",
+      "runId": "46489403739",
       "sureSn": 4
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-11-30T18:54:09Z",
+      "durum": "warn",
+      "runId": "46489343947",
+      "sureSn": 3
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-11-30T18:53:43Z",
+      "durum": "ok",
+      "runId": "46489271127",
+      "sureSn": 51
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-11-30T18:52:49Z",
+      "durum": "ok",
+      "runId": "46489112168",
+      "sureSn": 46
     },
     {
       "ad": "Webhook",
@@ -2534,41 +2555,20 @@
       "durum": "ok",
       "runId": "46434332314",
       "sureSn": 51
-    },
-    {
-      "ad": "Gönder",
-      "zaman": "2026-11-30T14:00:46Z",
-      "durum": "ok",
-      "runId": "46434272094",
-      "sureSn": 23
-    },
-    {
-      "ad": "Temizle",
-      "zaman": "2026-11-30T13:01:48Z",
-      "durum": "ok",
-      "runId": "46424284229",
-      "sureSn": 20
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-11-30T10:19:44Z",
-      "durum": "ok",
-      "runId": "46398950738",
-      "sureSn": 43
     }
   ],
   "workflowTurOzet": [
     {
       "ad": "Panel",
-      "toplam": 18,
-      "oran": 61,
-      "ortSureSn": 35
+      "toplam": 19,
+      "oran": 63,
+      "ortSureSn": 36
     },
     {
       "ad": "Webhook",
-      "toplam": 11,
-      "oran": 100,
-      "ortSureSn": 76
+      "toplam": 10,
+      "oran": 90,
+      "ortSureSn": 79
     },
     {
       "ad": "Gönder",
