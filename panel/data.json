@@ -1,5 +1,5 @@
 {
-  "uretim_zamani": "2026-11-30T12:55:27.902184+03:00",
+  "uretim_zamani": "2026-11-30T12:56:38.456407+03:00",
   "heroStats": {
     "haftaTamamlamaYuzdesi": 63
   },
@@ -1499,7 +1499,7 @@
         },
         {
           "isim": "Making Music",
-          "durum": "Bekliyor"
+          "durum": "Yapılmadı"
         },
         {
           "isim": "Haftada 3 gün spor",
@@ -2441,10 +2441,24 @@
   "workflowGecmisi": [
     {
       "ad": "Panel",
-      "zaman": "2026-11-30T09:55:02Z",
+      "zaman": "2026-11-30T09:56:12Z",
       "durum": "warn",
-      "runId": "46395040207",
+      "runId": "46395222964",
       "sureSn": 5
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-11-30T09:55:46Z",
+      "durum": "ok",
+      "runId": "46395157781",
+      "sureSn": 31
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-11-30T09:55:02Z",
+      "durum": "ok",
+      "runId": "46395040207",
+      "sureSn": 59
     },
     {
       "ad": "Webhook",
@@ -2529,40 +2543,26 @@
       "durum": "warn",
       "runId": "46310777092",
       "sureSn": 5
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-11-29T21:11:51Z",
-      "durum": "warn",
-      "runId": "46310770949",
-      "sureSn": 5
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-11-29T21:11:49Z",
-      "durum": "warn",
-      "runId": "46310769251",
-      "sureSn": 15
     }
   ],
   "workflowTurOzet": [
     {
       "ad": "Panel",
-      "toplam": 17,
-      "oran": 41,
-      "ortSureSn": 28
+      "toplam": 18,
+      "oran": 44,
+      "ortSureSn": 30
     },
     {
       "ad": "Webhook",
-      "toplam": 14,
+      "toplam": 15,
       "oran": 93,
       "ortSureSn": 37
     },
     {
       "ad": "Dinle",
-      "toplam": 3,
+      "toplam": 2,
       "oran": 100,
-      "ortSureSn": 27
+      "ortSureSn": 28
     },
     {
       "ad": "Gönder",
@@ -2572,7 +2572,7 @@
     },
     {
       "ad": "Aforizma",
-      "toplam": 3,
+      "toplam": 2,
       "oran": 100,
       "ortSureSn": 16
     },
