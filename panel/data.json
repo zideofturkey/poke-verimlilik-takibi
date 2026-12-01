@@ -1,5 +1,5 @@
 {
-  "uretim_zamani": "2026-12-01T13:01:19.917938+03:00",
+  "uretim_zamani": "2026-12-01T17:01:28.710060+03:00",
   "heroStats": {
     "haftaTamamlamaYuzdesi": 66
   },
@@ -2457,10 +2457,31 @@
   "workflowGecmisi": [
     {
       "ad": "Panel",
-      "zaman": "2026-12-01T10:01:03Z",
+      "zaman": "2026-12-01T14:01:10Z",
       "durum": "warn",
+      "runId": "46662632778",
+      "sureSn": 4
+    },
+    {
+      "ad": "Gönder",
+      "zaman": "2026-12-01T14:00:46Z",
+      "durum": "ok",
+      "runId": "46662555756",
+      "sureSn": 28
+    },
+    {
+      "ad": "Dinle",
+      "zaman": "2026-12-01T10:35:29Z",
+      "durum": "ok",
+      "runId": "46628105039",
+      "sureSn": 27
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-01T10:01:03Z",
+      "durum": "ok",
       "runId": "46622326151",
-      "sureSn": 5
+      "sureSn": 40
     },
     {
       "ad": "Gönder",
@@ -2538,27 +2559,6 @@
       "durum": "warn",
       "runId": "46513116605",
       "sureSn": 24
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-11-30T21:05:42Z",
-      "durum": "ok",
-      "runId": "46513037244",
-      "sureSn": 38
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-11-30T21:05:41Z",
-      "durum": "ok",
-      "runId": "46513032408",
-      "sureSn": 31
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-11-30T21:05:40Z",
-      "durum": "ok",
-      "runId": "46513029901",
-      "sureSn": 39
     }
   ],
   "workflowTurOzet": [
@@ -2572,7 +2572,13 @@
       "ad": "Gönder",
       "toplam": 5,
       "oran": 100,
-      "ortSureSn": 23
+      "ortSureSn": 24
+    },
+    {
+      "ad": "Dinle",
+      "toplam": 2,
+      "oran": 100,
+      "ortSureSn": 30
     },
     {
       "ad": "Aforizma",
@@ -2582,15 +2588,9 @@
     },
     {
       "ad": "Webhook",
-      "toplam": 12,
+      "toplam": 11,
       "oran": 100,
-      "ortSureSn": 129
-    },
-    {
-      "ad": "Dinle",
-      "toplam": 1,
-      "oran": 100,
-      "ortSureSn": 32
+      "ortSureSn": 116
     },
     {
       "ad": "Temizle",
