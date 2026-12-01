@@ -1,5 +1,5 @@
 {
-  "uretim_zamani": "2026-12-01T02:33:14.108076+03:00",
+  "uretim_zamani": "2026-12-01T09:01:19.336039+03:00",
   "heroStats": {
     "haftaTamamlamaYuzdesi": 66
   },
@@ -2457,10 +2457,31 @@
   "workflowGecmisi": [
     {
       "ad": "Panel",
-      "zaman": "2026-11-30T23:32:58Z",
+      "zaman": "2026-12-01T06:01:05Z",
       "durum": "warn",
-      "runId": "46537584346",
+      "runId": "46587219896",
       "sureSn": 3
+    },
+    {
+      "ad": "Gönder",
+      "zaman": "2026-12-01T06:00:46Z",
+      "durum": "ok",
+      "runId": "46587176095",
+      "sureSn": 21
+    },
+    {
+      "ad": "Aforizma",
+      "zaman": "2026-12-01T05:02:06Z",
+      "durum": "ok",
+      "runId": "46580021335",
+      "sureSn": 13
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-11-30T23:32:58Z",
+      "durum": "ok",
+      "runId": "46537584346",
+      "sureSn": 41
     },
     {
       "ad": "Panel",
@@ -2538,27 +2559,6 @@
       "durum": "ok",
       "runId": "46490676426",
       "sureSn": 199
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-11-30T18:55:00Z",
-      "durum": "warn",
-      "runId": "46489498001",
-      "sureSn": 31
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-11-30T18:54:28Z",
-      "durum": "ok",
-      "runId": "46489403739",
-      "sureSn": 45
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-11-30T18:54:09Z",
-      "durum": "ok",
-      "runId": "46489343947",
-      "sureSn": 58
     }
   ],
   "workflowTurOzet": [
@@ -2566,31 +2566,31 @@
       "ad": "Panel",
       "toplam": 19,
       "oran": 68,
-      "ortSureSn": 41
-    },
-    {
-      "ad": "Webhook",
-      "toplam": 14,
-      "oran": 100,
-      "ortSureSn": 116
-    },
-    {
-      "ad": "Dinle",
-      "toplam": 2,
-      "oran": 100,
-      "ortSureSn": 30
+      "ortSureSn": 40
     },
     {
       "ad": "Gönder",
-      "toplam": 3,
+      "toplam": 4,
       "oran": 100,
       "ortSureSn": 24
     },
     {
       "ad": "Aforizma",
+      "toplam": 2,
+      "oran": 100,
+      "ortSureSn": 14
+    },
+    {
+      "ad": "Webhook",
+      "toplam": 13,
+      "oran": 100,
+      "ortSureSn": 121
+    },
+    {
+      "ad": "Dinle",
       "toplam": 1,
       "oran": 100,
-      "ortSureSn": 15
+      "ortSureSn": 32
     },
     {
       "ad": "Temizle",
