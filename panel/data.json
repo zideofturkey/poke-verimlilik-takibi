@@ -1,36 +1,9 @@
 {
-  "uretim_zamani": "2026-12-01T23:04:43.924006+03:00",
+  "uretim_zamani": "2026-12-02T00:01:45.634808+03:00",
   "heroStats": {
-    "haftaTamamlamaYuzdesi": 71
+    "haftaTamamlamaYuzdesi": 60
   },
   "heatmap": [
-    {
-      "tarih": "18 October 2026",
-      "tarih_iso": "2026-10-18",
-      "level": 3,
-      "rutinler": [
-        {
-          "isim": "Fransızca çalışma",
-          "durum": "Yapılmadı"
-        },
-        {
-          "isim": "Sabah telefonsuzluğu",
-          "durum": "Yapılmadı"
-        },
-        {
-          "isim": "Gece telefonsuzluğu",
-          "durum": "Yapıldı"
-        },
-        {
-          "isim": "Verimli video izleme",
-          "durum": "Yapıldı"
-        },
-        {
-          "isim": "Mewing",
-          "durum": "Yapıldı"
-        }
-      ]
-    },
     {
       "tarih": "19 October 2026",
       "tarih_iso": "2026-10-19",
@@ -1218,20 +1191,47 @@
           "durum": "Yapılmadı"
         }
       ]
+    },
+    {
+      "tarih": "02 December 2026",
+      "tarih_iso": "2026-12-02",
+      "level": 0,
+      "rutinler": [
+        {
+          "isim": "Fransızca çalışma",
+          "durum": null
+        },
+        {
+          "isim": "Sabah telefonsuzluğu",
+          "durum": null
+        },
+        {
+          "isim": "Gece telefonsuzluğu",
+          "durum": null
+        },
+        {
+          "isim": "Verimli video izleme",
+          "durum": null
+        },
+        {
+          "isim": "Mewing",
+          "durum": null
+        }
+      ]
     }
   ],
   "rutinOranlari": [
     {
       "isim": "Fransızca çalışma",
-      "oran": 81
+      "oran": 80
     },
     {
       "isim": "Sabah telefonsuzluğu",
-      "oran": 36
+      "oran": 38
     },
     {
       "isim": "Gece telefonsuzluğu",
-      "oran": 73
+      "oran": 71
     },
     {
       "isim": "Verimli video izleme",
@@ -1540,11 +1540,11 @@
       "gorevler": [
         {
           "metin": "09.30 sporu",
-          "durum": "Bekliyor"
+          "durum": "Yapıldı"
         },
         {
           "metin": "12.00 okulu",
-          "durum": "Bekliyor"
+          "durum": "Yapıldı"
         },
         {
           "metin": "Creentech Staj Başvuru mail'ini gönderme",
@@ -2461,10 +2461,45 @@
   "workflowGecmisi": [
     {
       "ad": "Panel",
-      "zaman": "2026-12-01T20:04:22Z",
+      "zaman": "2026-12-01T21:01:41Z",
       "durum": "warn",
+      "runId": "46744282275",
+      "sureSn": 0
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-01T21:01:29Z",
+      "durum": "warn",
+      "runId": "46744243014",
+      "sureSn": 4
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-12-01T21:01:12Z",
+      "durum": "warn",
+      "runId": "46744192378",
+      "sureSn": 3
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-12-01T21:01:00Z",
+      "durum": "warn",
+      "runId": "46744152700",
+      "sureSn": 4
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-12-01T21:01:00Z",
+      "durum": "ok",
+      "runId": "46744152321",
+      "sureSn": 32
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-01T20:04:22Z",
+      "durum": "ok",
       "runId": "46733517956",
-      "sureSn": 5
+      "sureSn": 53
     },
     {
       "ad": "Webhook",
@@ -2528,55 +2563,20 @@
       "durum": "ok",
       "runId": "46707619507",
       "sureSn": 41
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-01T14:46:23Z",
-      "durum": "ok",
-      "runId": "46671232863",
-      "sureSn": 54
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-01T14:01:10Z",
-      "durum": "ok",
-      "runId": "46662632778",
-      "sureSn": 45
-    },
-    {
-      "ad": "Gönder",
-      "zaman": "2026-12-01T14:00:46Z",
-      "durum": "ok",
-      "runId": "46662555756",
-      "sureSn": 28
-    },
-    {
-      "ad": "Dinle",
-      "zaman": "2026-12-01T10:35:29Z",
-      "durum": "ok",
-      "runId": "46628105039",
-      "sureSn": 27
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-01T10:01:03Z",
-      "durum": "ok",
-      "runId": "46622326151",
-      "sureSn": 40
     }
   ],
   "workflowTurOzet": [
     {
       "ad": "Panel",
-      "toplam": 21,
-      "oran": 67,
-      "ortSureSn": 40
+      "toplam": 19,
+      "oran": 63,
+      "ortSureSn": 38
     },
     {
       "ad": "Webhook",
-      "toplam": 12,
-      "oran": 100,
-      "ortSureSn": 132
+      "toplam": 14,
+      "oran": 86,
+      "ortSureSn": 113
     },
     {
       "ad": "Gönder",
