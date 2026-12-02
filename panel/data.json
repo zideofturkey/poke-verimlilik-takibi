@@ -1,5 +1,5 @@
 {
-  "uretim_zamani": "2026-12-02T05:19:15.837749+03:00",
+  "uretim_zamani": "2026-12-02T09:01:22.090543+03:00",
   "heroStats": {
     "haftaTamamlamaYuzdesi": 66
   },
@@ -1620,7 +1620,7 @@
         },
         {
           "metin": "Ruha uygun müzik yapma",
-          "durum": "Bekliyor"
+          "durum": "Süresi Doldu"
         },
         {
           "metin": "Portföy takip listesini güncelleme",
@@ -2461,10 +2461,24 @@
   "workflowGecmisi": [
     {
       "ad": "Panel",
-      "zaman": "2026-12-02T02:18:06Z",
+      "zaman": "2026-12-02T06:01:04Z",
       "durum": "warn",
+      "runId": "46821378392",
+      "sureSn": 4
+    },
+    {
+      "ad": "Gönder",
+      "zaman": "2026-12-02T06:00:46Z",
+      "durum": "ok",
+      "runId": "46821336458",
+      "sureSn": 22
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-02T02:18:06Z",
+      "durum": "ok",
       "runId": "46793980910",
-      "sureSn": 44
+      "sureSn": 95
     },
     {
       "ad": "Panel",
@@ -2549,28 +2563,20 @@
       "durum": "ok",
       "runId": "46772737931",
       "sureSn": 15
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-01T21:01:48Z",
-      "durum": "ok",
-      "runId": "46744303137",
-      "sureSn": 68
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-01T21:01:41Z",
-      "durum": "warn",
-      "runId": "46744282275",
-      "sureSn": 10
     }
   ],
   "workflowTurOzet": [
     {
       "ad": "Panel",
-      "toplam": 20,
-      "oran": 80,
-      "ortSureSn": 46
+      "toplam": 19,
+      "oran": 79,
+      "ortSureSn": 47
+    },
+    {
+      "ad": "Gönder",
+      "toplam": 5,
+      "oran": 100,
+      "ortSureSn": 23
     },
     {
       "ad": "Webhook",
@@ -2583,12 +2589,6 @@
       "toplam": 2,
       "oran": 100,
       "ortSureSn": 14
-    },
-    {
-      "ad": "Gönder",
-      "toplam": 4,
-      "oran": 100,
-      "ortSureSn": 23
     },
     {
       "ad": "Dinle",
