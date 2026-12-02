@@ -1,7 +1,7 @@
 {
-  "uretim_zamani": "2026-12-02T00:02:32.727710+03:00",
+  "uretim_zamani": "2026-12-02T03:49:20.895542+03:00",
   "heroStats": {
-    "haftaTamamlamaYuzdesi": 63
+    "haftaTamamlamaYuzdesi": 66
   },
   "heatmap": [
     {
@@ -1168,7 +1168,7 @@
     {
       "tarih": "01 December 2026",
       "tarih_iso": "2026-12-01",
-      "level": 3,
+      "level": 4,
       "rutinler": [
         {
           "isim": "Fransızca çalışma",
@@ -1188,7 +1188,7 @@
         },
         {
           "isim": "Mewing",
-          "durum": "Yapılmadı"
+          "durum": "Yapıldı"
         }
       ]
     },
@@ -1552,11 +1552,11 @@
         },
         {
           "metin": "Calender'daki görevleri tamamlama",
-          "durum": "Bekliyor"
+          "durum": "Yapıldı"
         },
         {
           "metin": "FitCheck düzeltmelerini uygulama",
-          "durum": "Bekliyor"
+          "durum": "Yapılmadı"
         },
         {
           "metin": "Aylık gelir-gider excel'ini doldurma",
@@ -2461,10 +2461,59 @@
   "workflowGecmisi": [
     {
       "ad": "Panel",
-      "zaman": "2026-12-01T21:01:48Z",
+      "zaman": "2026-12-02T00:49:09Z",
       "durum": "warn",
+      "runId": "46782098443",
+      "sureSn": 3
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-02T00:48:53Z",
+      "durum": "warn",
+      "runId": "46782060971",
+      "sureSn": 19
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-02T00:48:51Z",
+      "durum": "warn",
+      "runId": "46782057296",
+      "sureSn": 4
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-12-02T00:48:33Z",
+      "durum": "ok",
+      "runId": "46782015986",
+      "sureSn": 42
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-12-02T00:48:24Z",
+      "durum": "ok",
+      "runId": "46781995154",
+      "sureSn": 33
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-12-02T00:48:20Z",
+      "durum": "ok",
+      "runId": "46781987994",
+      "sureSn": 35
+    },
+    {
+      "ad": "Aforizma",
+      "zaman": "2026-12-01T23:45:18Z",
+      "durum": "ok",
+      "runId": "46772737931",
+      "sureSn": 15
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-01T21:01:48Z",
+      "durum": "ok",
       "runId": "46744303137",
-      "sureSn": 27
+      "sureSn": 68
     },
     {
       "ad": "Panel",
@@ -2514,69 +2563,26 @@
       "durum": "ok",
       "runId": "46731932642",
       "sureSn": 506
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-01T18:01:05Z",
-      "durum": "ok",
-      "runId": "46709835703",
-      "sureSn": 48
-    },
-    {
-      "ad": "Gönder",
-      "zaman": "2026-12-01T18:00:46Z",
-      "durum": "ok",
-      "runId": "46709768490",
-      "sureSn": 22
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-01T17:50:06Z",
-      "durum": "ok",
-      "runId": "46707739250",
-      "sureSn": 89
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-01T17:50:05Z",
-      "durum": "warn",
-      "runId": "46707737131",
-      "sureSn": 3
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-01T17:49:59Z",
-      "durum": "ok",
-      "runId": "46707714020",
-      "sureSn": 42
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-12-01T17:49:38Z",
-      "durum": "ok",
-      "runId": "46707650224",
-      "sureSn": 32
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-12-01T17:49:29Z",
-      "durum": "ok",
-      "runId": "46707624654",
-      "sureSn": 34
     }
   ],
   "workflowTurOzet": [
     {
       "ad": "Panel",
       "toplam": 20,
-      "oran": 65,
-      "ortSureSn": 40
+      "oran": 60,
+      "ortSureSn": 36
     },
     {
       "ad": "Webhook",
-      "toplam": 13,
+      "toplam": 12,
       "oran": 100,
-      "ortSureSn": 124
+      "ortSureSn": 116
+    },
+    {
+      "ad": "Aforizma",
+      "toplam": 2,
+      "oran": 100,
+      "ortSureSn": 14
     },
     {
       "ad": "Gönder",
@@ -2589,12 +2595,6 @@
       "toplam": 2,
       "oran": 100,
       "ortSureSn": 30
-    },
-    {
-      "ad": "Aforizma",
-      "toplam": 1,
-      "oran": 100,
-      "ortSureSn": 13
     }
   ],
   "kocKararlari": [],
