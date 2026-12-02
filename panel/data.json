@@ -1,5 +1,5 @@
 {
-  "uretim_zamani": "2026-12-02T17:01:26.443595+03:00",
+  "uretim_zamani": "2026-12-02T20:01:21.219893+03:00",
   "heroStats": {
     "haftaTamamlamaYuzdesi": 66
   },
@@ -1511,26 +1511,43 @@
       "tarih": "30 Kas - 6 Ara",
       "tarih_iso": "2026-11-30",
       "level": 0,
-      "maks": 1,
-      "rutinler": []
+      "maks": 4,
+      "rutinler": [
+        {
+          "isim": "Oda tozu alma",
+          "durum": "Bekliyor"
+        },
+        {
+          "isim": "Uzun metraj izlence",
+          "durum": "Bekliyor"
+        },
+        {
+          "isim": "Making Music",
+          "durum": "Bekliyor"
+        },
+        {
+          "isim": "Haftada 3 gün spor",
+          "durum": "Bekliyor"
+        }
+      ]
     }
   ],
   "haftalikRutinOranlari": [
     {
       "isim": "Oda tozu alma",
-      "oran": 55
+      "oran": 50
     },
     {
       "isim": "Uzun metraj izlence",
-      "oran": 73
+      "oran": 67
     },
     {
       "isim": "Making Music",
-      "oran": 45
+      "oran": 42
     },
     {
       "isim": "Haftada 3 gün spor",
-      "oran": 45
+      "oran": 42
     }
   ],
   "gunlukGorevGecmisi": [
@@ -2457,10 +2474,24 @@
   "workflowGecmisi": [
     {
       "ad": "Panel",
-      "zaman": "2026-12-02T14:01:03Z",
+      "zaman": "2026-12-02T17:01:04Z",
       "durum": "warn",
+      "runId": "46930708086",
+      "sureSn": 5
+    },
+    {
+      "ad": "Gönder",
+      "zaman": "2026-12-02T17:00:46Z",
+      "durum": "ok",
+      "runId": "46930641887",
+      "sureSn": 22
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-02T14:01:03Z",
+      "durum": "ok",
       "runId": "46897782594",
-      "sureSn": 8
+      "sureSn": 53
     },
     {
       "ad": "Gönder",
@@ -2545,20 +2576,6 @@
       "durum": "ok",
       "runId": "46793915424",
       "sureSn": 32
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-12-02T02:17:31Z",
-      "durum": "ok",
-      "runId": "46793909199",
-      "sureSn": 40
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-02T00:59:59Z",
-      "durum": "ok",
-      "runId": "46783591441",
-      "sureSn": 45
     }
   ],
   "workflowTurOzet": [
@@ -2570,7 +2587,7 @@
     },
     {
       "ad": "Gönder",
-      "toplam": 4,
+      "toplam": 5,
       "oran": 100,
       "ortSureSn": 22
     },
@@ -2582,9 +2599,9 @@
     },
     {
       "ad": "Webhook",
-      "toplam": 14,
+      "toplam": 13,
       "oran": 100,
-      "ortSureSn": 111
+      "ortSureSn": 116
     },
     {
       "ad": "Aforizma",
