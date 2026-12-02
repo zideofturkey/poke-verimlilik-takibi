@@ -1,5 +1,5 @@
 {
-  "uretim_zamani": "2026-12-02T04:00:18.770146+03:00",
+  "uretim_zamani": "2026-12-02T05:18:23.093305+03:00",
   "heroStats": {
     "haftaTamamlamaYuzdesi": 66
   },
@@ -1548,7 +1548,7 @@
         },
         {
           "metin": "Creentech Staj Başvuru mail'ini gönderme",
-          "durum": "Bekliyor"
+          "durum": "Yapıldı"
         },
         {
           "metin": "Calender'daki görevleri tamamlama",
@@ -1560,7 +1560,7 @@
         },
         {
           "metin": "Aylık gelir-gider excel'ini doldurma",
-          "durum": "Bekliyor"
+          "durum": "Yapıldı"
         }
       ]
     },
@@ -2461,10 +2461,38 @@
   "workflowGecmisi": [
     {
       "ad": "Panel",
-      "zaman": "2026-12-02T00:59:59Z",
+      "zaman": "2026-12-02T02:18:06Z",
       "durum": "warn",
-      "runId": "46783591441",
+      "runId": "46793980910",
+      "sureSn": 2
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-02T02:18:03Z",
+      "durum": "warn",
+      "runId": "46793974769",
       "sureSn": 4
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-12-02T02:17:35Z",
+      "durum": "ok",
+      "runId": "46793915424",
+      "sureSn": 32
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-12-02T02:17:31Z",
+      "durum": "ok",
+      "runId": "46793909199",
+      "sureSn": 40
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-02T00:59:59Z",
+      "durum": "ok",
+      "runId": "46783591441",
+      "sureSn": 45
     },
     {
       "ad": "Webhook",
@@ -2535,48 +2563,20 @@
       "durum": "warn",
       "runId": "46744282275",
       "sureSn": 10
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-01T21:01:29Z",
-      "durum": "ok",
-      "runId": "46744243014",
-      "sureSn": 44
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-12-01T21:01:12Z",
-      "durum": "ok",
-      "runId": "46744192378",
-      "sureSn": 42
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-12-01T21:01:00Z",
-      "durum": "ok",
-      "runId": "46744152700",
-      "sureSn": 47
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-12-01T21:01:00Z",
-      "durum": "ok",
-      "runId": "46744152321",
-      "sureSn": 32
     }
   ],
   "workflowTurOzet": [
     {
       "ad": "Panel",
       "toplam": 20,
-      "oran": 70,
+      "oran": 75,
       "ortSureSn": 42
     },
     {
       "ad": "Webhook",
-      "toplam": 12,
+      "toplam": 13,
       "oran": 100,
-      "ortSureSn": 141
+      "ortSureSn": 96
     },
     {
       "ad": "Aforizma",
@@ -2592,9 +2592,9 @@
     },
     {
       "ad": "Dinle",
-      "toplam": 2,
+      "toplam": 1,
       "oran": 100,
-      "ortSureSn": 30
+      "ortSureSn": 27
     }
   ],
   "kocKararlari": [],
