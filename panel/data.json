@@ -1,36 +1,9 @@
 {
-  "uretim_zamani": "2026-12-02T21:01:30.910175+03:00",
+  "uretim_zamani": "2026-12-03T09:01:29.302496+03:00",
   "heroStats": {
-    "haftaTamamlamaYuzdesi": 66
+    "haftaTamamlamaYuzdesi": 57
   },
   "heatmap": [
-    {
-      "tarih": "19 October 2026",
-      "tarih_iso": "2026-10-19",
-      "level": 5,
-      "rutinler": [
-        {
-          "isim": "Fransızca çalışma",
-          "durum": "Yapıldı"
-        },
-        {
-          "isim": "Sabah telefonsuzluğu",
-          "durum": "Yapıldı"
-        },
-        {
-          "isim": "Gece telefonsuzluğu",
-          "durum": "Yapıldı"
-        },
-        {
-          "isim": "Verimli video izleme",
-          "durum": "Yapıldı"
-        },
-        {
-          "isim": "Mewing",
-          "durum": "Yapıldı"
-        }
-      ]
-    },
     {
       "tarih": "20 October 2026",
       "tarih_iso": "2026-10-20",
@@ -1218,24 +1191,51 @@
           "durum": null
         }
       ]
+    },
+    {
+      "tarih": "03 December 2026",
+      "tarih_iso": "2026-12-03",
+      "level": 0,
+      "rutinler": [
+        {
+          "isim": "Fransızca çalışma",
+          "durum": null
+        },
+        {
+          "isim": "Sabah telefonsuzluğu",
+          "durum": null
+        },
+        {
+          "isim": "Gece telefonsuzluğu",
+          "durum": null
+        },
+        {
+          "isim": "Verimli video izleme",
+          "durum": null
+        },
+        {
+          "isim": "Mewing",
+          "durum": null
+        }
+      ]
     }
   ],
   "rutinOranlari": [
     {
       "isim": "Fransızca çalışma",
-      "oran": 81
+      "oran": 85
     },
     {
       "isim": "Sabah telefonsuzluğu",
-      "oran": 38
+      "oran": 35
     },
     {
       "isim": "Gece telefonsuzluğu",
-      "oran": 71
+      "oran": 70
     },
     {
       "isim": "Verimli video izleme",
-      "oran": 90
+      "oran": 89
     },
     {
       "isim": "Mewing",
@@ -1613,11 +1613,11 @@
         },
         {
           "metin": "Doğru Spot kontrolleri ve rutin işler",
-          "durum": "Bekliyor"
+          "durum": "Süresi Doldu"
         },
         {
           "metin": "OtoHemen kontrolleri ve rutin işler",
-          "durum": "Bekliyor"
+          "durum": "Süresi Doldu"
         },
         {
           "metin": "Az randevuna eşlik etme",
@@ -1625,11 +1625,11 @@
         },
         {
           "metin": "Kitaplı kahve",
-          "durum": "Bekliyor"
+          "durum": "Süresi Doldu"
         },
         {
           "metin": "Bazı fitcheck problemlerini düzeltme",
-          "durum": "Bekliyor"
+          "durum": "Süresi Doldu"
         },
         {
           "metin": "21.30 BBB etkinliği",
@@ -2474,10 +2474,31 @@
   "workflowGecmisi": [
     {
       "ad": "Panel",
-      "zaman": "2026-12-02T18:01:09Z",
+      "zaman": "2026-12-03T06:01:10Z",
       "durum": "warn",
+      "runId": "47046847269",
+      "sureSn": 5
+    },
+    {
+      "ad": "Gönder",
+      "zaman": "2026-12-03T06:00:46Z",
+      "durum": "ok",
+      "runId": "47046792651",
+      "sureSn": 28
+    },
+    {
+      "ad": "Aforizma",
+      "zaman": "2026-12-02T18:53:24Z",
+      "durum": "ok",
+      "runId": "46944951635",
+      "sureSn": 17
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-02T18:01:09Z",
+      "durum": "ok",
       "runId": "46935361299",
-      "sureSn": 4
+      "sureSn": 49
     },
     {
       "ad": "Gönder",
@@ -2555,41 +2576,26 @@
       "durum": "ok",
       "runId": "46838578016",
       "sureSn": 310
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-02T06:01:04Z",
-      "durum": "ok",
-      "runId": "46821378392",
-      "sureSn": 44
-    },
-    {
-      "ad": "Gönder",
-      "zaman": "2026-12-02T06:00:46Z",
-      "durum": "ok",
-      "runId": "46821336458",
-      "sureSn": 22
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-02T02:18:06Z",
-      "durum": "ok",
-      "runId": "46793980910",
-      "sureSn": 95
     }
   ],
   "workflowTurOzet": [
     {
       "ad": "Panel",
-      "toplam": 21,
-      "oran": 81,
+      "toplam": 19,
+      "oran": 84,
       "ortSureSn": 47
     },
     {
       "ad": "Gönder",
-      "toplam": 6,
+      "toplam": 7,
       "oran": 100,
-      "ortSureSn": 23
+      "ortSureSn": 24
+    },
+    {
+      "ad": "Aforizma",
+      "toplam": 2,
+      "oran": 100,
+      "ortSureSn": 16
     },
     {
       "ad": "Dinle",
@@ -2602,12 +2608,6 @@
       "toplam": 11,
       "oran": 100,
       "ortSureSn": 132
-    },
-    {
-      "ad": "Aforizma",
-      "toplam": 1,
-      "oran": 100,
-      "ortSureSn": 15
     }
   ],
   "kocKararlari": [],
