@@ -1,5 +1,5 @@
 {
-  "uretim_zamani": "2026-12-03T21:01:43.207172+03:00",
+  "uretim_zamani": "2026-12-03T23:15:57.056801+03:00",
   "heroStats": {
     "haftaTamamlamaYuzdesi": 66
   },
@@ -1557,7 +1557,7 @@
       "gorevler": [
         {
           "metin": "Sabah sporu",
-          "durum": "Bekliyor"
+          "durum": "Yapıldı"
         },
         {
           "metin": "Coupe de ongles",
@@ -2470,10 +2470,38 @@
   "workflowGecmisi": [
     {
       "ad": "Panel",
-      "zaman": "2026-12-03T18:01:20Z",
+      "zaman": "2026-12-03T20:15:37Z",
       "durum": "warn",
-      "runId": "47169025670",
+      "runId": "47194011506",
       "sureSn": 5
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-12-03T20:15:28Z",
+      "durum": "warn",
+      "runId": "47193982805",
+      "sureSn": 3
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-12-03T20:15:09Z",
+      "durum": "ok",
+      "runId": "47193920382",
+      "sureSn": 33
+    },
+    {
+      "ad": "Aforizma",
+      "zaman": "2026-12-03T19:59:59Z",
+      "durum": "ok",
+      "runId": "47191119737",
+      "sureSn": 22
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-03T18:01:20Z",
+      "durum": "ok",
+      "runId": "47169025670",
+      "sureSn": 54
     },
     {
       "ad": "Gönder",
@@ -2544,34 +2572,6 @@
       "durum": "ok",
       "runId": "47063099664",
       "sureSn": 50
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-12-03T07:58:18Z",
-      "durum": "ok",
-      "runId": "47062363561",
-      "sureSn": 307
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-03T07:56:40Z",
-      "durum": "ok",
-      "runId": "47062137443",
-      "sureSn": 69
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-03T07:56:31Z",
-      "durum": "warn",
-      "runId": "47062117888",
-      "sureSn": 11
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-12-03T07:56:25Z",
-      "durum": "warn",
-      "runId": "47062104963",
-      "sureSn": 51
     }
   ],
   "workflowTurOzet": [
@@ -2580,6 +2580,18 @@
       "toplam": 20,
       "oran": 70,
       "ortSureSn": 42
+    },
+    {
+      "ad": "Webhook",
+      "toplam": 15,
+      "oran": 87,
+      "ortSureSn": 63
+    },
+    {
+      "ad": "Aforizma",
+      "toplam": 1,
+      "oran": 100,
+      "ortSureSn": 22
     },
     {
       "ad": "Gönder",
@@ -2592,12 +2604,6 @@
       "toplam": 1,
       "oran": 100,
       "ortSureSn": 29
-    },
-    {
-      "ad": "Webhook",
-      "toplam": 16,
-      "oran": 94,
-      "ortSureSn": 87
     }
   ],
   "kocKararlari": [],
