@@ -1,36 +1,9 @@
 {
-  "uretim_zamani": "2026-12-03T23:16:42.893831+03:00",
+  "uretim_zamani": "2026-12-04T00:13:06.736152+03:00",
   "heroStats": {
-    "haftaTamamlamaYuzdesi": 66
+    "haftaTamamlamaYuzdesi": 54
   },
   "heatmap": [
-    {
-      "tarih": "20 October 2026",
-      "tarih_iso": "2026-10-20",
-      "level": 3,
-      "rutinler": [
-        {
-          "isim": "Fransızca çalışma",
-          "durum": "Yapılmadı"
-        },
-        {
-          "isim": "Sabah telefonsuzluğu",
-          "durum": "Yapıldı"
-        },
-        {
-          "isim": "Gece telefonsuzluğu",
-          "durum": "Yapıldı"
-        },
-        {
-          "isim": "Verimli video izleme",
-          "durum": "Yapıldı"
-        },
-        {
-          "isim": "Mewing",
-          "durum": "Yapılmadı"
-        }
-      ]
-    },
     {
       "tarih": "21 October 2026",
       "tarih_iso": "2026-10-21",
@@ -1218,24 +1191,51 @@
           "durum": null
         }
       ]
+    },
+    {
+      "tarih": "04 December 2026",
+      "tarih_iso": "2026-12-04",
+      "level": 0,
+      "rutinler": [
+        {
+          "isim": "Fransızca çalışma",
+          "durum": null
+        },
+        {
+          "isim": "Sabah telefonsuzluğu",
+          "durum": null
+        },
+        {
+          "isim": "Gece telefonsuzluğu",
+          "durum": null
+        },
+        {
+          "isim": "Verimli video izleme",
+          "durum": null
+        },
+        {
+          "isim": "Mewing",
+          "durum": null
+        }
+      ]
     }
   ],
   "rutinOranlari": [
     {
       "isim": "Fransızca çalışma",
-      "oran": 86
+      "oran": 85
     },
     {
       "isim": "Sabah telefonsuzluğu",
-      "oran": 38
+      "oran": 35
     },
     {
       "isim": "Gece telefonsuzluğu",
-      "oran": 71
+      "oran": 70
     },
     {
       "isim": "Verimli video izleme",
-      "oran": 85
+      "oran": 84
     },
     {
       "isim": "Mewing",
@@ -1561,11 +1561,11 @@
         },
         {
           "metin": "Coupe de ongles",
-          "durum": "Bekliyor"
+          "durum": "Yapıldı"
         },
         {
           "metin": "OtoHemen Düşük km reklamı ve meta’ya girilmesi",
-          "durum": "Bekliyor"
+          "durum": "Yapıldı"
         },
         {
           "metin": "ModaSpot kurumları",
@@ -2470,10 +2470,38 @@
   "workflowGecmisi": [
     {
       "ad": "Panel",
-      "zaman": "2026-12-03T20:16:12Z",
+      "zaman": "2026-12-03T21:12:55Z",
       "durum": "warn",
+      "runId": "47204217079",
+      "sureSn": 3
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-03T21:12:47Z",
+      "durum": "warn",
+      "runId": "47204193904",
+      "sureSn": 4
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-12-03T21:12:17Z",
+      "durum": "ok",
+      "runId": "47204105421",
+      "sureSn": 42
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-12-03T21:12:15Z",
+      "durum": "ok",
+      "runId": "47204100246",
+      "sureSn": 37
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-03T20:16:12Z",
+      "durum": "ok",
       "runId": "47194116798",
-      "sureSn": 15
+      "sureSn": 57
     },
     {
       "ad": "Panel",
@@ -2544,48 +2572,20 @@
       "durum": "ok",
       "runId": "47093654507",
       "sureSn": 29
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-03T10:27:50Z",
-      "durum": "ok",
-      "runId": "47086287100",
-      "sureSn": 43
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-12-03T10:24:35Z",
-      "durum": "ok",
-      "runId": "47085748798",
-      "sureSn": 199
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-03T10:01:03Z",
-      "durum": "ok",
-      "runId": "47081809153",
-      "sureSn": 48
-    },
-    {
-      "ad": "Gönder",
-      "zaman": "2026-12-03T10:00:46Z",
-      "durum": "ok",
-      "runId": "47081757222",
-      "sureSn": 21
     }
   ],
   "workflowTurOzet": [
     {
       "ad": "Panel",
-      "toplam": 21,
-      "oran": 71,
+      "toplam": 20,
+      "oran": 75,
       "ortSureSn": 42
     },
     {
       "ad": "Webhook",
-      "toplam": 14,
+      "toplam": 15,
       "oran": 93,
-      "ortSureSn": 68
+      "ortSureSn": 67
     },
     {
       "ad": "Aforizma",
