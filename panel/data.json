@@ -1,5 +1,5 @@
 {
-  "uretim_zamani": "2026-12-03T23:15:57.056801+03:00",
+  "uretim_zamani": "2026-12-03T23:16:42.893831+03:00",
   "heroStats": {
     "haftaTamamlamaYuzdesi": 66
   },
@@ -1595,7 +1595,7 @@
         },
         {
           "metin": "Yunus Hoca’ya staj dosyası hakkında soru sorma, önce 20.00",
-          "durum": "Bekliyor"
+          "durum": "Yapıldı"
         }
       ]
     },
@@ -2470,17 +2470,24 @@
   "workflowGecmisi": [
     {
       "ad": "Panel",
-      "zaman": "2026-12-03T20:15:37Z",
+      "zaman": "2026-12-03T20:16:12Z",
       "durum": "warn",
+      "runId": "47194116798",
+      "sureSn": 15
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-03T20:15:37Z",
+      "durum": "ok",
       "runId": "47194011506",
-      "sureSn": 5
+      "sureSn": 47
     },
     {
       "ad": "Webhook",
       "zaman": "2026-12-03T20:15:28Z",
-      "durum": "warn",
+      "durum": "ok",
       "runId": "47193982805",
-      "sureSn": 3
+      "sureSn": 50
     },
     {
       "ad": "Webhook",
@@ -2565,27 +2572,20 @@
       "durum": "ok",
       "runId": "47081757222",
       "sureSn": 21
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-03T08:03:18Z",
-      "durum": "ok",
-      "runId": "47063099664",
-      "sureSn": 50
     }
   ],
   "workflowTurOzet": [
     {
       "ad": "Panel",
-      "toplam": 20,
-      "oran": 70,
+      "toplam": 21,
+      "oran": 71,
       "ortSureSn": 42
     },
     {
       "ad": "Webhook",
-      "toplam": 15,
-      "oran": 87,
-      "ortSureSn": 63
+      "toplam": 14,
+      "oran": 93,
+      "ortSureSn": 68
     },
     {
       "ad": "Aforizma",
