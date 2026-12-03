@@ -1,5 +1,5 @@
 {
-  "uretim_zamani": "2026-12-03T09:52:12.523695+03:00",
+  "uretim_zamani": "2026-12-03T09:53:01.502605+03:00",
   "heroStats": {
     "haftaTamamlamaYuzdesi": 66
   },
@@ -2474,24 +2474,31 @@
   "workflowGecmisi": [
     {
       "ad": "Panel",
+      "zaman": "2026-12-03T06:52:14Z",
+      "durum": "warn",
+      "runId": "47053356553",
+      "sureSn": 26
+    },
+    {
+      "ad": "Panel",
       "zaman": "2026-12-03T06:52:03Z",
       "durum": "warn",
       "runId": "47053332600",
-      "sureSn": 2
+      "sureSn": 14
     },
     {
       "ad": "Panel",
       "zaman": "2026-12-03T06:51:56Z",
-      "durum": "warn",
+      "durum": "ok",
       "runId": "47053317863",
-      "sureSn": 4
+      "sureSn": 41
     },
     {
       "ad": "Webhook",
       "zaman": "2026-12-03T06:51:41Z",
-      "durum": "warn",
+      "durum": "ok",
       "runId": "47053283649",
-      "sureSn": 3
+      "sureSn": 40
     },
     {
       "ad": "Webhook",
@@ -2569,13 +2576,6 @@
       "durum": "ok",
       "runId": "47052990336",
       "sureSn": 32
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-12-03T06:49:24Z",
-      "durum": "ok",
-      "runId": "47052986304",
-      "sureSn": 28
     }
   ],
   "workflowTurOzet": [
@@ -2588,8 +2588,8 @@
     {
       "ad": "Webhook",
       "toplam": 13,
-      "oran": 85,
-      "ortSureSn": 73
+      "oran": 92,
+      "ortSureSn": 76
     },
     {
       "ad": "Gönder",
@@ -2789,6 +2789,11 @@
   ],
   "hataGecmisi": [
     {
+      "tarih": "2026-12-03",
+      "saat": "09:52",
+      "baglam": "slm_sorgula deneme 1/5 (model=qwen2.5:7b)"
+    },
+    {
       "tarih": "2026-12-02",
       "saat": "11:11",
       "baglam": "slm_sorgula deneme 1/5 (model=qwen2.5:7b)"
@@ -2856,11 +2861,6 @@
     {
       "tarih": "2026-11-28",
       "saat": "00:11",
-      "baglam": "slm_sorgula deneme 1/5 (model=qwen2.5:7b)"
-    },
-    {
-      "tarih": "2026-11-28",
-      "saat": "00:10",
       "baglam": "slm_sorgula deneme 1/5 (model=qwen2.5:7b)"
     }
   ]
