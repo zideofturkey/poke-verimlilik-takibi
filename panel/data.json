@@ -1,5 +1,5 @@
 {
-  "uretim_zamani": "2026-12-04T00:13:06.736152+03:00",
+  "uretim_zamani": "2026-12-04T00:13:48.281369+03:00",
   "heroStats": {
     "haftaTamamlamaYuzdesi": 54
   },
@@ -2473,14 +2473,14 @@
       "zaman": "2026-12-03T21:12:55Z",
       "durum": "warn",
       "runId": "47204217079",
-      "sureSn": 3
+      "sureSn": 40
     },
     {
       "ad": "Panel",
       "zaman": "2026-12-03T21:12:47Z",
-      "durum": "warn",
+      "durum": "ok",
       "runId": "47204193904",
-      "sureSn": 4
+      "sureSn": 44
     },
     {
       "ad": "Webhook",
@@ -2578,8 +2578,8 @@
     {
       "ad": "Panel",
       "toplam": 20,
-      "oran": 75,
-      "ortSureSn": 42
+      "oran": 80,
+      "ortSureSn": 46
     },
     {
       "ad": "Webhook",
