@@ -1,5 +1,5 @@
 {
-  "uretim_zamani": "2026-12-03T09:53:01.502605+03:00",
+  "uretim_zamani": "2026-12-03T09:54:49.688254+03:00",
   "heroStats": {
     "haftaTamamlamaYuzdesi": 66
   },
@@ -1510,12 +1510,12 @@
     {
       "tarih": "30 Kas - 6 Ara",
       "tarih_iso": "2026-11-30",
-      "level": 0,
+      "level": 1,
       "maks": 4,
       "rutinler": [
         {
           "isim": "Oda tozu alma",
-          "durum": "Bekliyor"
+          "durum": "Yapıldı"
         },
         {
           "isim": "Uzun metraj izlence",
@@ -1535,7 +1535,7 @@
   "haftalikRutinOranlari": [
     {
       "isim": "Oda tozu alma",
-      "oran": 50
+      "oran": 58
     },
     {
       "isim": "Uzun metraj izlence",
@@ -1565,7 +1565,7 @@
         },
         {
           "metin": "14.00 dersi",
-          "durum": "Bekliyor"
+          "durum": "Yapıldı"
         },
         {
           "metin": "Yunus Hoca’ya staj dosyası hakkında soru sorma, önce 20.00",
@@ -2474,10 +2474,24 @@
   "workflowGecmisi": [
     {
       "ad": "Panel",
-      "zaman": "2026-12-03T06:52:14Z",
+      "zaman": "2026-12-03T06:54:31Z",
       "durum": "warn",
+      "runId": "47053646744",
+      "sureSn": 4
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-12-03T06:53:57Z",
+      "durum": "ok",
+      "runId": "47053575305",
+      "sureSn": 40
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-03T06:52:14Z",
+      "durum": "ok",
       "runId": "47053356553",
-      "sureSn": 26
+      "sureSn": 74
     },
     {
       "ad": "Panel",
@@ -2562,20 +2576,6 @@
       "durum": "ok",
       "runId": "47053039288",
       "sureSn": 43
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-12-03T06:49:32Z",
-      "durum": "ok",
-      "runId": "47053004319",
-      "sureSn": 38
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-12-03T06:49:25Z",
-      "durum": "ok",
-      "runId": "47052990336",
-      "sureSn": 32
     }
   ],
   "workflowTurOzet": [
@@ -2589,7 +2589,7 @@
       "ad": "Webhook",
       "toplam": 13,
       "oran": 92,
-      "ortSureSn": 76
+      "ortSureSn": 53
     },
     {
       "ad": "Gönder",
