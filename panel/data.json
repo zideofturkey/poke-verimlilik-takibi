@@ -1,7 +1,7 @@
 {
-  "uretim_zamani": "2026-12-05T02:13:07.050848+03:00",
+  "uretim_zamani": "2026-12-05T02:13:54.348444+03:00",
   "heroStats": {
-    "haftaTamamlamaYuzdesi": 60
+    "haftaTamamlamaYuzdesi": 66
   },
   "heatmap": [
     {
@@ -1168,7 +1168,7 @@
     {
       "tarih": "04 December 2026",
       "tarih_iso": "2026-12-04",
-      "level": 1,
+      "level": 3,
       "rutinler": [
         {
           "isim": "Fransızca çalışma",
@@ -1180,7 +1180,7 @@
         },
         {
           "isim": "Gece telefonsuzluğu",
-          "durum": "Yapılmadı"
+          "durum": "Yapıldı"
         },
         {
           "isim": "Verimli video izleme",
@@ -1188,7 +1188,7 @@
         },
         {
           "isim": "Mewing",
-          "durum": "Yapılmadı"
+          "durum": "Yapıldı"
         }
       ]
     },
@@ -1231,7 +1231,7 @@
     },
     {
       "isim": "Gece telefonsuzluğu",
-      "oran": 70
+      "oran": 71
     },
     {
       "isim": "Verimli video izleme",
@@ -2479,38 +2479,52 @@
   "workflowGecmisi": [
     {
       "ad": "Panel",
-      "zaman": "2026-12-04T23:12:50Z",
+      "zaman": "2026-12-04T23:13:14Z",
       "durum": "warn",
+      "runId": "47444928572",
+      "sureSn": 20
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-04T23:13:08Z",
+      "durum": "warn",
+      "runId": "47444910597",
+      "sureSn": 9
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-04T23:12:50Z",
+      "durum": "ok",
       "runId": "47444868202",
-      "sureSn": 4
+      "sureSn": 42
     },
     {
       "ad": "Webhook",
       "zaman": "2026-12-04T23:12:46Z",
       "durum": "warn",
       "runId": "47444856946",
-      "sureSn": 2
+      "sureSn": 34
     },
     {
       "ad": "Webhook",
       "zaman": "2026-12-04T23:12:43Z",
-      "durum": "warn",
+      "durum": "ok",
       "runId": "47444850572",
-      "sureSn": 2
+      "sureSn": 28
     },
     {
       "ad": "Webhook",
       "zaman": "2026-12-04T23:12:40Z",
       "durum": "warn",
       "runId": "47444843665",
-      "sureSn": 3
+      "sureSn": 48
     },
     {
       "ad": "Webhook",
       "zaman": "2026-12-04T23:12:39Z",
-      "durum": "warn",
+      "durum": "ok",
       "runId": "47444842350",
-      "sureSn": 3
+      "sureSn": 41
     },
     {
       "ad": "Webhook",
@@ -2567,34 +2581,20 @@
       "durum": "ok",
       "runId": "47418959015",
       "sureSn": 38
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-12-04T20:28:31Z",
-      "durum": "ok",
-      "runId": "47418947794",
-      "sureSn": 31
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-12-04T20:28:30Z",
-      "durum": "ok",
-      "runId": "47418945437",
-      "sureSn": 41
     }
   ],
   "workflowTurOzet": [
     {
       "ad": "Panel",
-      "toplam": 17,
-      "oran": 82,
-      "ortSureSn": 45
+      "toplam": 18,
+      "oran": 78,
+      "ortSureSn": 42
     },
     {
       "ad": "Webhook",
-      "toplam": 15,
-      "oran": 67,
-      "ortSureSn": 80
+      "toplam": 14,
+      "oran": 79,
+      "ortSureSn": 93
     },
     {
       "ad": "Aforizma",
