@@ -1,5 +1,5 @@
 {
-  "uretim_zamani": "2026-12-04T15:52:14.746860+03:00",
+  "uretim_zamani": "2026-12-04T15:52:53.171641+03:00",
   "heroStats": {
     "haftaTamamlamaYuzdesi": 69
   },
@@ -2346,6 +2346,19 @@
   ],
   "haftalikHedefGecmisi": [
     {
+      "hafta": "2026-11-30",
+      "hedefler": [
+        {
+          "hedef": "Hafta sonu Dijital Erişilebilirlik ödevine kapsamlı biçimde çalışma",
+          "durum": "Bekliyor"
+        },
+        {
+          "hedef": "Bitirme projesi için etraflıca konu düşünme",
+          "durum": "Bekliyor"
+        }
+      ]
+    },
+    {
       "hafta": "2026-11-02",
       "hedefler": [
         {
@@ -2469,21 +2482,21 @@
       "zaman": "2026-12-04T12:52:11Z",
       "durum": "warn",
       "runId": "47338257935",
-      "sureSn": 0
+      "sureSn": 28
     },
     {
       "ad": "Panel",
       "zaman": "2026-12-04T12:51:54Z",
-      "durum": "warn",
+      "durum": "ok",
       "runId": "47338212853",
-      "sureSn": 4
+      "sureSn": 43
     },
     {
       "ad": "Webhook",
       "zaman": "2026-12-04T12:45:54Z",
-      "durum": "warn",
+      "durum": "ok",
       "runId": "47337279052",
-      "sureSn": 3
+      "sureSn": 384
     },
     {
       "ad": "Webhook",
@@ -2574,14 +2587,14 @@
     {
       "ad": "Panel",
       "toplam": 18,
-      "oran": 67,
-      "ortSureSn": 40
+      "oran": 72,
+      "ortSureSn": 43
     },
     {
       "ad": "Webhook",
       "toplam": 17,
-      "oran": 76,
-      "ortSureSn": 81
+      "oran": 82,
+      "ortSureSn": 103
     },
     {
       "ad": "Aforizma",
