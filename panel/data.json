@@ -1,5 +1,5 @@
 {
-  "uretim_zamani": "2026-12-04T23:30:03.835401+03:00",
+  "uretim_zamani": "2026-12-04T23:34:39.103267+03:00",
   "heroStats": {
     "haftaTamamlamaYuzdesi": 69
   },
@@ -1565,7 +1565,7 @@
         },
         {
           "metin": "Ganzi’ye şarkıları yollama",
-          "durum": "Bekliyor"
+          "durum": "Yapıldı"
         },
         {
           "metin": "ModaSpot kurulumlarını yapma geç kalmadan",
@@ -2479,10 +2479,24 @@
   "workflowGecmisi": [
     {
       "ad": "Panel",
-      "zaman": "2026-12-04T20:29:08Z",
+      "zaman": "2026-12-04T20:34:20Z",
       "durum": "warn",
+      "runId": "47419934768",
+      "sureSn": 4
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-12-04T20:33:38Z",
+      "durum": "ok",
+      "runId": "47419815829",
+      "sureSn": 47
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-04T20:29:08Z",
+      "durum": "ok",
       "runId": "47419047644",
-      "sureSn": 35
+      "sureSn": 79
     },
     {
       "ad": "Panel",
@@ -2567,34 +2581,20 @@
       "durum": "ok",
       "runId": "47349489327",
       "sureSn": 45
-    },
-    {
-      "ad": "Gönder",
-      "zaman": "2026-12-04T14:00:46Z",
-      "durum": "ok",
-      "runId": "47349437714",
-      "sureSn": 20
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-04T12:52:11Z",
-      "durum": "ok",
-      "runId": "47338257935",
-      "sureSn": 68
     }
   ],
   "workflowTurOzet": [
     {
       "ad": "Panel",
-      "toplam": 18,
-      "oran": 67,
+      "toplam": 19,
+      "oran": 68,
       "ortSureSn": 39
     },
     {
       "ad": "Webhook",
-      "toplam": 14,
-      "oran": 71,
-      "ortSureSn": 93
+      "toplam": 13,
+      "oran": 77,
+      "ortSureSn": 97
     },
     {
       "ad": "Aforizma",
