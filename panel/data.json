@@ -1,7 +1,7 @@
 {
-  "uretim_zamani": "2026-12-06T00:22:28.332088+03:00",
+  "uretim_zamani": "2026-12-06T00:23:22.685986+03:00",
   "heroStats": {
-    "haftaTamamlamaYuzdesi": 63
+    "haftaTamamlamaYuzdesi": 66
   },
   "heatmap": [
     {
@@ -1168,7 +1168,7 @@
     {
       "tarih": "05 December 2026",
       "tarih_iso": "2026-12-05",
-      "level": 2,
+      "level": 3,
       "rutinler": [
         {
           "isim": "Fransızca çalışma",
@@ -1188,7 +1188,7 @@
         },
         {
           "isim": "Mewing",
-          "durum": "Yapılmadı"
+          "durum": "Yapıldı"
         }
       ]
     },
@@ -1239,7 +1239,7 @@
     },
     {
       "isim": "Mewing",
-      "oran": 90
+      "oran": 91
     }
   ],
   "haftalikRutinHeatmap": [
@@ -2482,11 +2482,18 @@
   ],
   "workflowGecmisi": [
     {
+      "ad": "Panel",
+      "zaman": "2026-12-05T21:22:55Z",
+      "durum": "warn",
+      "runId": "47570853226",
+      "sureSn": 4
+    },
+    {
       "ad": "Webhook",
       "zaman": "2026-12-05T21:22:21Z",
-      "durum": "warn",
+      "durum": "ok",
       "runId": "47570798298",
-      "sureSn": 3
+      "sureSn": 39
     },
     {
       "ad": "Webhook",
@@ -2498,9 +2505,9 @@
     {
       "ad": "Panel",
       "zaman": "2026-12-05T21:22:08Z",
-      "durum": "warn",
+      "durum": "ok",
       "runId": "47570775607",
-      "sureSn": 4
+      "sureSn": 44
     },
     {
       "ad": "Webhook",
@@ -2578,27 +2585,20 @@
       "durum": "warn",
       "runId": "47552609974",
       "sureSn": 8
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-05T18:15:24Z",
-      "durum": "warn",
-      "runId": "47552606641",
-      "sureSn": 27
     }
   ],
   "workflowTurOzet": [
-    {
-      "ad": "Webhook",
-      "toplam": 12,
-      "oran": 83,
-      "ortSureSn": 80
-    },
     {
       "ad": "Panel",
       "toplam": 18,
       "oran": 67,
       "ortSureSn": 41
+    },
+    {
+      "ad": "Webhook",
+      "toplam": 12,
+      "oran": 92,
+      "ortSureSn": 83
     },
     {
       "ad": "Aforizma",
