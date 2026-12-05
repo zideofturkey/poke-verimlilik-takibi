@@ -1,5 +1,5 @@
 {
-  "uretim_zamani": "2026-12-05T10:45:15.292785+03:00",
+  "uretim_zamani": "2026-12-05T11:50:22.070254+03:00",
   "heroStats": {
     "haftaTamamlamaYuzdesi": 69
   },
@@ -2479,10 +2479,17 @@
   "workflowGecmisi": [
     {
       "ad": "Panel",
-      "zaman": "2026-12-05T07:44:49Z",
+      "zaman": "2026-12-05T08:49:51Z",
       "durum": "warn",
+      "runId": "47501088899",
+      "sureSn": 3
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-05T07:44:49Z",
+      "durum": "ok",
       "runId": "47495584957",
-      "sureSn": 4
+      "sureSn": 49
     },
     {
       "ad": "Webhook",
@@ -2574,13 +2581,6 @@
       "durum": "ok",
       "runId": "47445055465",
       "sureSn": 30
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-04T23:13:14Z",
-      "durum": "ok",
-      "runId": "47444928572",
-      "sureSn": 63
     }
   ],
   "workflowTurOzet": [
