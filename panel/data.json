@@ -1,5 +1,5 @@
 {
-  "uretim_zamani": "2026-12-05T11:50:22.070254+03:00",
+  "uretim_zamani": "2026-12-05T13:01:30.954796+03:00",
   "heroStats": {
     "haftaTamamlamaYuzdesi": 69
   },
@@ -2479,10 +2479,31 @@
   "workflowGecmisi": [
     {
       "ad": "Panel",
-      "zaman": "2026-12-05T08:49:51Z",
+      "zaman": "2026-12-05T10:01:03Z",
       "durum": "warn",
-      "runId": "47501088899",
+      "runId": "47507173417",
       "sureSn": 3
+    },
+    {
+      "ad": "Gönder",
+      "zaman": "2026-12-05T10:00:46Z",
+      "durum": "ok",
+      "runId": "47507144851",
+      "sureSn": 21
+    },
+    {
+      "ad": "Aforizma",
+      "zaman": "2026-12-05T09:45:43Z",
+      "durum": "ok",
+      "runId": "47505899111",
+      "sureSn": 15
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-05T08:49:51Z",
+      "durum": "ok",
+      "runId": "47501088899",
+      "sureSn": 54
     },
     {
       "ad": "Panel",
@@ -2560,35 +2581,26 @@
       "durum": "warn",
       "runId": "47445121892",
       "sureSn": 67
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-04T23:14:34Z",
-      "durum": "ok",
-      "runId": "47445113676",
-      "sureSn": 42
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-12-04T23:14:11Z",
-      "durum": "ok",
-      "runId": "47445061914",
-      "sureSn": 30
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-12-04T23:14:08Z",
-      "durum": "ok",
-      "runId": "47445055465",
-      "sureSn": 30
     }
   ],
   "workflowTurOzet": [
     {
       "ad": "Panel",
-      "toplam": 18,
-      "oran": 78,
+      "toplam": 17,
+      "oran": 76,
       "ortSureSn": 42
+    },
+    {
+      "ad": "Gönder",
+      "toplam": 3,
+      "oran": 100,
+      "ortSureSn": 22
+    },
+    {
+      "ad": "Aforizma",
+      "toplam": 3,
+      "oran": 100,
+      "ortSureSn": 16
     },
     {
       "ad": "Webhook",
@@ -2601,18 +2613,6 @@
       "toplam": 3,
       "oran": 100,
       "ortSureSn": 33
-    },
-    {
-      "ad": "Gönder",
-      "toplam": 3,
-      "oran": 100,
-      "ortSureSn": 22
-    },
-    {
-      "ad": "Aforizma",
-      "toplam": 2,
-      "oran": 100,
-      "ortSureSn": 17
     }
   ],
   "kocKararlari": [],
