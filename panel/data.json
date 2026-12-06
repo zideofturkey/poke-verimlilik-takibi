@@ -1,5 +1,5 @@
 {
-  "uretim_zamani": "2026-12-07T00:59:46.045812+03:00",
+  "uretim_zamani": "2026-12-07T01:00:32.359538+03:00",
   "heroStats": {
     "haftaTamamlamaYuzdesi": 66
   },
@@ -1540,15 +1540,15 @@
       "gorevler": [
         {
           "metin": "11.00 sporu - spor sonrası market alışverişi",
-          "durum": "Bekliyor"
+          "durum": "Yapıldı"
         },
         {
           "metin": "Pazar duşu",
-          "durum": "Bekliyor"
+          "durum": "Yapıldı"
         },
         {
           "metin": "Pazar filmi: into the wild",
-          "durum": "Bekliyor"
+          "durum": "Yapıldı"
         },
         {
           "metin": "Dijital Erişilebilirlik Projesine Devam Etme",
@@ -2473,39 +2473,60 @@
   ],
   "workflowGecmisi": [
     {
-      "ad": "Webhook",
-      "zaman": "2026-12-06T21:59:30Z",
+      "ad": "Panel",
+      "zaman": "2026-12-06T21:59:55Z",
       "durum": "warn",
-      "runId": "47707255538",
-      "sureSn": 3
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-12-06T21:59:26Z",
-      "durum": "warn",
-      "runId": "47707247728",
+      "runId": "47707293145",
       "sureSn": 3
     },
     {
       "ad": "Panel",
-      "zaman": "2026-12-06T21:59:25Z",
+      "zaman": "2026-12-06T21:59:54Z",
       "durum": "warn",
+      "runId": "47707291214",
+      "sureSn": 24
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-06T21:59:51Z",
+      "durum": "warn",
+      "runId": "47707287200",
+      "sureSn": 7
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-12-06T21:59:30Z",
+      "durum": "warn",
+      "runId": "47707255538",
+      "sureSn": 39
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-12-06T21:59:26Z",
+      "durum": "ok",
+      "runId": "47707247728",
+      "sureSn": 32
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-06T21:59:25Z",
+      "durum": "ok",
       "runId": "47707246342",
-      "sureSn": 4
+      "sureSn": 52
     },
     {
       "ad": "Webhook",
       "zaman": "2026-12-06T21:59:25Z",
-      "durum": "warn",
+      "durum": "ok",
       "runId": "47707245551",
-      "sureSn": 2
+      "sureSn": 29
     },
     {
       "ad": "Webhook",
       "zaman": "2026-12-06T21:59:24Z",
-      "durum": "warn",
+      "durum": "ok",
       "runId": "47707244181",
-      "sureSn": 3
+      "sureSn": 36
     },
     {
       "ad": "Webhook",
@@ -2555,47 +2576,26 @@
       "durum": "ok",
       "runId": "47706689925",
       "sureSn": 41
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-12-06T21:53:41Z",
-      "durum": "ok",
-      "runId": "47706688423",
-      "sureSn": 36
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-12-06T21:53:39Z",
-      "durum": "ok",
-      "runId": "47706684313",
-      "sureSn": 36
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-06T21:50:59Z",
-      "durum": "ok",
-      "runId": "47706412434",
-      "sureSn": 39
     }
   ],
   "workflowTurOzet": [
     {
-      "ad": "Webhook",
-      "toplam": 17,
-      "oran": 53,
-      "ortSureSn": 37
+      "ad": "Panel",
+      "toplam": 16,
+      "oran": 56,
+      "ortSureSn": 35
     },
     {
-      "ad": "Panel",
-      "toplam": 15,
-      "oran": 67,
-      "ortSureSn": 38
+      "ad": "Webhook",
+      "toplam": 17,
+      "oran": 71,
+      "ortSureSn": 44
     },
     {
       "ad": "Gönder",
-      "toplam": 4,
+      "toplam": 3,
       "oran": 100,
-      "ortSureSn": 22
+      "ortSureSn": 23
     },
     {
       "ad": "Dinle",
