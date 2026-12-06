@@ -1,5 +1,5 @@
 {
-  "uretim_zamani": "2026-12-07T01:00:32.359538+03:00",
+  "uretim_zamani": "2026-12-07T01:01:49.630245+03:00",
   "heroStats": {
     "haftaTamamlamaYuzdesi": 66
   },
@@ -1552,7 +1552,7 @@
         },
         {
           "metin": "Dijital Erişilebilirlik Projesine Devam Etme",
-          "durum": "Bekliyor"
+          "durum": "Yapıldı"
         },
         {
           "metin": "Bitirme projesi konusu düşünme ve araştırma",
@@ -2474,6 +2474,20 @@
   "workflowGecmisi": [
     {
       "ad": "Panel",
+      "zaman": "2026-12-06T22:01:26Z",
+      "durum": "warn",
+      "runId": "47707470280",
+      "sureSn": 4
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-12-06T22:01:00Z",
+      "durum": "ok",
+      "runId": "47707420004",
+      "sureSn": 30
+    },
+    {
+      "ad": "Panel",
       "zaman": "2026-12-06T21:59:55Z",
       "durum": "warn",
       "runId": "47707293145",
@@ -2482,9 +2496,9 @@
     {
       "ad": "Panel",
       "zaman": "2026-12-06T21:59:54Z",
-      "durum": "warn",
+      "durum": "ok",
       "runId": "47707291214",
-      "sureSn": 24
+      "sureSn": 68
     },
     {
       "ad": "Panel",
@@ -2562,34 +2576,20 @@
       "durum": "warn",
       "runId": "47706739087",
       "sureSn": 3
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-12-06T21:53:42Z",
-      "durum": "ok",
-      "runId": "47706690146",
-      "sureSn": 34
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-12-06T21:53:42Z",
-      "durum": "ok",
-      "runId": "47706689925",
-      "sureSn": 41
     }
   ],
   "workflowTurOzet": [
     {
       "ad": "Panel",
-      "toplam": 16,
-      "oran": 56,
-      "ortSureSn": 35
+      "toplam": 17,
+      "oran": 59,
+      "ortSureSn": 36
     },
     {
       "ad": "Webhook",
-      "toplam": 17,
-      "oran": 71,
-      "ortSureSn": 44
+      "toplam": 18,
+      "oran": 72,
+      "ortSureSn": 43
     },
     {
       "ad": "Gönder",
@@ -2599,13 +2599,13 @@
     },
     {
       "ad": "Dinle",
-      "toplam": 2,
+      "toplam": 1,
       "oran": 100,
-      "ortSureSn": 34
+      "ortSureSn": 35
     },
     {
       "ad": "Aforizma",
-      "toplam": 2,
+      "toplam": 1,
       "oran": 100,
       "ortSureSn": 14
     }
