@@ -1,7 +1,7 @@
 {
-  "uretim_zamani": "2026-12-07T00:49:06.408340+03:00",
+  "uretim_zamani": "2026-12-07T00:51:14.539815+03:00",
   "heroStats": {
-    "haftaTamamlamaYuzdesi": 57
+    "haftaTamamlamaYuzdesi": 60
   },
   "heatmap": [
     {
@@ -1168,27 +1168,27 @@
     {
       "tarih": "06 December 2026",
       "tarih_iso": "2026-12-06",
-      "level": 0,
+      "level": 1,
       "rutinler": [
         {
           "isim": "Fransızca çalışma",
-          "durum": null
+          "durum": "Yapılmadı"
         },
         {
           "isim": "Sabah telefonsuzluğu",
-          "durum": null
+          "durum": "Yapılmadı"
         },
         {
           "isim": "Gece telefonsuzluğu",
-          "durum": null
+          "durum": "Yapılmadı"
         },
         {
           "isim": "Verimli video izleme",
-          "durum": null
+          "durum": "Yapılmadı"
         },
         {
           "isim": "Mewing",
-          "durum": null
+          "durum": "Yapıldı"
         }
       ]
     },
@@ -1239,7 +1239,7 @@
     },
     {
       "isim": "Mewing",
-      "oran": 90
+      "oran": 91
     }
   ],
   "haftalikRutinHeatmap": [
@@ -2473,11 +2473,18 @@
   ],
   "workflowGecmisi": [
     {
+      "ad": "Panel",
+      "zaman": "2026-12-06T21:50:59Z",
+      "durum": "warn",
+      "runId": "47706412434",
+      "sureSn": 3
+    },
+    {
       "ad": "Webhook",
       "zaman": "2026-12-06T21:48:18Z",
-      "durum": "warn",
+      "durum": "ok",
       "runId": "47706140558",
-      "sureSn": 3
+      "sureSn": 166
     },
     {
       "ad": "Webhook",
@@ -2496,9 +2503,9 @@
     {
       "ad": "Panel",
       "zaman": "2026-12-06T21:48:09Z",
-      "durum": "warn",
+      "durum": "ok",
       "runId": "47706125291",
-      "sureSn": 36
+      "sureSn": 82
     },
     {
       "ad": "Webhook",
@@ -2569,27 +2576,20 @@
       "durum": "ok",
       "runId": "47676083988",
       "sureSn": 35
-    },
-    {
-      "ad": "Aforizma",
-      "zaman": "2026-12-06T16:39:55Z",
-      "durum": "ok",
-      "runId": "47674409407",
-      "sureSn": 14
     }
   ],
   "workflowTurOzet": [
     {
-      "ad": "Webhook",
-      "toplam": 13,
-      "oran": 62,
-      "ortSureSn": 95
+      "ad": "Panel",
+      "toplam": 17,
+      "oran": 82,
+      "ortSureSn": 42
     },
     {
-      "ad": "Panel",
-      "toplam": 16,
-      "oran": 81,
-      "ortSureSn": 42
+      "ad": "Webhook",
+      "toplam": 12,
+      "oran": 67,
+      "ortSureSn": 114
     },
     {
       "ad": "Gönder",
