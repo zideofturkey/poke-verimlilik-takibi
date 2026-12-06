@@ -1,5 +1,5 @@
 {
-  "uretim_zamani": "2026-12-07T01:39:56.615236+03:00",
+  "uretim_zamani": "2026-12-07T01:49:16.250824+03:00",
   "heroStats": {
     "haftaTamamlamaYuzdesi": 66
   },
@@ -1560,7 +1560,7 @@
         },
         {
           "metin": "Dolap'a yeni ürünler girme",
-          "durum": "Bekliyor"
+          "durum": "Yapıldı"
         },
         {
           "metin": "Oda tozu alma",
@@ -2474,10 +2474,31 @@
   "workflowGecmisi": [
     {
       "ad": "Panel",
-      "zaman": "2026-12-06T22:39:37Z",
+      "zaman": "2026-12-06T22:49:02Z",
       "durum": "warn",
-      "runId": "47711434322",
+      "runId": "47712385024",
       "sureSn": 3
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-12-06T22:48:46Z",
+      "durum": "warn",
+      "runId": "47712356666",
+      "sureSn": 2
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-12-06T22:48:35Z",
+      "durum": "ok",
+      "runId": "47712337661",
+      "sureSn": 31
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-06T22:39:37Z",
+      "durum": "ok",
+      "runId": "47711434322",
+      "sureSn": 45
     },
     {
       "ad": "Panel",
@@ -2555,47 +2576,26 @@
       "durum": "ok",
       "runId": "47707190412",
       "sureSn": 44
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-06T21:54:18Z",
-      "durum": "ok",
-      "runId": "47706749468",
-      "sureSn": 77
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-06T21:54:13Z",
-      "durum": "warn",
-      "runId": "47706741442",
-      "sureSn": 7
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-06T21:54:12Z",
-      "durum": "warn",
-      "runId": "47706739236",
-      "sureSn": 24
     }
   ],
   "workflowTurOzet": [
     {
       "ad": "Panel",
-      "toplam": 18,
-      "oran": 61,
-      "ortSureSn": 36
+      "toplam": 17,
+      "oran": 59,
+      "ortSureSn": 35
     },
     {
       "ad": "Webhook",
-      "toplam": 18,
-      "oran": 72,
-      "ortSureSn": 43
+      "toplam": 20,
+      "oran": 70,
+      "ortSureSn": 40
     },
     {
       "ad": "Gönder",
-      "toplam": 2,
+      "toplam": 1,
       "oran": 100,
-      "ortSureSn": 24
+      "ortSureSn": 22
     },
     {
       "ad": "Dinle",
