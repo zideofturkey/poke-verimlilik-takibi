@@ -1,5 +1,5 @@
 {
-  "uretim_zamani": "2026-12-07T21:01:26.777076+03:00",
+  "uretim_zamani": "2026-12-07T21:14:46.466883+03:00",
   "heroStats": {
     "haftaTamamlamaYuzdesi": 66
   },
@@ -2474,10 +2474,31 @@
   "workflowGecmisi": [
     {
       "ad": "Panel",
-      "zaman": "2026-12-07T18:01:08Z",
+      "zaman": "2026-12-07T18:14:27Z",
       "durum": "warn",
-      "runId": "47885644033",
+      "runId": "47888261049",
       "sureSn": 4
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-12-07T18:14:02Z",
+      "durum": "ok",
+      "runId": "47888181858",
+      "sureSn": 29
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-12-07T18:11:05Z",
+      "durum": "warn",
+      "runId": "47887599650",
+      "sureSn": 3
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-07T18:01:08Z",
+      "durum": "ok",
+      "runId": "47885644033",
+      "sureSn": 48
     },
     {
       "ad": "Gönder",
@@ -2555,47 +2576,26 @@
       "durum": "ok",
       "runId": "47773768566",
       "sureSn": 35
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-07T06:01:06Z",
-      "durum": "ok",
-      "runId": "47760525653",
-      "sureSn": 48
-    },
-    {
-      "ad": "Gönder",
-      "zaman": "2026-12-07T06:00:46Z",
-      "durum": "ok",
-      "runId": "47760479683",
-      "sureSn": 23
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-07T04:02:56Z",
-      "durum": "ok",
-      "runId": "47746471534",
-      "sureSn": 42
     }
   ],
   "workflowTurOzet": [
     {
       "ad": "Panel",
-      "toplam": 19,
-      "oran": 63,
-      "ortSureSn": 36
+      "toplam": 18,
+      "oran": 72,
+      "ortSureSn": 39
+    },
+    {
+      "ad": "Webhook",
+      "toplam": 11,
+      "oran": 82,
+      "ortSureSn": 69
     },
     {
       "ad": "Gönder",
       "toplam": 4,
       "oran": 100,
       "ortSureSn": 24
-    },
-    {
-      "ad": "Webhook",
-      "toplam": 10,
-      "oran": 90,
-      "ortSureSn": 76
     },
     {
       "ad": "Aforizma",
@@ -2802,6 +2802,11 @@
   "hataGecmisi": [
     {
       "tarih": "2026-12-07",
+      "saat": "21:14",
+      "baglam": "slm_sorgula deneme 1/5 (model=qwen2.5:7b)"
+    },
+    {
+      "tarih": "2026-12-07",
       "saat": "18:09",
       "baglam": "slm_sorgula deneme 2/5 (model=qwen2.5:7b)"
     },
@@ -2869,11 +2874,6 @@
       "tarih": "2026-12-04",
       "saat": "15:48",
       "baglam": "slm_sorgula deneme 1/5 (model=qwen2.5:7b)"
-    },
-    {
-      "tarih": "2026-12-04",
-      "saat": "00:22",
-      "baglam": "slm_sorgula deneme 2/5 (model=qwen2.5:7b)"
     }
   ]
 }
