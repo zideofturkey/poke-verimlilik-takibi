@@ -1,5 +1,5 @@
 {
-  "uretim_zamani": "2026-12-07T01:49:16.250824+03:00",
+  "uretim_zamani": "2026-12-07T07:03:17.318916+03:00",
   "heroStats": {
     "haftaTamamlamaYuzdesi": 66
   },
@@ -2349,7 +2349,7 @@
         },
         {
           "hedef": "Dolap'a yeni ürünler ekleme",
-          "durum": "Bekliyor"
+          "durum": "Yapıldı"
         }
       ]
     },
@@ -2474,17 +2474,59 @@
   "workflowGecmisi": [
     {
       "ad": "Panel",
-      "zaman": "2026-12-06T22:49:02Z",
+      "zaman": "2026-12-07T04:02:56Z",
       "durum": "warn",
+      "runId": "47746471534",
+      "sureSn": 2
+    },
+    {
+      "ad": "Aforizma",
+      "zaman": "2026-12-07T03:53:32Z",
+      "durum": "ok",
+      "runId": "47745443227",
+      "sureSn": 25
+    },
+    {
+      "ad": "Analiz",
+      "zaman": "2026-12-06T23:41:09Z",
+      "durum": "ok",
+      "runId": "47717677495",
+      "sureSn": 541
+    },
+    {
+      "ad": "Dinle",
+      "zaman": "2026-12-06T23:12:10Z",
+      "durum": "ok",
+      "runId": "47714761297",
+      "sureSn": 28
+    },
+    {
+      "ad": "Aforizma",
+      "zaman": "2026-12-06T22:55:46Z",
+      "durum": "ok",
+      "runId": "47713061110",
+      "sureSn": 15
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-06T22:49:15Z",
+      "durum": "warn",
+      "runId": "47712407353",
+      "sureSn": 38
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-06T22:49:02Z",
+      "durum": "ok",
       "runId": "47712385024",
-      "sureSn": 3
+      "sureSn": 35
     },
     {
       "ad": "Webhook",
       "zaman": "2026-12-06T22:48:46Z",
-      "durum": "warn",
+      "durum": "ok",
       "runId": "47712356666",
-      "sureSn": 2
+      "sureSn": 33
     },
     {
       "ad": "Webhook",
@@ -2534,80 +2576,38 @@
       "durum": "warn",
       "runId": "47707287200",
       "sureSn": 7
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-12-06T21:59:30Z",
-      "durum": "warn",
-      "runId": "47707255538",
-      "sureSn": 39
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-12-06T21:59:26Z",
-      "durum": "ok",
-      "runId": "47707247728",
-      "sureSn": 32
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-06T21:59:25Z",
-      "durum": "ok",
-      "runId": "47707246342",
-      "sureSn": 52
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-12-06T21:59:25Z",
-      "durum": "ok",
-      "runId": "47707245551",
-      "sureSn": 29
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-12-06T21:59:24Z",
-      "durum": "ok",
-      "runId": "47707244181",
-      "sureSn": 36
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-12-06T21:58:49Z",
-      "durum": "ok",
-      "runId": "47707190412",
-      "sureSn": 44
     }
   ],
   "workflowTurOzet": [
     {
       "ad": "Panel",
       "toplam": 17,
-      "oran": 59,
-      "ortSureSn": 35
+      "oran": 53,
+      "ortSureSn": 34
     },
     {
-      "ad": "Webhook",
-      "toplam": 20,
-      "oran": 70,
-      "ortSureSn": 40
+      "ad": "Aforizma",
+      "toplam": 2,
+      "oran": 100,
+      "ortSureSn": 20
     },
     {
-      "ad": "Gönder",
+      "ad": "Analiz",
       "toplam": 1,
       "oran": 100,
-      "ortSureSn": 22
+      "ortSureSn": 541
     },
     {
       "ad": "Dinle",
       "toplam": 1,
       "oran": 100,
-      "ortSureSn": 35
+      "ortSureSn": 28
     },
     {
-      "ad": "Aforizma",
-      "toplam": 1,
-      "oran": 100,
-      "ortSureSn": 14
+      "ad": "Webhook",
+      "toplam": 19,
+      "oran": 74,
+      "ortSureSn": 43
     }
   ],
   "kocKararlari": [],
@@ -2789,6 +2789,16 @@
   ],
   "hataGecmisi": [
     {
+      "tarih": "2026-12-07",
+      "saat": "02:48",
+      "baglam": "slm_sorgula deneme 2/5 (model=qwen2.5:14b)"
+    },
+    {
+      "tarih": "2026-12-07",
+      "saat": "02:46",
+      "baglam": "slm_sorgula deneme 1/5 (model=qwen2.5:14b)"
+    },
+    {
       "tarih": "2026-12-06",
       "saat": "09:51",
       "baglam": "slm_sorgula deneme 2/5 (model=qwen2.5:7b)"
@@ -2851,16 +2861,6 @@
     {
       "tarih": "2026-12-03",
       "saat": "11:02",
-      "baglam": "slm_sorgula deneme 1/5 (model=qwen2.5:7b)"
-    },
-    {
-      "tarih": "2026-12-03",
-      "saat": "09:52",
-      "baglam": "slm_sorgula deneme 1/5 (model=qwen2.5:7b)"
-    },
-    {
-      "tarih": "2026-12-02",
-      "saat": "11:11",
       "baglam": "slm_sorgula deneme 1/5 (model=qwen2.5:7b)"
     }
   ]
