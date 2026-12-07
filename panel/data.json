@@ -1,5 +1,5 @@
 {
-  "uretim_zamani": "2026-12-07T13:01:22.194581+03:00",
+  "uretim_zamani": "2026-12-07T17:01:24.730179+03:00",
   "heroStats": {
     "haftaTamamlamaYuzdesi": 66
   },
@@ -2474,10 +2474,31 @@
   "workflowGecmisi": [
     {
       "ad": "Panel",
-      "zaman": "2026-12-07T10:01:03Z",
+      "zaman": "2026-12-07T14:01:06Z",
       "durum": "warn",
-      "runId": "47795835646",
+      "runId": "47836923181",
       "sureSn": 4
+    },
+    {
+      "ad": "Gönder",
+      "zaman": "2026-12-07T14:00:46Z",
+      "durum": "ok",
+      "runId": "47836855821",
+      "sureSn": 24
+    },
+    {
+      "ad": "Temizle",
+      "zaman": "2026-12-07T12:47:54Z",
+      "durum": "ok",
+      "runId": "47823779493",
+      "sureSn": 22
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-07T10:01:03Z",
+      "durum": "ok",
+      "runId": "47795835646",
+      "sureSn": 44
     },
     {
       "ad": "Gönder",
@@ -2555,27 +2576,6 @@
       "durum": "ok",
       "runId": "47712385024",
       "sureSn": 35
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-12-06T22:48:46Z",
-      "durum": "ok",
-      "runId": "47712356666",
-      "sureSn": 33
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-12-06T22:48:35Z",
-      "durum": "ok",
-      "runId": "47712337661",
-      "sureSn": 31
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-06T22:39:37Z",
-      "durum": "ok",
-      "runId": "47711434322",
-      "sureSn": 45
     }
   ],
   "workflowTurOzet": [
@@ -2583,11 +2583,17 @@
       "ad": "Panel",
       "toplam": 17,
       "oran": 59,
-      "ortSureSn": 36
+      "ortSureSn": 34
     },
     {
       "ad": "Gönder",
-      "toplam": 2,
+      "toplam": 3,
+      "oran": 100,
+      "ortSureSn": 23
+    },
+    {
+      "ad": "Temizle",
+      "toplam": 1,
       "oran": 100,
       "ortSureSn": 22
     },
@@ -2611,8 +2617,8 @@
     },
     {
       "ad": "Webhook",
-      "toplam": 16,
-      "oran": 75,
+      "toplam": 14,
+      "oran": 86,
       "ortSureSn": 44
     }
   ],
