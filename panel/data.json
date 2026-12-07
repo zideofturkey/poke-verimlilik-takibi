@@ -1,5 +1,5 @@
 {
-  "uretim_zamani": "2026-12-07T07:03:17.318916+03:00",
+  "uretim_zamani": "2026-12-07T09:01:27.597361+03:00",
   "heroStats": {
     "haftaTamamlamaYuzdesi": 66
   },
@@ -1608,7 +1608,7 @@
         },
         {
           "metin": "ModaSpot kurulumlarını yapma geç kalmadan",
-          "durum": "Bekliyor"
+          "durum": "Süresi Doldu"
         },
         {
           "metin": "Kitaplı kahve",
@@ -2474,10 +2474,24 @@
   "workflowGecmisi": [
     {
       "ad": "Panel",
-      "zaman": "2026-12-07T04:02:56Z",
+      "zaman": "2026-12-07T06:01:06Z",
       "durum": "warn",
+      "runId": "47760525653",
+      "sureSn": 5
+    },
+    {
+      "ad": "Gönder",
+      "zaman": "2026-12-07T06:00:46Z",
+      "durum": "ok",
+      "runId": "47760479683",
+      "sureSn": 23
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-07T04:02:56Z",
+      "durum": "ok",
       "runId": "47746471534",
-      "sureSn": 2
+      "sureSn": 42
     },
     {
       "ad": "Aforizma",
@@ -2562,28 +2576,20 @@
       "durum": "warn",
       "runId": "47707293145",
       "sureSn": 3
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-06T21:59:54Z",
-      "durum": "ok",
-      "runId": "47707291214",
-      "sureSn": 68
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-06T21:59:51Z",
-      "durum": "warn",
-      "runId": "47707287200",
-      "sureSn": 7
     }
   ],
   "workflowTurOzet": [
     {
       "ad": "Panel",
-      "toplam": 17,
-      "oran": 53,
-      "ortSureSn": 34
+      "toplam": 18,
+      "oran": 56,
+      "ortSureSn": 35
+    },
+    {
+      "ad": "Gönder",
+      "toplam": 1,
+      "oran": 100,
+      "ortSureSn": 23
     },
     {
       "ad": "Aforizma",
@@ -2605,8 +2611,8 @@
     },
     {
       "ad": "Webhook",
-      "toplam": 19,
-      "oran": 74,
+      "toplam": 17,
+      "oran": 71,
       "ortSureSn": 43
     }
   ],
