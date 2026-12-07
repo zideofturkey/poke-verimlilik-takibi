@@ -1,5 +1,5 @@
 {
-  "uretim_zamani": "2026-12-07T23:41:47.075637+03:00",
+  "uretim_zamani": "2026-12-07T23:47:50.102889+03:00",
   "heroStats": {
     "haftaTamamlamaYuzdesi": 74
   },
@@ -1540,11 +1540,11 @@
       "gorevler": [
         {
           "metin": "10.00 okulu",
-          "durum": "Bekliyor"
+          "durum": "Yapıldı"
         },
         {
           "metin": "staj belgelerini hazırlama",
-          "durum": "Bekliyor"
+          "durum": "Yapıldı"
         },
         {
           "metin": "into the wild bitirme",
@@ -1556,11 +1556,11 @@
         },
         {
           "metin": "proje prototipini hazırlama",
-          "durum": "Bekliyor"
+          "durum": "Yapıldı"
         },
         {
           "metin": "Doğru Spot calender duties",
-          "durum": "Bekliyor"
+          "durum": "Yapıldı"
         }
       ]
     },
@@ -2478,10 +2478,66 @@
   "workflowGecmisi": [
     {
       "ad": "Panel",
-      "zaman": "2026-12-07T20:41:30Z",
+      "zaman": "2026-12-07T20:47:25Z",
       "durum": "warn",
-      "runId": "47914305633",
+      "runId": "47915441580",
+      "sureSn": 11
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-07T20:47:23Z",
+      "durum": "warn",
+      "runId": "47915434611",
       "sureSn": 4
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-07T20:47:13Z",
+      "durum": "warn",
+      "runId": "47915405079",
+      "sureSn": 12
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-07T20:47:13Z",
+      "durum": "warn",
+      "runId": "47915404113",
+      "sureSn": 21
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-12-07T20:46:55Z",
+      "durum": "ok",
+      "runId": "47915345839",
+      "sureSn": 31
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-12-07T20:46:52Z",
+      "durum": "ok",
+      "runId": "47915336428",
+      "sureSn": 38
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-12-07T20:46:41Z",
+      "durum": "ok",
+      "runId": "47915302129",
+      "sureSn": 37
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-12-07T20:46:38Z",
+      "durum": "ok",
+      "runId": "47915293309",
+      "sureSn": 41
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-07T20:41:30Z",
+      "durum": "ok",
+      "runId": "47914305633",
+      "sureSn": 43
     },
     {
       "ad": "Panel",
@@ -2524,76 +2580,20 @@
       "durum": "warn",
       "runId": "47913591642",
       "sureSn": 21
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-12-07T20:37:24Z",
-      "durum": "ok",
-      "runId": "47913527545",
-      "sureSn": 45
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-12-07T20:37:14Z",
-      "durum": "ok",
-      "runId": "47913496719",
-      "sureSn": 34
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-12-07T20:37:08Z",
-      "durum": "ok",
-      "runId": "47913477572",
-      "sureSn": 269
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-07T18:19:18Z",
-      "durum": "ok",
-      "runId": "47889227554",
-      "sureSn": 46
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-07T18:14:27Z",
-      "durum": "ok",
-      "runId": "47888261049",
-      "sureSn": 51
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-12-07T18:14:02Z",
-      "durum": "ok",
-      "runId": "47888181858",
-      "sureSn": 29
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-12-07T18:11:05Z",
-      "durum": "ok",
-      "runId": "47887599650",
-      "sureSn": 499
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-07T18:01:08Z",
-      "durum": "ok",
-      "runId": "47885644033",
-      "sureSn": 48
     }
   ],
   "workflowTurOzet": [
     {
       "ad": "Panel",
       "toplam": 18,
-      "oran": 78,
-      "ortSureSn": 44
+      "oran": 67,
+      "ortSureSn": 39
     },
     {
       "ad": "Webhook",
-      "toplam": 11,
+      "toplam": 12,
       "oran": 100,
-      "ortSureSn": 136
+      "ortSureSn": 129
     },
     {
       "ad": "Gönder",
@@ -2603,9 +2603,9 @@
     },
     {
       "ad": "Aforizma",
-      "toplam": 3,
+      "toplam": 2,
       "oran": 100,
-      "ortSureSn": 19
+      "ortSureSn": 22
     },
     {
       "ad": "Temizle",
