@@ -1,5 +1,5 @@
 {
-  "uretim_zamani": "2026-12-07T23:47:50.102889+03:00",
+  "uretim_zamani": "2026-12-07T23:53:40.963806+03:00",
   "heroStats": {
     "haftaTamamlamaYuzdesi": 74
   },
@@ -1552,7 +1552,7 @@
         },
         {
           "metin": "oda tozu alma",
-          "durum": "Bekliyor"
+          "durum": "Yapılmadı"
         },
         {
           "metin": "proje prototipini hazırlama",
@@ -2478,10 +2478,24 @@
   "workflowGecmisi": [
     {
       "ad": "Panel",
-      "zaman": "2026-12-07T20:47:25Z",
+      "zaman": "2026-12-07T20:53:21Z",
       "durum": "warn",
+      "runId": "47916549281",
+      "sureSn": 4
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-12-07T20:52:39Z",
+      "durum": "ok",
+      "runId": "47916422675",
+      "sureSn": 48
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-07T20:47:25Z",
+      "durum": "ok",
       "runId": "47915441580",
-      "sureSn": 11
+      "sureSn": 54
     },
     {
       "ad": "Panel",
@@ -2566,34 +2580,20 @@
       "durum": "ok",
       "runId": "47913834702",
       "sureSn": 42
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-07T20:38:03Z",
-      "durum": "warn",
-      "runId": "47913651248",
-      "sureSn": 43
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-07T20:37:44Z",
-      "durum": "warn",
-      "runId": "47913591642",
-      "sureSn": 21
     }
   ],
   "workflowTurOzet": [
     {
       "ad": "Panel",
-      "toplam": 18,
-      "oran": 67,
-      "ortSureSn": 39
+      "toplam": 19,
+      "oran": 68,
+      "ortSureSn": 40
     },
     {
       "ad": "Webhook",
-      "toplam": 12,
+      "toplam": 13,
       "oran": 100,
-      "ortSureSn": 129
+      "ortSureSn": 123
     },
     {
       "ad": "Gönder",
@@ -2615,15 +2615,9 @@
     },
     {
       "ad": "Dinle",
-      "toplam": 2,
-      "oran": 100,
-      "ortSureSn": 32
-    },
-    {
-      "ad": "Analiz",
       "toplam": 1,
       "oran": 100,
-      "ortSureSn": 541
+      "ortSureSn": 35
     }
   ],
   "kocKararlari": [],
