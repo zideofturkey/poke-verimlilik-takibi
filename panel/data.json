@@ -1,5 +1,5 @@
 {
-  "uretim_zamani": "2026-12-09T01:29:08.359196+03:00",
+  "uretim_zamani": "2026-12-09T01:30:08.845432+03:00",
   "heroStats": {
     "haftaTamamlamaYuzdesi": 63
   },
@@ -1552,7 +1552,7 @@
         },
         {
           "metin": "Dijital Erişikebilirlik sunum provası",
-          "durum": "Bekliyor"
+          "durum": "Yapıldı"
         }
       ]
     },
@@ -2469,18 +2469,25 @@
   ],
   "workflowGecmisi": [
     {
+      "ad": "Panel",
+      "zaman": "2026-12-08T22:29:34Z",
+      "durum": "warn",
+      "runId": "48176926873",
+      "sureSn": 19
+    },
+    {
       "ad": "Webhook",
       "zaman": "2026-12-08T22:28:32Z",
-      "durum": "warn",
+      "durum": "ok",
       "runId": "48176746793",
-      "sureSn": 4
+      "sureSn": 69
     },
     {
       "ad": "Panel",
       "zaman": "2026-12-08T22:28:27Z",
-      "durum": "warn",
+      "durum": "ok",
       "runId": "48176732780",
-      "sureSn": 15
+      "sureSn": 63
     },
     {
       "ad": "Panel",
@@ -2565,27 +2572,20 @@
       "durum": "ok",
       "runId": "48176349073",
       "sureSn": 32
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-12-08T22:26:11Z",
-      "durum": "ok",
-      "runId": "48176335117",
-      "sureSn": 40
     }
   ],
   "workflowTurOzet": [
     {
-      "ad": "Webhook",
-      "toplam": 13,
-      "oran": 85,
-      "ortSureSn": 54
+      "ad": "Panel",
+      "toplam": 19,
+      "oran": 53,
+      "ortSureSn": 34
     },
     {
-      "ad": "Panel",
-      "toplam": 18,
-      "oran": 50,
-      "ortSureSn": 32
+      "ad": "Webhook",
+      "toplam": 12,
+      "oran": 92,
+      "ortSureSn": 61
     },
     {
       "ad": "Dinle",
