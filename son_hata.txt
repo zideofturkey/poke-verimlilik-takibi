@@ -1,4 +1,4 @@
-Zaman: 2026-12-07T23:41:00.966148+03:00
+Zaman: 2026-12-08T10:19:08.355421+03:00
 Bağlam: slm_sorgula deneme 1/5 (model=qwen2.5:7b)
 
 Traceback (most recent call last):
