@@ -1,7 +1,7 @@
 {
-  "uretim_zamani": "2026-12-09T23:31:14.781887+03:00",
+  "uretim_zamani": "2026-12-09T23:31:58.188080+03:00",
   "heroStats": {
-    "haftaTamamlamaYuzdesi": 66
+    "haftaTamamlamaYuzdesi": 69
   },
   "heatmap": [
     {
@@ -1195,7 +1195,7 @@
     {
       "tarih": "09 December 2026",
       "tarih_iso": "2026-12-09",
-      "level": 1,
+      "level": 2,
       "rutinler": [
         {
           "isim": "Fransızca çalışma",
@@ -1211,7 +1211,7 @@
         },
         {
           "isim": "Verimli video izleme",
-          "durum": "Yapılmadı"
+          "durum": "Yapıldı"
         },
         {
           "isim": "Mewing",
@@ -2483,10 +2483,17 @@
   "workflowGecmisi": [
     {
       "ad": "Panel",
+      "zaman": "2026-12-09T20:31:20Z",
+      "durum": "warn",
+      "runId": "48398615603",
+      "sureSn": 23
+    },
+    {
+      "ad": "Panel",
       "zaman": "2026-12-09T20:30:59Z",
       "durum": "warn",
       "runId": "48398547865",
-      "sureSn": 2
+      "sureSn": 24
     },
     {
       "ad": "Panel",
@@ -2498,16 +2505,16 @@
     {
       "ad": "Panel",
       "zaman": "2026-12-09T20:30:55Z",
-      "durum": "warn",
+      "durum": "ok",
       "runId": "48398530672",
-      "sureSn": 4
+      "sureSn": 46
     },
     {
       "ad": "Webhook",
       "zaman": "2026-12-09T20:30:45Z",
-      "durum": "warn",
+      "durum": "ok",
       "runId": "48398497929",
-      "sureSn": 3
+      "sureSn": 40
     },
     {
       "ad": "Webhook",
@@ -2578,27 +2585,20 @@
       "durum": "ok",
       "runId": "48318738275",
       "sureSn": 22
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-09T12:53:23Z",
-      "durum": "ok",
-      "runId": "48306322196",
-      "sureSn": 48
     }
   ],
   "workflowTurOzet": [
     {
       "ad": "Panel",
-      "toplam": 19,
-      "oran": 58,
-      "ortSureSn": 35
+      "toplam": 20,
+      "oran": 60,
+      "ortSureSn": 38
     },
     {
       "ad": "Webhook",
-      "toplam": 12,
-      "oran": 83,
-      "ortSureSn": 70
+      "toplam": 11,
+      "oran": 91,
+      "ortSureSn": 77
     },
     {
       "ad": "Dinle",
