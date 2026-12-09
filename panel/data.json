@@ -1,5 +1,5 @@
 {
-  "uretim_zamani": "2026-12-09T18:17:08.504845+03:00",
+  "uretim_zamani": "2026-12-09T20:01:40.768760+03:00",
   "heroStats": {
     "haftaTamamlamaYuzdesi": 63
   },
@@ -1511,26 +1511,43 @@
       "tarih": "7 - 13 Ara",
       "tarih_iso": "2026-12-07",
       "level": 0,
-      "maks": 1,
-      "rutinler": []
+      "maks": 4,
+      "rutinler": [
+        {
+          "isim": "Oda tozu alma",
+          "durum": "Bekliyor"
+        },
+        {
+          "isim": "Uzun metraj izlence",
+          "durum": "Bekliyor"
+        },
+        {
+          "isim": "Making Music",
+          "durum": "Bekliyor"
+        },
+        {
+          "isim": "Haftada 3 gün spor",
+          "durum": "Bekliyor"
+        }
+      ]
     }
   ],
   "haftalikRutinOranlari": [
     {
       "isim": "Oda tozu alma",
-      "oran": 64
+      "oran": 58
     },
     {
       "isim": "Uzun metraj izlence",
-      "oran": 73
+      "oran": 67
     },
     {
       "isim": "Making Music",
-      "oran": 55
+      "oran": 50
     },
     {
       "isim": "Haftada 3 gün spor",
-      "oran": 45
+      "oran": 42
     }
   ],
   "gunlukGorevGecmisi": [
@@ -2466,10 +2483,24 @@
   "workflowGecmisi": [
     {
       "ad": "Panel",
-      "zaman": "2026-12-09T15:16:41Z",
+      "zaman": "2026-12-09T17:01:11Z",
       "durum": "warn",
+      "runId": "48356344973",
+      "sureSn": 5
+    },
+    {
+      "ad": "Gönder",
+      "zaman": "2026-12-09T17:00:47Z",
+      "durum": "ok",
+      "runId": "48356253393",
+      "sureSn": 27
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-09T15:16:41Z",
+      "durum": "ok",
       "runId": "48334251658",
-      "sureSn": 4
+      "sureSn": 52
     },
     {
       "ad": "Panel",
@@ -2554,20 +2585,6 @@
       "durum": "ok",
       "runId": "48201392522",
       "sureSn": 14
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-08T22:32:38Z",
-      "durum": "ok",
-      "runId": "48177490619",
-      "sureSn": 47
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-12-08T22:32:03Z",
-      "durum": "ok",
-      "runId": "48177386141",
-      "sureSn": 42
     }
   ],
   "workflowTurOzet": [
