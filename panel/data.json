@@ -1,7 +1,7 @@
 {
-  "uretim_zamani": "2026-12-10T00:54:50.353189+03:00",
+  "uretim_zamani": "2026-12-10T00:58:17.647112+03:00",
   "heroStats": {
-    "haftaTamamlamaYuzdesi": 60
+    "haftaTamamlamaYuzdesi": 63
   },
   "heatmap": [
     {
@@ -1168,7 +1168,7 @@
     {
       "tarih": "09 December 2026",
       "tarih_iso": "2026-12-09",
-      "level": 4,
+      "level": 5,
       "rutinler": [
         {
           "isim": "Fransızca çalışma",
@@ -1188,7 +1188,7 @@
         },
         {
           "isim": "Mewing",
-          "durum": "Yapılmadı"
+          "durum": "Yapıldı"
         }
       ]
     },
@@ -2483,17 +2483,31 @@
   "workflowGecmisi": [
     {
       "ad": "Panel",
+      "zaman": "2026-12-09T21:57:57Z",
+      "durum": "warn",
+      "runId": "48414984063",
+      "sureSn": 4
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-12-09T21:57:26Z",
+      "durum": "ok",
+      "runId": "48414891311",
+      "sureSn": 34
+    },
+    {
+      "ad": "Panel",
       "zaman": "2026-12-09T21:54:47Z",
       "durum": "warn",
       "runId": "48414406257",
-      "sureSn": 0
+      "sureSn": 50
     },
     {
       "ad": "Panel",
       "zaman": "2026-12-09T21:54:36Z",
       "durum": "warn",
       "runId": "48414371669",
-      "sureSn": 2
+      "sureSn": 13
     },
     {
       "ad": "Panel",
@@ -2512,9 +2526,9 @@
     {
       "ad": "Panel",
       "zaman": "2026-12-09T21:54:32Z",
-      "durum": "warn",
+      "durum": "ok",
       "runId": "48414361419",
-      "sureSn": 4
+      "sureSn": 45
     },
     {
       "ad": "Webhook",
@@ -2533,9 +2547,9 @@
     {
       "ad": "Webhook",
       "zaman": "2026-12-09T21:54:02Z",
-      "durum": "warn",
+      "durum": "ok",
       "runId": "48414266293",
-      "sureSn": 3
+      "sureSn": 50
     },
     {
       "ad": "Webhook",
@@ -2571,20 +2585,6 @@
       "durum": "ok",
       "runId": "48398615603",
       "sureSn": 63
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-09T20:30:59Z",
-      "durum": "warn",
-      "runId": "48398547865",
-      "sureSn": 24
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-09T20:30:56Z",
-      "durum": "warn",
-      "runId": "48398535099",
-      "sureSn": 5
     }
   ],
   "workflowTurOzet": [
@@ -2592,13 +2592,13 @@
       "ad": "Panel",
       "toplam": 19,
       "oran": 63,
-      "ortSureSn": 34
+      "ortSureSn": 36
     },
     {
       "ad": "Webhook",
       "toplam": 12,
-      "oran": 92,
-      "ortSureSn": 93
+      "oran": 100,
+      "ortSureSn": 96
     },
     {
       "ad": "Dinle",
