@@ -1,5 +1,5 @@
 {
-  "uretim_zamani": "2026-12-10T08:52:53.031579+03:00",
+  "uretim_zamani": "2026-12-10T09:01:21.440594+03:00",
   "heroStats": {
     "haftaTamamlamaYuzdesi": 63
   },
@@ -1639,7 +1639,7 @@
         },
         {
           "metin": "into the wild bitirme",
-          "durum": "Bekliyor"
+          "durum": "Süresi Doldu"
         },
         {
           "metin": "oda tozu alma",
@@ -2487,10 +2487,24 @@
   "workflowGecmisi": [
     {
       "ad": "Panel",
-      "zaman": "2026-12-10T05:52:27Z",
+      "zaman": "2026-12-10T06:01:01Z",
       "durum": "warn",
+      "runId": "48483954686",
+      "sureSn": 4
+    },
+    {
+      "ad": "Gönder",
+      "zaman": "2026-12-10T06:00:46Z",
+      "durum": "ok",
+      "runId": "48483918231",
+      "sureSn": 18
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-10T05:52:27Z",
+      "durum": "ok",
       "runId": "48482858858",
-      "sureSn": 3
+      "sureSn": 47
     },
     {
       "ad": "Aforizma",
@@ -2575,20 +2589,6 @@
       "durum": "ok",
       "runId": "48414275294",
       "sureSn": 31
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-12-09T21:54:02Z",
-      "durum": "ok",
-      "runId": "48414266293",
-      "sureSn": 50
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-12-09T21:54:01Z",
-      "durum": "ok",
-      "runId": "48414264637",
-      "sureSn": 35
     }
   ],
   "workflowTurOzet": [
@@ -2597,6 +2597,12 @@
       "toplam": 19,
       "oran": 63,
       "ortSureSn": 36
+    },
+    {
+      "ad": "Gönder",
+      "toplam": 5,
+      "oran": 80,
+      "ortSureSn": 21
     },
     {
       "ad": "Aforizma",
@@ -2615,12 +2621,6 @@
       "toplam": 1,
       "oran": 100,
       "ortSureSn": 26
-    },
-    {
-      "ad": "Gönder",
-      "toplam": 5,
-      "oran": 80,
-      "ortSureSn": 22
     }
   ],
   "kocKararlari": [],
