@@ -1,5 +1,5 @@
 {
-  "uretim_zamani": "2026-12-10T17:01:28.527780+03:00",
+  "uretim_zamani": "2026-12-10T21:01:34.477901+03:00",
   "heroStats": {
     "haftaTamamlamaYuzdesi": 63
   },
@@ -2487,10 +2487,24 @@
   "workflowGecmisi": [
     {
       "ad": "Panel",
-      "zaman": "2026-12-10T14:01:05Z",
+      "zaman": "2026-12-10T18:01:10Z",
       "durum": "warn",
-      "runId": "48562779579",
+      "runId": "48611144350",
       "sureSn": 5
+    },
+    {
+      "ad": "Gönder",
+      "zaman": "2026-12-10T18:00:46Z",
+      "durum": "ok",
+      "runId": "48611055881",
+      "sureSn": 28
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-10T14:01:05Z",
+      "durum": "ok",
+      "runId": "48562779579",
+      "sureSn": 51
     },
     {
       "ad": "Gönder",
@@ -2575,20 +2589,6 @@
       "durum": "ok",
       "runId": "48420866764",
       "sureSn": 538
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-09T21:57:57Z",
-      "durum": "ok",
-      "runId": "48414984063",
-      "sureSn": 44
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-12-09T21:57:26Z",
-      "durum": "ok",
-      "runId": "48414891311",
-      "sureSn": 34
     }
   ],
   "workflowTurOzet": [
@@ -2800,81 +2800,5 @@
       "sayi": 1
     }
   ],
-  "hataGecmisi": [
-    {
-      "tarih": "2026-12-10",
-      "saat": "01:38",
-      "baglam": "slm_sorgula deneme 3/5 (model=qwen2.5:7b)"
-    },
-    {
-      "tarih": "2026-12-10",
-      "saat": "01:36",
-      "baglam": "slm_sorgula deneme 2/5 (model=qwen2.5:7b)"
-    },
-    {
-      "tarih": "2026-12-10",
-      "saat": "01:33",
-      "baglam": "slm_sorgula deneme 1/5 (model=qwen2.5:7b)"
-    },
-    {
-      "tarih": "2026-12-10",
-      "saat": "00:49",
-      "baglam": "slm_sorgula deneme 1/5 (model=qwen2.5:7b)"
-    },
-    {
-      "tarih": "2026-12-09",
-      "saat": "15:52",
-      "baglam": "slm_sorgula deneme 2/5 (model=qwen2.5:7b)"
-    },
-    {
-      "tarih": "2026-12-09",
-      "saat": "15:50",
-      "baglam": "slm_sorgula deneme 1/5 (model=qwen2.5:7b)"
-    },
-    {
-      "tarih": "2026-12-08",
-      "saat": "10:19",
-      "baglam": "slm_sorgula deneme 1/5 (model=qwen2.5:7b)"
-    },
-    {
-      "tarih": "2026-12-07",
-      "saat": "23:41",
-      "baglam": "slm_sorgula deneme 1/5 (model=qwen2.5:7b)"
-    },
-    {
-      "tarih": "2026-12-07",
-      "saat": "21:17",
-      "baglam": "slm_sorgula deneme 2/5 (model=qwen2.5:7b)"
-    },
-    {
-      "tarih": "2026-12-07",
-      "saat": "21:14",
-      "baglam": "slm_sorgula deneme 1/5 (model=qwen2.5:7b)"
-    },
-    {
-      "tarih": "2026-12-07",
-      "saat": "18:09",
-      "baglam": "slm_sorgula deneme 2/5 (model=qwen2.5:7b)"
-    },
-    {
-      "tarih": "2026-12-07",
-      "saat": "18:07",
-      "baglam": "slm_sorgula deneme 1/5 (model=qwen2.5:7b)"
-    },
-    {
-      "tarih": "2026-12-07",
-      "saat": "02:48",
-      "baglam": "slm_sorgula deneme 2/5 (model=qwen2.5:14b)"
-    },
-    {
-      "tarih": "2026-12-07",
-      "saat": "02:46",
-      "baglam": "slm_sorgula deneme 1/5 (model=qwen2.5:14b)"
-    },
-    {
-      "tarih": "2026-12-06",
-      "saat": "09:51",
-      "baglam": "slm_sorgula deneme 2/5 (model=qwen2.5:7b)"
-    }
-  ]
+  "hataGecmisi": []
 }
