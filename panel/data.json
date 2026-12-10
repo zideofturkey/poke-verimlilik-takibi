@@ -1,7 +1,7 @@
 {
-  "uretim_zamani": "2026-12-11T01:04:01.357081+03:00",
+  "uretim_zamani": "2026-12-11T02:26:11.560438+03:00",
   "heroStats": {
-    "haftaTamamlamaYuzdesi": 57
+    "haftaTamamlamaYuzdesi": 63
   },
   "heatmap": [
     {
@@ -1168,11 +1168,11 @@
     {
       "tarih": "10 December 2026",
       "tarih_iso": "2026-12-10",
-      "level": 2,
+      "level": 4,
       "rutinler": [
         {
           "isim": "Fransızca çalışma",
-          "durum": "Yapılmadı"
+          "durum": "Yapıldı"
         },
         {
           "isim": "Sabah telefonsuzluğu",
@@ -1188,7 +1188,7 @@
         },
         {
           "isim": "Mewing",
-          "durum": "Yapılmadı"
+          "durum": "Yapıldı"
         }
       ]
     },
@@ -1223,7 +1223,7 @@
   "rutinOranlari": [
     {
       "isim": "Fransızca çalışma",
-      "oran": 84
+      "oran": 85
     },
     {
       "isim": "Sabah telefonsuzluğu",
@@ -1561,7 +1561,7 @@
         },
         {
           "metin": "Spor sonrası şeffaf dosya satın alma ve staj evraklarını tamamlama",
-          "durum": "Bekliyor"
+          "durum": "Yapıldı"
         },
         {
           "metin": "Yunus Hoca’ya okulda olduğu vakitleri sorma",
@@ -2487,10 +2487,52 @@
   "workflowGecmisi": [
     {
       "ad": "Panel",
-      "zaman": "2026-12-10T22:03:42Z",
+      "zaman": "2026-12-10T23:26:06Z",
       "durum": "warn",
+      "runId": "48672306743",
+      "sureSn": 2
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-10T23:26:04Z",
+      "durum": "warn",
+      "runId": "48672300633",
+      "sureSn": 5
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-10T23:25:54Z",
+      "durum": "warn",
+      "runId": "48672273600",
+      "sureSn": 6
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-12-10T23:25:34Z",
+      "durum": "ok",
+      "runId": "48672220922",
+      "sureSn": 36
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-12-10T23:25:31Z",
+      "durum": "ok",
+      "runId": "48672215101",
+      "sureSn": 37
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-12-10T23:25:23Z",
+      "durum": "ok",
+      "runId": "48672189681",
+      "sureSn": 35
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-10T22:03:42Z",
+      "durum": "ok",
       "runId": "48658251820",
-      "sureSn": 3
+      "sureSn": 45
     },
     {
       "ad": "Panel",
@@ -2547,62 +2589,20 @@
       "durum": "warn",
       "runId": "48633829397",
       "sureSn": 12
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-10T19:55:15Z",
-      "durum": "warn",
-      "runId": "48633819524",
-      "sureSn": 5
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-10T19:55:11Z",
-      "durum": "warn",
-      "runId": "48633807806",
-      "sureSn": 6
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-10T19:55:11Z",
-      "durum": "warn",
-      "runId": "48633806682",
-      "sureSn": 19
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-12-10T19:54:45Z",
-      "durum": "ok",
-      "runId": "48633724085",
-      "sureSn": 47
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-12-10T19:54:45Z",
-      "durum": "ok",
-      "runId": "48633723018",
-      "sureSn": 35
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-12-10T19:54:40Z",
-      "durum": "ok",
-      "runId": "48633706175",
-      "sureSn": 36
     }
   ],
   "workflowTurOzet": [
     {
       "ad": "Panel",
-      "toplam": 22,
-      "oran": 50,
-      "ortSureSn": 33
+      "toplam": 20,
+      "oran": 55,
+      "ortSureSn": 34
     },
     {
       "ad": "Webhook",
-      "toplam": 11,
+      "toplam": 13,
       "oran": 100,
-      "ortSureSn": 104
+      "ortSureSn": 94
     },
     {
       "ad": "Aforizma",
