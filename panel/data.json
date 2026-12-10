@@ -1,7 +1,7 @@
 {
-  "uretim_zamani": "2026-12-10T21:01:34.477901+03:00",
+  "uretim_zamani": "2026-12-10T23:34:45.419949+03:00",
   "heroStats": {
-    "haftaTamamlamaYuzdesi": 63
+    "haftaTamamlamaYuzdesi": 69
   },
   "heatmap": [
     {
@@ -1195,27 +1195,27 @@
     {
       "tarih": "10 December 2026",
       "tarih_iso": "2026-12-10",
-      "level": 0,
+      "level": 2,
       "rutinler": [
         {
           "isim": "Fransızca çalışma",
-          "durum": null
+          "durum": "Yapılmadı"
         },
         {
           "isim": "Sabah telefonsuzluğu",
-          "durum": null
+          "durum": "Yapılmadı"
         },
         {
           "isim": "Gece telefonsuzluğu",
-          "durum": null
+          "durum": "Yapıldı"
         },
         {
           "isim": "Verimli video izleme",
-          "durum": null
+          "durum": "Yapıldı"
         },
         {
           "isim": "Mewing",
-          "durum": null
+          "durum": "Yapılmadı"
         }
       ]
     }
@@ -1227,15 +1227,15 @@
     },
     {
       "isim": "Sabah telefonsuzluğu",
-      "oran": 38
+      "oran": 36
     },
     {
       "isim": "Gece telefonsuzluğu",
-      "oran": 76
+      "oran": 77
     },
     {
       "isim": "Verimli video izleme",
-      "oran": 91
+      "oran": 92
     },
     {
       "isim": "Mewing",
@@ -1557,7 +1557,7 @@
       "gorevler": [
         {
           "metin": "Spor",
-          "durum": "Bekliyor"
+          "durum": "Yapıldı"
         },
         {
           "metin": "Spor sonrası şeffaf dosya satın alma ve staj evraklarını tamamlama",
@@ -1565,19 +1565,19 @@
         },
         {
           "metin": "Yunus Hoca’ya okulda olduğu vakitleri sorma",
-          "durum": "Bekliyor"
+          "durum": "Yapıldı"
         },
         {
           "metin": "Yunus Hoca’nın benimle uyuşan günü yoksa bugün saatini öğrenip staj evraklarını teslim etme",
-          "durum": "Bekliyor"
+          "durum": "Yapılmadı"
         },
         {
           "metin": "Yucuf ile kahve içme",
-          "durum": "Bekliyor"
+          "durum": "Yapıldı"
         },
         {
           "metin": "20.00 dersine girme",
-          "durum": "Bekliyor"
+          "durum": "Yapıldı"
         }
       ]
     },
@@ -2487,140 +2487,140 @@
   "workflowGecmisi": [
     {
       "ad": "Panel",
-      "zaman": "2026-12-10T18:01:10Z",
+      "zaman": "2026-12-10T20:34:36Z",
       "durum": "warn",
-      "runId": "48611144350",
-      "sureSn": 5
-    },
-    {
-      "ad": "Gönder",
-      "zaman": "2026-12-10T18:00:46Z",
-      "durum": "ok",
-      "runId": "48611055881",
-      "sureSn": 28
+      "runId": "48641543925",
+      "sureSn": 4
     },
     {
       "ad": "Panel",
-      "zaman": "2026-12-10T14:01:05Z",
-      "durum": "ok",
-      "runId": "48562779579",
-      "sureSn": 51
-    },
-    {
-      "ad": "Gönder",
-      "zaman": "2026-12-10T14:00:46Z",
-      "durum": "ok",
-      "runId": "48562715368",
-      "sureSn": 22
+      "zaman": "2026-12-10T20:34:27Z",
+      "durum": "warn",
+      "runId": "48641517265",
+      "sureSn": 13
     },
     {
       "ad": "Panel",
-      "zaman": "2026-12-10T10:01:07Z",
-      "durum": "ok",
-      "runId": "48520568859",
-      "sureSn": 50
-    },
-    {
-      "ad": "Gönder",
-      "zaman": "2026-12-10T10:00:46Z",
-      "durum": "ok",
-      "runId": "48520501282",
-      "sureSn": 24
-    },
-    {
-      "ad": "Dinle",
-      "zaman": "2026-12-10T09:20:20Z",
-      "durum": "ok",
-      "runId": "48513496570",
-      "sureSn": 25
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-10T07:26:09Z",
-      "durum": "ok",
-      "runId": "48495616343",
-      "sureSn": 39
+      "zaman": "2026-12-10T20:34:23Z",
+      "durum": "warn",
+      "runId": "48641505500",
+      "sureSn": 4
     },
     {
       "ad": "Webhook",
-      "zaman": "2026-12-10T07:22:29Z",
+      "zaman": "2026-12-10T20:33:47Z",
       "durum": "ok",
-      "runId": "48495085867",
-      "sureSn": 226
+      "runId": "48641395338",
+      "sureSn": 44
     },
     {
-      "ad": "Panel",
-      "zaman": "2026-12-10T06:01:01Z",
+      "ad": "Webhook",
+      "zaman": "2026-12-10T20:33:46Z",
       "durum": "ok",
-      "runId": "48483954686",
-      "sureSn": 47
-    },
-    {
-      "ad": "Gönder",
-      "zaman": "2026-12-10T06:00:46Z",
-      "durum": "ok",
-      "runId": "48483918231",
-      "sureSn": 18
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-10T05:52:27Z",
-      "durum": "ok",
-      "runId": "48482858858",
-      "sureSn": 47
-    },
-    {
-      "ad": "Aforizma",
-      "zaman": "2026-12-10T03:38:20Z",
-      "durum": "ok",
-      "runId": "48465884911",
-      "sureSn": 16
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-09T22:38:57Z",
-      "durum": "ok",
-      "runId": "48422444163",
+      "runId": "48641390211",
       "sureSn": 46
     },
     {
       "ad": "Webhook",
-      "zaman": "2026-12-09T22:30:04Z",
+      "zaman": "2026-12-10T20:33:42Z",
       "durum": "ok",
-      "runId": "48420866764",
-      "sureSn": 538
+      "runId": "48641377824",
+      "sureSn": 60
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-10T19:55:27Z",
+      "durum": "warn",
+      "runId": "48633861633",
+      "sureSn": 41
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-10T19:55:17Z",
+      "durum": "warn",
+      "runId": "48633829397",
+      "sureSn": 12
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-10T19:55:15Z",
+      "durum": "warn",
+      "runId": "48633819524",
+      "sureSn": 5
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-10T19:55:11Z",
+      "durum": "warn",
+      "runId": "48633807806",
+      "sureSn": 6
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-10T19:55:11Z",
+      "durum": "warn",
+      "runId": "48633806682",
+      "sureSn": 19
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-12-10T19:54:45Z",
+      "durum": "ok",
+      "runId": "48633724085",
+      "sureSn": 47
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-12-10T19:54:45Z",
+      "durum": "ok",
+      "runId": "48633723018",
+      "sureSn": 35
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-12-10T19:54:40Z",
+      "durum": "ok",
+      "runId": "48633706175",
+      "sureSn": 36
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-12-10T19:54:39Z",
+      "durum": "ok",
+      "runId": "48633704074",
+      "sureSn": 37
     }
   ],
   "workflowTurOzet": [
     {
       "ad": "Panel",
-      "toplam": 19,
-      "oran": 63,
-      "ortSureSn": 36
-    },
-    {
-      "ad": "Gönder",
-      "toplam": 5,
-      "oran": 80,
-      "ortSureSn": 22
-    },
-    {
-      "ad": "Dinle",
-      "toplam": 2,
-      "oran": 100,
-      "ortSureSn": 26
+      "toplam": 21,
+      "oran": 43,
+      "ortSureSn": 29
     },
     {
       "ad": "Webhook",
-      "toplam": 13,
+      "toplam": 12,
       "oran": 100,
-      "ortSureSn": 114
+      "ortSureSn": 99
     },
     {
       "ad": "Aforizma",
+      "toplam": 2,
+      "oran": 100,
+      "ortSureSn": 18
+    },
+    {
+      "ad": "Gönder",
+      "toplam": 4,
+      "oran": 100,
+      "ortSureSn": 23
+    },
+    {
+      "ad": "Dinle",
       "toplam": 1,
       "oran": 100,
-      "ortSureSn": 16
+      "ortSureSn": 25
     }
   ],
   "kocKararlari": [],
@@ -2800,5 +2800,81 @@
       "sayi": 1
     }
   ],
-  "hataGecmisi": []
+  "hataGecmisi": [
+    {
+      "tarih": "2026-12-10",
+      "saat": "01:38",
+      "baglam": "slm_sorgula deneme 3/5 (model=qwen2.5:7b)"
+    },
+    {
+      "tarih": "2026-12-10",
+      "saat": "01:36",
+      "baglam": "slm_sorgula deneme 2/5 (model=qwen2.5:7b)"
+    },
+    {
+      "tarih": "2026-12-10",
+      "saat": "01:33",
+      "baglam": "slm_sorgula deneme 1/5 (model=qwen2.5:7b)"
+    },
+    {
+      "tarih": "2026-12-10",
+      "saat": "00:49",
+      "baglam": "slm_sorgula deneme 1/5 (model=qwen2.5:7b)"
+    },
+    {
+      "tarih": "2026-12-09",
+      "saat": "15:52",
+      "baglam": "slm_sorgula deneme 2/5 (model=qwen2.5:7b)"
+    },
+    {
+      "tarih": "2026-12-09",
+      "saat": "15:50",
+      "baglam": "slm_sorgula deneme 1/5 (model=qwen2.5:7b)"
+    },
+    {
+      "tarih": "2026-12-08",
+      "saat": "10:19",
+      "baglam": "slm_sorgula deneme 1/5 (model=qwen2.5:7b)"
+    },
+    {
+      "tarih": "2026-12-07",
+      "saat": "23:41",
+      "baglam": "slm_sorgula deneme 1/5 (model=qwen2.5:7b)"
+    },
+    {
+      "tarih": "2026-12-07",
+      "saat": "21:17",
+      "baglam": "slm_sorgula deneme 2/5 (model=qwen2.5:7b)"
+    },
+    {
+      "tarih": "2026-12-07",
+      "saat": "21:14",
+      "baglam": "slm_sorgula deneme 1/5 (model=qwen2.5:7b)"
+    },
+    {
+      "tarih": "2026-12-07",
+      "saat": "18:09",
+      "baglam": "slm_sorgula deneme 2/5 (model=qwen2.5:7b)"
+    },
+    {
+      "tarih": "2026-12-07",
+      "saat": "18:07",
+      "baglam": "slm_sorgula deneme 1/5 (model=qwen2.5:7b)"
+    },
+    {
+      "tarih": "2026-12-07",
+      "saat": "02:48",
+      "baglam": "slm_sorgula deneme 2/5 (model=qwen2.5:14b)"
+    },
+    {
+      "tarih": "2026-12-07",
+      "saat": "02:46",
+      "baglam": "slm_sorgula deneme 1/5 (model=qwen2.5:14b)"
+    },
+    {
+      "tarih": "2026-12-06",
+      "saat": "09:51",
+      "baglam": "slm_sorgula deneme 2/5 (model=qwen2.5:7b)"
+    }
+  ]
 }
