@@ -1,5 +1,5 @@
 {
-  "uretim_zamani": "2026-12-11T02:26:58.384051+03:00",
+  "uretim_zamani": "2026-12-11T09:01:22.878697+03:00",
   "heroStats": {
     "haftaTamamlamaYuzdesi": 63
   },
@@ -1617,7 +1617,7 @@
         },
         {
           "metin": "OtoHemen calender görevleri",
-          "durum": "Bekliyor"
+          "durum": "Süresi Doldu"
         },
         {
           "metin": "Dijital Erişikebilirlik sunum provası",
@@ -2487,10 +2487,31 @@
   "workflowGecmisi": [
     {
       "ad": "Panel",
-      "zaman": "2026-12-10T23:26:06Z",
+      "zaman": "2026-12-11T06:01:04Z",
       "durum": "warn",
+      "runId": "48725003398",
+      "sureSn": 4
+    },
+    {
+      "ad": "Gönder",
+      "zaman": "2026-12-11T06:00:46Z",
+      "durum": "ok",
+      "runId": "48724961017",
+      "sureSn": 21
+    },
+    {
+      "ad": "Dinle",
+      "zaman": "2026-12-11T03:12:29Z",
+      "durum": "ok",
+      "runId": "48704040990",
+      "sureSn": 29
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-10T23:26:06Z",
+      "durum": "ok",
       "runId": "48672306743",
-      "sureSn": 34
+      "sureSn": 75
     },
     {
       "ad": "Panel",
@@ -2568,59 +2589,38 @@
       "durum": "ok",
       "runId": "48641390211",
       "sureSn": 46
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-12-10T20:33:42Z",
-      "durum": "ok",
-      "runId": "48641377824",
-      "sureSn": 60
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-10T19:55:27Z",
-      "durum": "warn",
-      "runId": "48633861633",
-      "sureSn": 41
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-10T19:55:17Z",
-      "durum": "warn",
-      "runId": "48633829397",
-      "sureSn": 12
     }
   ],
   "workflowTurOzet": [
     {
       "ad": "Panel",
-      "toplam": 20,
-      "oran": 60,
+      "toplam": 19,
+      "oran": 58,
       "ortSureSn": 37
     },
     {
-      "ad": "Webhook",
-      "toplam": 13,
+      "ad": "Gönder",
+      "toplam": 5,
       "oran": 100,
-      "ortSureSn": 94
+      "ortSureSn": 23
+    },
+    {
+      "ad": "Dinle",
+      "toplam": 2,
+      "oran": 100,
+      "ortSureSn": 27
+    },
+    {
+      "ad": "Webhook",
+      "toplam": 12,
+      "oran": 100,
+      "ortSureSn": 57
     },
     {
       "ad": "Aforizma",
       "toplam": 2,
       "oran": 100,
       "ortSureSn": 18
-    },
-    {
-      "ad": "Gönder",
-      "toplam": 4,
-      "oran": 100,
-      "ortSureSn": 23
-    },
-    {
-      "ad": "Dinle",
-      "toplam": 1,
-      "oran": 100,
-      "ortSureSn": 25
     }
   ],
   "kocKararlari": [],
