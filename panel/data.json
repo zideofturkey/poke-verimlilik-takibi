@@ -1,5 +1,5 @@
 {
-  "uretim_zamani": "2026-12-12T17:01:20.232717+03:00",
+  "uretim_zamani": "2026-12-12T21:01:20.533523+03:00",
   "heroStats": {
     "haftaTamamlamaYuzdesi": 57
   },
@@ -2479,10 +2479,31 @@
   "workflowGecmisi": [
     {
       "ad": "Panel",
-      "zaman": "2026-12-12T14:01:03Z",
+      "zaman": "2026-12-12T18:01:03Z",
       "durum": "warn",
-      "runId": "48982923808",
+      "runId": "49007293952",
       "sureSn": 4
+    },
+    {
+      "ad": "Gönder",
+      "zaman": "2026-12-12T18:00:46Z",
+      "durum": "ok",
+      "runId": "49007257374",
+      "sureSn": 20
+    },
+    {
+      "ad": "Aforizma",
+      "zaman": "2026-12-12T17:20:31Z",
+      "durum": "ok",
+      "runId": "49003129978",
+      "sureSn": 28
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-12T14:01:03Z",
+      "durum": "ok",
+      "runId": "48982923808",
+      "sureSn": 42
     },
     {
       "ad": "Gönder",
@@ -2560,41 +2581,26 @@
       "durum": "ok",
       "runId": "48965435714",
       "sureSn": 38
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-12-12T10:51:54Z",
-      "durum": "ok",
-      "runId": "48965434420",
-      "sureSn": 45
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-12T10:51:45Z",
-      "durum": "warn",
-      "runId": "48965420546",
-      "sureSn": 21
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-12-12T10:51:16Z",
-      "durum": "ok",
-      "runId": "48965378458",
-      "sureSn": 34
     }
   ],
   "workflowTurOzet": [
     {
       "ad": "Panel",
-      "toplam": 19,
-      "oran": 58,
+      "toplam": 18,
+      "oran": 56,
       "ortSureSn": 32
     },
     {
       "ad": "Gönder",
       "toplam": 4,
       "oran": 100,
-      "ortSureSn": 20
+      "ortSureSn": 18
+    },
+    {
+      "ad": "Aforizma",
+      "toplam": 2,
+      "oran": 100,
+      "ortSureSn": 24
     },
     {
       "ad": "Webhook",
@@ -2607,12 +2613,6 @@
       "toplam": 2,
       "oran": 100,
       "ortSureSn": 32
-    },
-    {
-      "ad": "Aforizma",
-      "toplam": 1,
-      "oran": 100,
-      "ortSureSn": 21
     }
   ],
   "kocKararlari": [],
