@@ -1,5 +1,5 @@
 {
-  "uretim_zamani": "2026-12-13T00:49:44.910728+03:00",
+  "uretim_zamani": "2026-12-13T00:50:24.616054+03:00",
   "heroStats": {
     "haftaTamamlamaYuzdesi": 60
   },
@@ -1565,7 +1565,7 @@
         },
         {
           "metin": "IG ve YT seo tip videolarını claude’a verip eksiklerimizi ve yapılabilecekleri görme",
-          "durum": "Bekliyor"
+          "durum": "Yapıldı"
         },
         {
           "metin": "Kitaplı kahve",
@@ -2479,17 +2479,24 @@
   "workflowGecmisi": [
     {
       "ad": "Panel",
+      "zaman": "2026-12-12T21:49:45Z",
+      "durum": "warn",
+      "runId": "49030633632",
+      "sureSn": 28
+    },
+    {
+      "ad": "Panel",
       "zaman": "2026-12-12T21:49:31Z",
       "durum": "warn",
       "runId": "49030611427",
-      "sureSn": 2
+      "sureSn": 16
     },
     {
       "ad": "Panel",
       "zaman": "2026-12-12T21:49:30Z",
-      "durum": "warn",
+      "durum": "ok",
       "runId": "49030610057",
-      "sureSn": 4
+      "sureSn": 41
     },
     {
       "ad": "Webhook",
@@ -2508,9 +2515,9 @@
     {
       "ad": "Webhook",
       "zaman": "2026-12-12T21:49:00Z",
-      "durum": "warn",
+      "durum": "ok",
       "runId": "49030560882",
-      "sureSn": 4
+      "sureSn": 50
     },
     {
       "ad": "Panel",
@@ -2574,27 +2581,20 @@
       "durum": "warn",
       "runId": "49030072357",
       "sureSn": 23
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-12-12T21:43:43Z",
-      "durum": "ok",
-      "runId": "49030035019",
-      "sureSn": 39
     }
   ],
   "workflowTurOzet": [
     {
       "ad": "Panel",
       "toplam": 20,
-      "oran": 55,
-      "ortSureSn": 35
+      "oran": 60,
+      "ortSureSn": 38
     },
     {
       "ad": "Webhook",
       "toplam": 16,
-      "oran": 94,
-      "ortSureSn": 42
+      "oran": 100,
+      "ortSureSn": 44
     },
     {
       "ad": "Gönder",
