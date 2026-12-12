@@ -1,7 +1,7 @@
 {
-  "uretim_zamani": "2026-12-12T13:58:30.878462+03:00",
+  "uretim_zamani": "2026-12-12T13:59:52.735759+03:00",
   "heroStats": {
-    "haftaTamamlamaYuzdesi": 54
+    "haftaTamamlamaYuzdesi": 57
   },
   "heatmap": [
     {
@@ -1168,7 +1168,7 @@
     {
       "tarih": "11 December 2026",
       "tarih_iso": "2026-12-11",
-      "level": 1,
+      "level": 2,
       "rutinler": [
         {
           "isim": "Fransızca çalışma",
@@ -1180,7 +1180,7 @@
         },
         {
           "isim": "Gece telefonsuzluğu",
-          "durum": "Yapılmadı"
+          "durum": "Yapıldı"
         },
         {
           "isim": "Verimli video izleme",
@@ -1231,7 +1231,7 @@
     },
     {
       "isim": "Gece telefonsuzluğu",
-      "oran": 77
+      "oran": 78
     },
     {
       "isim": "Verimli video izleme",
@@ -2479,10 +2479,24 @@
   "workflowGecmisi": [
     {
       "ad": "Panel",
-      "zaman": "2026-12-12T10:57:57Z",
+      "zaman": "2026-12-12T10:59:37Z",
       "durum": "warn",
+      "runId": "48966102037",
+      "sureSn": 4
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-12-12T10:59:09Z",
+      "durum": "ok",
+      "runId": "48966063218",
+      "sureSn": 32
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-12T10:57:57Z",
+      "durum": "ok",
       "runId": "48965959054",
-      "sureSn": 20
+      "sureSn": 56
     },
     {
       "ad": "Panel",
@@ -2567,20 +2581,6 @@
       "durum": "warn",
       "runId": "48965298565",
       "sureSn": 11
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-12T10:50:23Z",
-      "durum": "warn",
-      "runId": "48965298287",
-      "sureSn": 2
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-12T10:50:20Z",
-      "durum": "warn",
-      "runId": "48965292895",
-      "sureSn": 5
     }
   ],
   "workflowTurOzet": [
@@ -2592,9 +2592,9 @@
     },
     {
       "ad": "Webhook",
-      "toplam": 13,
-      "oran": 92,
-      "ortSureSn": 49
+      "toplam": 14,
+      "oran": 93,
+      "ortSureSn": 48
     },
     {
       "ad": "Dinle",
@@ -2604,9 +2604,9 @@
     },
     {
       "ad": "Gönder",
-      "toplam": 5,
+      "toplam": 4,
       "oran": 100,
-      "ortSureSn": 20
+      "ortSureSn": 21
     },
     {
       "ad": "Aforizma",
