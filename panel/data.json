@@ -1,5 +1,5 @@
 {
-  "uretim_zamani": "2026-12-12T13:01:18.528816+03:00",
+  "uretim_zamani": "2026-12-12T13:51:10.343849+03:00",
   "heroStats": {
     "haftaTamamlamaYuzdesi": 51
   },
@@ -1557,7 +1557,7 @@
       "gorevler": [
         {
           "metin": "10.30 okulu",
-          "durum": "Bekliyor"
+          "durum": "Yapıldı"
         },
         {
           "metin": "Staj evraklarını teslim etme",
@@ -1565,27 +1565,27 @@
         },
         {
           "metin": "15.00 sevi randevusu",
-          "durum": "Bekliyor"
+          "durum": "Yapıldı"
         },
         {
           "metin": "Alsatdeğerle yeni reklam videosu ve görselleri",
-          "durum": "Bekliyor"
+          "durum": "Yapılmadı"
         },
         {
           "metin": "Otodegerbilir kurulumları",
-          "durum": "Bekliyor"
+          "durum": "Yapıldı"
         },
         {
           "metin": "OtoHemenNakit kampanya kontrolü",
-          "durum": "Bekliyor"
+          "durum": "Yapıldı"
         },
         {
           "metin": "Kitaplı kahve",
-          "durum": "Bekliyor"
+          "durum": "Yapıldı"
         },
         {
           "metin": "Oda tozu alma",
-          "durum": "Bekliyor"
+          "durum": "Yapıldı"
         }
       ]
     },
@@ -2491,116 +2491,122 @@
   "workflowGecmisi": [
     {
       "ad": "Panel",
-      "zaman": "2026-12-12T10:01:01Z",
+      "zaman": "2026-12-12T10:50:33Z",
       "durum": "warn",
-      "runId": "48960807734",
-      "sureSn": 3
-    },
-    {
-      "ad": "Gönder",
-      "zaman": "2026-12-12T10:00:46Z",
-      "durum": "ok",
-      "runId": "48960781468",
-      "sureSn": 17
+      "runId": "48965313544",
+      "sureSn": 5
     },
     {
       "ad": "Panel",
-      "zaman": "2026-12-12T06:00:59Z",
-      "durum": "ok",
-      "runId": "48939273712",
-      "sureSn": 46
-    },
-    {
-      "ad": "Gönder",
-      "zaman": "2026-12-12T06:00:46Z",
-      "durum": "ok",
-      "runId": "48939249278",
-      "sureSn": 16
+      "zaman": "2026-12-12T10:50:24Z",
+      "durum": "warn",
+      "runId": "48965298565",
+      "sureSn": 11
     },
     {
       "ad": "Panel",
-      "zaman": "2026-12-12T05:18:51Z",
+      "zaman": "2026-12-12T10:50:23Z",
+      "durum": "warn",
+      "runId": "48965298287",
+      "sureSn": 2
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-12T10:50:20Z",
+      "durum": "warn",
+      "runId": "48965292895",
+      "sureSn": 5
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-12T10:50:18Z",
+      "durum": "warn",
+      "runId": "48965290255",
+      "sureSn": 5
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-12T10:50:11Z",
+      "durum": "warn",
+      "runId": "48965277287",
+      "sureSn": 9
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-12T10:50:11Z",
+      "durum": "warn",
+      "runId": "48965276227",
+      "sureSn": 25
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-12-12T10:49:55Z",
       "durum": "ok",
-      "runId": "48935519645",
+      "runId": "48965251946",
+      "sureSn": 33
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-12-12T10:49:54Z",
+      "durum": "warn",
+      "runId": "48965251379",
+      "sureSn": 51
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-12-12T10:49:53Z",
+      "durum": "ok",
+      "runId": "48965249841",
+      "sureSn": 31
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-12-12T10:49:50Z",
+      "durum": "ok",
+      "runId": "48965244481",
+      "sureSn": 39
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-12-12T10:49:46Z",
+      "durum": "ok",
+      "runId": "48965239286",
+      "sureSn": 52
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-12-12T10:49:44Z",
+      "durum": "ok",
+      "runId": "48965236176",
+      "sureSn": 39
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-12-12T10:49:37Z",
+      "durum": "ok",
+      "runId": "48965226191",
+      "sureSn": 39
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-12-12T10:49:35Z",
+      "durum": "ok",
+      "runId": "48965223760",
       "sureSn": 41
-    },
-    {
-      "ad": "Aforizma",
-      "zaman": "2026-12-12T02:42:24Z",
-      "durum": "ok",
-      "runId": "48920790696",
-      "sureSn": 21
-    },
-    {
-      "ad": "Dinle",
-      "zaman": "2026-12-11T20:39:57Z",
-      "durum": "ok",
-      "runId": "48871183339",
-      "sureSn": 27
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-11T18:01:09Z",
-      "durum": "ok",
-      "runId": "48842646858",
-      "sureSn": 41
-    },
-    {
-      "ad": "Gönder",
-      "zaman": "2026-12-11T18:00:46Z",
-      "durum": "ok",
-      "runId": "48842569070",
-      "sureSn": 27
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-11T14:01:06Z",
-      "durum": "ok",
-      "runId": "48797846832",
-      "sureSn": 42
-    },
-    {
-      "ad": "Gönder",
-      "zaman": "2026-12-11T14:00:46Z",
-      "durum": "ok",
-      "runId": "48797783862",
-      "sureSn": 23
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-11T11:41:27Z",
-      "durum": "ok",
-      "runId": "48775416141",
-      "sureSn": 47
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-11T10:01:01Z",
-      "durum": "ok",
-      "runId": "48759578020",
-      "sureSn": 42
-    },
-    {
-      "ad": "Gönder",
-      "zaman": "2026-12-11T10:00:46Z",
-      "durum": "ok",
-      "runId": "48759533513",
-      "sureSn": 19
-    },
-    {
-      "ad": "Aforizma",
-      "zaman": "2026-12-11T09:29:33Z",
-      "durum": "ok",
-      "runId": "48754563204",
-      "sureSn": 23
     }
   ],
   "workflowTurOzet": [
     {
       "ad": "Panel",
-      "toplam": 21,
-      "oran": 62,
-      "ortSureSn": 36
+      "toplam": 19,
+      "oran": 58,
+      "ortSureSn": 30
+    },
+    {
+      "ad": "Webhook",
+      "toplam": 11,
+      "oran": 91,
+      "ortSureSn": 63
     },
     {
       "ad": "Gönder",
@@ -2619,12 +2625,6 @@
       "toplam": 2,
       "oran": 100,
       "ortSureSn": 28
-    },
-    {
-      "ad": "Webhook",
-      "toplam": 9,
-      "oran": 100,
-      "ortSureSn": 71
     }
   ],
   "kocKararlari": [],
