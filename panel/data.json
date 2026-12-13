@@ -1,5 +1,5 @@
 {
-  "uretim_zamani": "2026-12-13T12:02:14.334307+03:00",
+  "uretim_zamani": "2026-12-13T12:48:07.663635+03:00",
   "heroStats": {
     "haftaTamamlamaYuzdesi": 60
   },
@@ -1510,7 +1510,7 @@
     {
       "tarih": "7 - 13 Ara",
       "tarih_iso": "2026-12-07",
-      "level": 0,
+      "level": 1,
       "maks": 4,
       "rutinler": [
         {
@@ -1527,7 +1527,7 @@
         },
         {
           "isim": "Haftada 3 gün spor",
-          "durum": "Bekliyor"
+          "durum": "Yapıldı"
         }
       ]
     }
@@ -1547,7 +1547,7 @@
     },
     {
       "isim": "Haftada 3 gün spor",
-      "oran": 42
+      "oran": 50
     }
   ],
   "gunlukGorevGecmisi": [
@@ -2491,10 +2491,31 @@
   "workflowGecmisi": [
     {
       "ad": "Panel",
-      "zaman": "2026-12-13T09:01:50Z",
+      "zaman": "2026-12-13T09:47:52Z",
       "durum": "warn",
+      "runId": "49094630244",
+      "sureSn": 4
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-12-13T09:47:23Z",
+      "durum": "warn",
+      "runId": "49094586897",
+      "sureSn": 4
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-12-13T09:47:23Z",
+      "durum": "ok",
+      "runId": "49094586217",
+      "sureSn": 33
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-13T09:01:50Z",
+      "durum": "ok",
       "runId": "49090310426",
-      "sureSn": 3
+      "sureSn": 50
     },
     {
       "ad": "Panel",
@@ -2572,35 +2593,20 @@
       "durum": "ok",
       "runId": "49030610057",
       "sureSn": 41
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-12-12T21:49:02Z",
-      "durum": "ok",
-      "runId": "49030562740",
-      "sureSn": 34
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-12-12T21:49:01Z",
-      "durum": "ok",
-      "runId": "49030561406",
-      "sureSn": 32
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-12-12T21:49:00Z",
-      "durum": "ok",
-      "runId": "49030560882",
-      "sureSn": 50
     }
   ],
   "workflowTurOzet": [
     {
       "ad": "Panel",
-      "toplam": 20,
-      "oran": 65,
+      "toplam": 19,
+      "oran": 63,
       "ortSureSn": 36
+    },
+    {
+      "ad": "Webhook",
+      "toplam": 14,
+      "oran": 93,
+      "ortSureSn": 45
     },
     {
       "ad": "Gönder",
@@ -2613,12 +2619,6 @@
       "toplam": 2,
       "oran": 100,
       "ortSureSn": 21
-    },
-    {
-      "ad": "Webhook",
-      "toplam": 13,
-      "oran": 100,
-      "ortSureSn": 48
     },
     {
       "ad": "Dinle",
