@@ -1,5 +1,5 @@
 {
-  "uretim_zamani": "2026-12-13T17:01:21.824113+03:00",
+  "uretim_zamani": "2026-12-13T21:01:31.840041+03:00",
   "heroStats": {
     "haftaTamamlamaYuzdesi": 60
   },
@@ -2491,10 +2491,31 @@
   "workflowGecmisi": [
     {
       "ad": "Panel",
-      "zaman": "2026-12-13T14:01:06Z",
+      "zaman": "2026-12-13T18:01:04Z",
       "durum": "warn",
+      "runId": "49144084531",
+      "sureSn": 5
+    },
+    {
+      "ad": "Gönder",
+      "zaman": "2026-12-13T18:00:46Z",
+      "durum": "ok",
+      "runId": "49144048070",
+      "sureSn": 21
+    },
+    {
+      "ad": "Dinle",
+      "zaman": "2026-12-13T17:20:07Z",
+      "durum": "ok",
+      "runId": "49139747400",
+      "sureSn": 24
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-13T14:01:06Z",
+      "durum": "ok",
       "runId": "49118762718",
-      "sureSn": 4
+      "sureSn": 45
     },
     {
       "ad": "Gönder",
@@ -2572,34 +2593,13 @@
       "durum": "ok",
       "runId": "49079244958",
       "sureSn": 37
-    },
-    {
-      "ad": "Aforizma",
-      "zaman": "2026-12-13T06:56:46Z",
-      "durum": "ok",
-      "runId": "49079219270",
-      "sureSn": 14
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-12-13T06:54:03Z",
-      "durum": "ok",
-      "runId": "49078988592",
-      "sureSn": 186
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-13T06:01:02Z",
-      "durum": "ok",
-      "runId": "49074486880",
-      "sureSn": 46
     }
   ],
   "workflowTurOzet": [
     {
       "ad": "Panel",
-      "toplam": 20,
-      "oran": 65,
+      "toplam": 19,
+      "oran": 63,
       "ortSureSn": 38
     },
     {
@@ -2607,6 +2607,12 @@
       "toplam": 5,
       "oran": 100,
       "ortSureSn": 21
+    },
+    {
+      "ad": "Dinle",
+      "toplam": 2,
+      "oran": 100,
+      "ortSureSn": 28
     },
     {
       "ad": "Webhook",
@@ -2619,12 +2625,6 @@
       "toplam": 1,
       "oran": 100,
       "ortSureSn": 14
-    },
-    {
-      "ad": "Dinle",
-      "toplam": 1,
-      "oran": 100,
-      "ortSureSn": 32
     }
   ],
   "kocKararlari": [],
