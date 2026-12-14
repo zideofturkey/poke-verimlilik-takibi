@@ -1,5 +1,5 @@
 {
-  "uretim_zamani": "2026-12-14T11:50:27.445310+03:00",
+  "uretim_zamani": "2026-12-14T11:51:09.580100+03:00",
   "heroStats": {
     "haftaTamamlamaYuzdesi": 63
   },
@@ -2477,35 +2477,35 @@
       "zaman": "2026-12-14T08:50:24Z",
       "durum": "warn",
       "runId": "49247998102",
-      "sureSn": 0
+      "sureSn": 32
     },
     {
       "ad": "Panel",
       "zaman": "2026-12-14T08:50:20Z",
       "durum": "warn",
       "runId": "49247986412",
-      "sureSn": 2
+      "sureSn": 6
     },
     {
       "ad": "Panel",
       "zaman": "2026-12-14T08:50:09Z",
-      "durum": "warn",
+      "durum": "ok",
       "runId": "49247952900",
-      "sureSn": 6
+      "sureSn": 45
     },
     {
       "ad": "Webhook",
       "zaman": "2026-12-14T08:49:52Z",
       "durum": "warn",
       "runId": "49247904350",
-      "sureSn": 3
+      "sureSn": 62
     },
     {
       "ad": "Webhook",
       "zaman": "2026-12-14T08:49:51Z",
-      "durum": "warn",
+      "durum": "ok",
       "runId": "49247901378",
-      "sureSn": 2
+      "sureSn": 37
     },
     {
       "ad": "Webhook",
@@ -2582,14 +2582,14 @@
     {
       "ad": "Panel",
       "toplam": 17,
-      "oran": 59,
-      "ortSureSn": 34
+      "oran": 65,
+      "ortSureSn": 39
     },
     {
       "ad": "Webhook",
       "toplam": 15,
-      "oran": 73,
-      "ortSureSn": 44
+      "oran": 80,
+      "ortSureSn": 50
     },
     {
       "ad": "Dinle",
