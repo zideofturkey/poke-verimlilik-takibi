@@ -1,36 +1,9 @@
 {
-  "uretim_zamani": "2026-12-13T21:01:31.840041+03:00",
+  "uretim_zamani": "2026-12-14T04:14:53.551865+03:00",
   "heroStats": {
-    "haftaTamamlamaYuzdesi": 60
+    "haftaTamamlamaYuzdesi": 51
   },
   "heatmap": [
-    {
-      "tarih": "30 October 2026",
-      "tarih_iso": "2026-10-30",
-      "level": 0,
-      "rutinler": [
-        {
-          "isim": "Fransızca çalışma",
-          "durum": null
-        },
-        {
-          "isim": "Sabah telefonsuzluğu",
-          "durum": null
-        },
-        {
-          "isim": "Gece telefonsuzluğu",
-          "durum": null
-        },
-        {
-          "isim": "Verimli video izleme",
-          "durum": null
-        },
-        {
-          "isim": "Mewing",
-          "durum": null
-        }
-      ]
-    },
     {
       "tarih": "31 October 2026",
       "tarih_iso": "2026-10-31",
@@ -1218,6 +1191,33 @@
           "durum": null
         }
       ]
+    },
+    {
+      "tarih": "14 December 2026",
+      "tarih_iso": "2026-12-14",
+      "level": 0,
+      "rutinler": [
+        {
+          "isim": "Fransızca çalışma",
+          "durum": null
+        },
+        {
+          "isim": "Sabah telefonsuzluğu",
+          "durum": null
+        },
+        {
+          "isim": "Gece telefonsuzluğu",
+          "durum": null
+        },
+        {
+          "isim": "Verimli video izleme",
+          "durum": null
+        },
+        {
+          "isim": "Mewing",
+          "durum": null
+        }
+      ]
     }
   ],
   "rutinOranlari": [
@@ -1227,11 +1227,11 @@
     },
     {
       "isim": "Sabah telefonsuzluğu",
-      "oran": 35
+      "oran": 36
     },
     {
       "isim": "Gece telefonsuzluğu",
-      "oran": 79
+      "oran": 81
     },
     {
       "isim": "Verimli video izleme",
@@ -1243,30 +1243,6 @@
     }
   ],
   "haftalikRutinHeatmap": [
-    {
-      "tarih": "21 - 27 Eyl",
-      "tarih_iso": "2026-09-21",
-      "level": 3,
-      "maks": 4,
-      "rutinler": [
-        {
-          "isim": "Oda tozu alma",
-          "durum": "Yapıldı"
-        },
-        {
-          "isim": "Uzun metraj izlence",
-          "durum": "Yapıldı"
-        },
-        {
-          "isim": "Making Music",
-          "durum": "Yapıldı"
-        },
-        {
-          "isim": "Haftada 3 gün spor",
-          "durum": "Yapılmadı"
-        }
-      ]
-    },
     {
       "tarih": "28 Eyl - 4 Eki",
       "tarih_iso": "2026-09-28",
@@ -1530,24 +1506,31 @@
           "durum": "Yapıldı"
         }
       ]
+    },
+    {
+      "tarih": "14 - 20 Ara",
+      "tarih_iso": "2026-12-14",
+      "level": 0,
+      "maks": 1,
+      "rutinler": []
     }
   ],
   "haftalikRutinOranlari": [
     {
       "isim": "Oda tozu alma",
-      "oran": 67
+      "oran": 64
     },
     {
       "isim": "Uzun metraj izlence",
-      "oran": 67
+      "oran": 64
     },
     {
       "isim": "Making Music",
-      "oran": 50
+      "oran": 45
     },
     {
       "isim": "Haftada 3 gün spor",
-      "oran": 50
+      "oran": 55
     }
   ],
   "gunlukGorevGecmisi": [
@@ -2491,10 +2474,24 @@
   "workflowGecmisi": [
     {
       "ad": "Panel",
-      "zaman": "2026-12-13T18:01:04Z",
+      "zaman": "2026-12-14T01:14:34Z",
       "durum": "warn",
+      "runId": "49190373897",
+      "sureSn": 3
+    },
+    {
+      "ad": "Aforizma",
+      "zaman": "2026-12-13T22:28:45Z",
+      "durum": "ok",
+      "runId": "49172643831",
+      "sureSn": 16
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-13T18:01:04Z",
+      "durum": "ok",
       "runId": "49144084531",
-      "sureSn": 5
+      "sureSn": 51
     },
     {
       "ad": "Gönder",
@@ -2579,28 +2576,20 @@
       "durum": "ok",
       "runId": "49079597495",
       "sureSn": 46
-    },
-    {
-      "ad": "Gönder",
-      "zaman": "2026-12-13T07:00:46Z",
-      "durum": "ok",
-      "runId": "49079564508",
-      "sureSn": 22
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-13T06:57:04Z",
-      "durum": "ok",
-      "runId": "49079244958",
-      "sureSn": 37
     }
   ],
   "workflowTurOzet": [
     {
       "ad": "Panel",
-      "toplam": 19,
-      "oran": 63,
+      "toplam": 20,
+      "oran": 65,
       "ortSureSn": 38
+    },
+    {
+      "ad": "Aforizma",
+      "toplam": 2,
+      "oran": 100,
+      "ortSureSn": 15
     },
     {
       "ad": "Gönder",
@@ -2616,15 +2605,9 @@
     },
     {
       "ad": "Webhook",
-      "toplam": 13,
+      "toplam": 11,
       "oran": 100,
-      "ortSureSn": 50
-    },
-    {
-      "ad": "Aforizma",
-      "toplam": 1,
-      "oran": 100,
-      "ortSureSn": 14
+      "ortSureSn": 52
     }
   ],
   "kocKararlari": [],
