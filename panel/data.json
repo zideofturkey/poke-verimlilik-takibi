@@ -1,5 +1,5 @@
 {
-  "uretim_zamani": "2026-12-14T19:08:20.056990+03:00",
+  "uretim_zamani": "2026-12-14T21:01:25.551416+03:00",
   "heroStats": {
     "haftaTamamlamaYuzdesi": 63
   },
@@ -2474,10 +2474,24 @@
   "workflowGecmisi": [
     {
       "ad": "Panel",
-      "zaman": "2026-12-14T16:08:02Z",
+      "zaman": "2026-12-14T18:01:05Z",
       "durum": "warn",
+      "runId": "49354902671",
+      "sureSn": 5
+    },
+    {
+      "ad": "Gönder",
+      "zaman": "2026-12-14T18:00:46Z",
+      "durum": "ok",
+      "runId": "49354831123",
+      "sureSn": 22
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-14T16:08:02Z",
+      "durum": "ok",
       "runId": "49330718037",
-      "sureSn": 3
+      "sureSn": 45
     },
     {
       "ad": "Panel",
@@ -2562,20 +2576,6 @@
       "durum": "ok",
       "runId": "49247901378",
       "sureSn": 37
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-12-14T08:49:49Z",
-      "durum": "ok",
-      "runId": "49247897381",
-      "sureSn": 36
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-12-14T08:49:44Z",
-      "durum": "ok",
-      "runId": "49247883342",
-      "sureSn": 28
     }
   ],
   "workflowTurOzet": [
@@ -2589,7 +2589,7 @@
       "ad": "Gönder",
       "toplam": 3,
       "oran": 100,
-      "ortSureSn": 18
+      "ortSureSn": 19
     },
     {
       "ad": "Aforizma",
@@ -2793,81 +2793,5 @@
       "sayi": 1
     }
   ],
-  "hataGecmisi": [
-    {
-      "tarih": "2026-12-14",
-      "saat": "10:18",
-      "baglam": "slm_sorgula deneme 1/5 (model=qwen2.5:14b)"
-    },
-    {
-      "tarih": "2026-12-11",
-      "saat": "10:10",
-      "baglam": "slm_sorgula deneme 1/5 (model=qwen2.5:7b)"
-    },
-    {
-      "tarih": "2026-12-10",
-      "saat": "01:38",
-      "baglam": "slm_sorgula deneme 3/5 (model=qwen2.5:7b)"
-    },
-    {
-      "tarih": "2026-12-10",
-      "saat": "01:36",
-      "baglam": "slm_sorgula deneme 2/5 (model=qwen2.5:7b)"
-    },
-    {
-      "tarih": "2026-12-10",
-      "saat": "01:33",
-      "baglam": "slm_sorgula deneme 1/5 (model=qwen2.5:7b)"
-    },
-    {
-      "tarih": "2026-12-10",
-      "saat": "00:49",
-      "baglam": "slm_sorgula deneme 1/5 (model=qwen2.5:7b)"
-    },
-    {
-      "tarih": "2026-12-09",
-      "saat": "15:52",
-      "baglam": "slm_sorgula deneme 2/5 (model=qwen2.5:7b)"
-    },
-    {
-      "tarih": "2026-12-09",
-      "saat": "15:50",
-      "baglam": "slm_sorgula deneme 1/5 (model=qwen2.5:7b)"
-    },
-    {
-      "tarih": "2026-12-08",
-      "saat": "10:19",
-      "baglam": "slm_sorgula deneme 1/5 (model=qwen2.5:7b)"
-    },
-    {
-      "tarih": "2026-12-07",
-      "saat": "23:41",
-      "baglam": "slm_sorgula deneme 1/5 (model=qwen2.5:7b)"
-    },
-    {
-      "tarih": "2026-12-07",
-      "saat": "21:17",
-      "baglam": "slm_sorgula deneme 2/5 (model=qwen2.5:7b)"
-    },
-    {
-      "tarih": "2026-12-07",
-      "saat": "21:14",
-      "baglam": "slm_sorgula deneme 1/5 (model=qwen2.5:7b)"
-    },
-    {
-      "tarih": "2026-12-07",
-      "saat": "18:09",
-      "baglam": "slm_sorgula deneme 2/5 (model=qwen2.5:7b)"
-    },
-    {
-      "tarih": "2026-12-07",
-      "saat": "18:07",
-      "baglam": "slm_sorgula deneme 1/5 (model=qwen2.5:7b)"
-    },
-    {
-      "tarih": "2026-12-07",
-      "saat": "02:48",
-      "baglam": "slm_sorgula deneme 2/5 (model=qwen2.5:14b)"
-    }
-  ]
+  "hataGecmisi": []
 }
