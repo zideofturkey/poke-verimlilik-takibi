@@ -1,7 +1,7 @@
 {
-  "uretim_zamani": "2026-12-14T10:30:43.324951+03:00",
+  "uretim_zamani": "2026-12-14T10:31:28.368030+03:00",
   "heroStats": {
-    "haftaTamamlamaYuzdesi": 54
+    "haftaTamamlamaYuzdesi": 57
   },
   "heatmap": [
     {
@@ -1168,7 +1168,7 @@
     {
       "tarih": "13 December 2026",
       "tarih_iso": "2026-12-13",
-      "level": 1,
+      "level": 2,
       "rutinler": [
         {
           "isim": "Fransızca çalışma",
@@ -1180,7 +1180,7 @@
         },
         {
           "isim": "Gece telefonsuzluğu",
-          "durum": "Yapılmadı"
+          "durum": "Yapıldı"
         },
         {
           "isim": "Verimli video izleme",
@@ -1231,7 +1231,7 @@
     },
     {
       "isim": "Gece telefonsuzluğu",
-      "oran": 81
+      "oran": 82
     },
     {
       "isim": "Verimli video izleme",
@@ -2474,10 +2474,17 @@
   "workflowGecmisi": [
     {
       "ad": "Panel",
-      "zaman": "2026-12-14T07:30:15Z",
+      "zaman": "2026-12-14T07:31:13Z",
       "durum": "warn",
+      "runId": "49235905449",
+      "sureSn": 4
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-14T07:30:15Z",
+      "durum": "ok",
       "runId": "49235752877",
-      "sureSn": 5
+      "sureSn": 53
     },
     {
       "ad": "Webhook",
@@ -2569,27 +2576,20 @@
       "durum": "ok",
       "runId": "49223703949",
       "sureSn": 20
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-14T01:14:34Z",
-      "durum": "ok",
-      "runId": "49190373897",
-      "sureSn": 45
     }
   ],
   "workflowTurOzet": [
     {
       "ad": "Panel",
-      "toplam": 18,
-      "oran": 78,
-      "ortSureSn": 41
+      "toplam": 19,
+      "oran": 79,
+      "ortSureSn": 42
     },
     {
       "ad": "Webhook",
-      "toplam": 11,
-      "oran": 73,
-      "ortSureSn": 52
+      "toplam": 10,
+      "oran": 70,
+      "ortSureSn": 54
     },
     {
       "ad": "Analiz",
