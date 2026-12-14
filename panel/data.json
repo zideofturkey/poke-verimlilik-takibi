@@ -1,7 +1,7 @@
 {
-  "uretim_zamani": "2026-12-14T10:31:28.368030+03:00",
+  "uretim_zamani": "2026-12-14T10:36:13.367258+03:00",
   "heroStats": {
-    "haftaTamamlamaYuzdesi": 57
+    "haftaTamamlamaYuzdesi": 60
   },
   "heatmap": [
     {
@@ -1168,7 +1168,7 @@
     {
       "tarih": "13 December 2026",
       "tarih_iso": "2026-12-13",
-      "level": 2,
+      "level": 3,
       "rutinler": [
         {
           "isim": "Fransızca çalışma",
@@ -1184,7 +1184,7 @@
         },
         {
           "isim": "Verimli video izleme",
-          "durum": "Yapılmadı"
+          "durum": "Yapıldı"
         },
         {
           "isim": "Mewing",
@@ -2474,10 +2474,31 @@
   "workflowGecmisi": [
     {
       "ad": "Panel",
-      "zaman": "2026-12-14T07:31:13Z",
+      "zaman": "2026-12-14T07:35:59Z",
       "durum": "warn",
-      "runId": "49235905449",
+      "runId": "49236577896",
       "sureSn": 4
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-12-14T07:35:31Z",
+      "durum": "ok",
+      "runId": "49236510691",
+      "sureSn": 31
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-12-14T07:35:24Z",
+      "durum": "warn",
+      "runId": "49236495527",
+      "sureSn": 4
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-14T07:31:13Z",
+      "durum": "ok",
+      "runId": "49235905449",
+      "sureSn": 39
     },
     {
       "ad": "Panel",
@@ -2510,9 +2531,9 @@
     {
       "ad": "Webhook",
       "zaman": "2026-12-14T07:28:57Z",
-      "durum": "warn",
+      "durum": "ok",
       "runId": "49235561863",
-      "sureSn": 3
+      "sureSn": 160
     },
     {
       "ad": "Webhook",
@@ -2555,41 +2576,20 @@
       "durum": "ok",
       "runId": "49235427194",
       "sureSn": 49
-    },
-    {
-      "ad": "Analiz",
-      "zaman": "2026-12-14T07:14:19Z",
-      "durum": "ok",
-      "runId": "49233509474",
-      "sureSn": 377
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-14T06:01:02Z",
-      "durum": "ok",
-      "runId": "49223742950",
-      "sureSn": 49
-    },
-    {
-      "ad": "Gönder",
-      "zaman": "2026-12-14T06:00:46Z",
-      "durum": "ok",
-      "runId": "49223703949",
-      "sureSn": 20
     }
   ],
   "workflowTurOzet": [
     {
       "ad": "Panel",
-      "toplam": 19,
-      "oran": 79,
+      "toplam": 17,
+      "oran": 82,
       "ortSureSn": 42
     },
     {
       "ad": "Webhook",
-      "toplam": 10,
-      "oran": 70,
-      "ortSureSn": 54
+      "toplam": 12,
+      "oran": 75,
+      "ortSureSn": 61
     },
     {
       "ad": "Analiz",
