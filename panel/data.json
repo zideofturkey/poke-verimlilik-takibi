@@ -1,5 +1,5 @@
 {
-  "uretim_zamani": "2026-12-14T09:01:27.844168+03:00",
+  "uretim_zamani": "2026-12-14T10:28:55.070199+03:00",
   "heroStats": {
     "haftaTamamlamaYuzdesi": 51
   },
@@ -1486,7 +1486,7 @@
     {
       "tarih": "7 - 13 Ara",
       "tarih_iso": "2026-12-07",
-      "level": 2,
+      "level": 4,
       "maks": 4,
       "rutinler": [
         {
@@ -1495,11 +1495,11 @@
         },
         {
           "isim": "Uzun metraj izlence",
-          "durum": "Bekliyor"
+          "durum": "Yapıldı"
         },
         {
           "isim": "Making Music",
-          "durum": "Bekliyor"
+          "durum": "Yapıldı"
         },
         {
           "isim": "Haftada 3 gün spor",
@@ -1522,11 +1522,11 @@
     },
     {
       "isim": "Uzun metraj izlence",
-      "oran": 64
+      "oran": 73
     },
     {
       "isim": "Making Music",
-      "oran": 45
+      "oran": 55
     },
     {
       "isim": "Haftada 3 gün spor",
@@ -2473,11 +2473,60 @@
   ],
   "workflowGecmisi": [
     {
+      "ad": "Webhook",
+      "zaman": "2026-12-14T07:28:51Z",
+      "durum": "warn",
+      "runId": "49235549121",
+      "sureSn": 0
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-12-14T07:28:47Z",
+      "durum": "warn",
+      "runId": "49235538070",
+      "sureSn": 3
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-14T07:28:43Z",
+      "durum": "warn",
+      "runId": "49235529402",
+      "sureSn": 2
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-14T07:28:37Z",
+      "durum": "warn",
+      "runId": "49235514415",
+      "sureSn": 4
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-12-14T07:28:02Z",
+      "durum": "ok",
+      "runId": "49235431554",
+      "sureSn": 39
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-12-14T07:28:00Z",
+      "durum": "ok",
+      "runId": "49235427194",
+      "sureSn": 49
+    },
+    {
+      "ad": "Analiz",
+      "zaman": "2026-12-14T07:14:19Z",
+      "durum": "ok",
+      "runId": "49233509474",
+      "sureSn": 377
+    },
+    {
       "ad": "Panel",
       "zaman": "2026-12-14T06:01:02Z",
-      "durum": "warn",
+      "durum": "ok",
       "runId": "49223742950",
-      "sureSn": 5
+      "sureSn": 49
     },
     {
       "ad": "Gönder",
@@ -2527,63 +2576,26 @@
       "durum": "ok",
       "runId": "49118762718",
       "sureSn": 45
-    },
-    {
-      "ad": "Gönder",
-      "zaman": "2026-12-13T14:00:46Z",
-      "durum": "ok",
-      "runId": "49118722331",
-      "sureSn": 23
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-13T10:01:02Z",
-      "durum": "ok",
-      "runId": "49095836835",
-      "sureSn": 49
-    },
-    {
-      "ad": "Gönder",
-      "zaman": "2026-12-13T10:00:46Z",
-      "durum": "ok",
-      "runId": "49095806311",
-      "sureSn": 19
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-13T09:48:13Z",
-      "durum": "ok",
-      "runId": "49094662979",
-      "sureSn": 63
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-13T09:47:52Z",
-      "durum": "ok",
-      "runId": "49094630244",
-      "sureSn": 40
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-12-13T09:47:23Z",
-      "durum": "ok",
-      "runId": "49094586897",
-      "sureSn": 56
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-12-13T09:47:23Z",
-      "durum": "ok",
-      "runId": "49094586217",
-      "sureSn": 33
     }
   ],
   "workflowTurOzet": [
     {
+      "ad": "Webhook",
+      "toplam": 11,
+      "oran": 82,
+      "ortSureSn": 47
+    },
+    {
       "ad": "Panel",
-      "toplam": 21,
-      "oran": 67,
-      "ortSureSn": 39
+      "toplam": 18,
+      "oran": 78,
+      "ortSureSn": 42
+    },
+    {
+      "ad": "Analiz",
+      "toplam": 1,
+      "oran": 100,
+      "ortSureSn": 377
     },
     {
       "ad": "Gönder",
@@ -2602,12 +2614,6 @@
       "toplam": 2,
       "oran": 100,
       "ortSureSn": 28
-    },
-    {
-      "ad": "Webhook",
-      "toplam": 9,
-      "oran": 100,
-      "ortSureSn": 56
     }
   ],
   "kocKararlari": [],
@@ -2789,6 +2795,11 @@
   ],
   "hataGecmisi": [
     {
+      "tarih": "2026-12-14",
+      "saat": "10:18",
+      "baglam": "slm_sorgula deneme 1/5 (model=qwen2.5:14b)"
+    },
+    {
       "tarih": "2026-12-11",
       "saat": "10:10",
       "baglam": "slm_sorgula deneme 1/5 (model=qwen2.5:7b)"
@@ -2857,11 +2868,6 @@
       "tarih": "2026-12-07",
       "saat": "02:48",
       "baglam": "slm_sorgula deneme 2/5 (model=qwen2.5:14b)"
-    },
-    {
-      "tarih": "2026-12-07",
-      "saat": "02:46",
-      "baglam": "slm_sorgula deneme 1/5 (model=qwen2.5:14b)"
     }
   ]
 }
