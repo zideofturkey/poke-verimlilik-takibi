@@ -1,7 +1,7 @@
 {
-  "uretim_zamani": "2026-12-14T10:36:13.367258+03:00",
+  "uretim_zamani": "2026-12-14T11:49:06.340590+03:00",
   "heroStats": {
-    "haftaTamamlamaYuzdesi": 60
+    "haftaTamamlamaYuzdesi": 63
   },
   "heatmap": [
     {
@@ -1168,11 +1168,11 @@
     {
       "tarih": "13 December 2026",
       "tarih_iso": "2026-12-13",
-      "level": 3,
+      "level": 4,
       "rutinler": [
         {
           "isim": "Fransızca çalışma",
-          "durum": "Yapılmadı"
+          "durum": "Yapıldı"
         },
         {
           "isim": "Sabah telefonsuzluğu",
@@ -1540,11 +1540,11 @@
       "gorevler": [
         {
           "metin": "10.30 pazar sporu",
-          "durum": "Bekliyor"
+          "durum": "Yapıldı"
         },
         {
           "metin": "OtoDegerBilir meta kurulumunu tamamlama",
-          "durum": "Bekliyor"
+          "durum": "Yapıldı"
         },
         {
           "metin": "Ruha uygun müzik yapma",
@@ -2474,10 +2474,52 @@
   "workflowGecmisi": [
     {
       "ad": "Panel",
-      "zaman": "2026-12-14T07:35:59Z",
+      "zaman": "2026-12-14T08:48:58Z",
       "durum": "warn",
-      "runId": "49236577896",
+      "runId": "49247762310",
+      "sureSn": 2
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-14T08:48:49Z",
+      "durum": "warn",
+      "runId": "49247738778",
       "sureSn": 4
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-12-14T08:48:24Z",
+      "durum": "ok",
+      "runId": "49247673146",
+      "sureSn": 29
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-12-14T08:48:23Z",
+      "durum": "ok",
+      "runId": "49247669877",
+      "sureSn": 41
+    },
+    {
+      "ad": "Dinle",
+      "zaman": "2026-12-14T07:37:45Z",
+      "durum": "ok",
+      "runId": "49236824702",
+      "sureSn": 51
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-14T07:36:20Z",
+      "durum": "warn",
+      "runId": "49236626828",
+      "sureSn": 28
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-14T07:35:59Z",
+      "durum": "ok",
+      "runId": "49236577896",
+      "sureSn": 37
     },
     {
       "ad": "Webhook",
@@ -2489,9 +2531,9 @@
     {
       "ad": "Webhook",
       "zaman": "2026-12-14T07:35:24Z",
-      "durum": "warn",
+      "durum": "ok",
       "runId": "49236495527",
-      "sureSn": 4
+      "sureSn": 62
     },
     {
       "ad": "Panel",
@@ -2534,62 +2576,26 @@
       "durum": "ok",
       "runId": "49235561863",
       "sureSn": 160
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-12-14T07:28:51Z",
-      "durum": "warn",
-      "runId": "49235549121",
-      "sureSn": 51
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-12-14T07:28:47Z",
-      "durum": "ok",
-      "runId": "49235538070",
-      "sureSn": 32
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-14T07:28:43Z",
-      "durum": "warn",
-      "runId": "49235529402",
-      "sureSn": 34
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-14T07:28:37Z",
-      "durum": "ok",
-      "runId": "49235514415",
-      "sureSn": 40
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-12-14T07:28:02Z",
-      "durum": "ok",
-      "runId": "49235431554",
-      "sureSn": 39
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-12-14T07:28:00Z",
-      "durum": "ok",
-      "runId": "49235427194",
-      "sureSn": 49
     }
   ],
   "workflowTurOzet": [
     {
       "ad": "Panel",
-      "toplam": 17,
-      "oran": 82,
-      "ortSureSn": 42
+      "toplam": 18,
+      "oran": 72,
+      "ortSureSn": 38
     },
     {
       "ad": "Webhook",
-      "toplam": 12,
-      "oran": 75,
-      "ortSureSn": 61
+      "toplam": 13,
+      "oran": 85,
+      "ortSureSn": 52
+    },
+    {
+      "ad": "Dinle",
+      "toplam": 2,
+      "oran": 100,
+      "ortSureSn": 38
     },
     {
       "ad": "Analiz",
@@ -2599,21 +2605,15 @@
     },
     {
       "ad": "Gönder",
-      "toplam": 6,
+      "toplam": 5,
       "oran": 100,
       "ortSureSn": 21
     },
     {
       "ad": "Aforizma",
-      "toplam": 2,
+      "toplam": 1,
       "oran": 100,
-      "ortSureSn": 15
-    },
-    {
-      "ad": "Dinle",
-      "toplam": 2,
-      "oran": 100,
-      "ortSureSn": 28
+      "ortSureSn": 16
     }
   ],
   "kocKararlari": [],
