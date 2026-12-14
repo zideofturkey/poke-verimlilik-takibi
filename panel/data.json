@@ -1,5 +1,5 @@
 {
-  "uretim_zamani": "2026-12-14T04:14:53.551865+03:00",
+  "uretim_zamani": "2026-12-14T09:01:27.844168+03:00",
   "heroStats": {
     "haftaTamamlamaYuzdesi": 51
   },
@@ -2345,7 +2345,7 @@
         },
         {
           "hedef": "Bitirme projesi için etraflıca konu düşünme",
-          "durum": "Bekliyor"
+          "durum": "Süresi Doldu"
         },
         {
           "hedef": "Dolap'a yeni ürünler ekleme",
@@ -2474,10 +2474,24 @@
   "workflowGecmisi": [
     {
       "ad": "Panel",
-      "zaman": "2026-12-14T01:14:34Z",
+      "zaman": "2026-12-14T06:01:02Z",
       "durum": "warn",
+      "runId": "49223742950",
+      "sureSn": 5
+    },
+    {
+      "ad": "Gönder",
+      "zaman": "2026-12-14T06:00:46Z",
+      "durum": "ok",
+      "runId": "49223703949",
+      "sureSn": 20
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-14T01:14:34Z",
+      "durum": "ok",
       "runId": "49190373897",
-      "sureSn": 3
+      "sureSn": 45
     },
     {
       "ad": "Aforizma",
@@ -2562,40 +2576,26 @@
       "durum": "ok",
       "runId": "49094586217",
       "sureSn": 33
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-13T09:01:50Z",
-      "durum": "ok",
-      "runId": "49090310426",
-      "sureSn": 50
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-13T07:01:05Z",
-      "durum": "ok",
-      "runId": "49079597495",
-      "sureSn": 46
     }
   ],
   "workflowTurOzet": [
     {
       "ad": "Panel",
-      "toplam": 20,
-      "oran": 65,
-      "ortSureSn": 38
+      "toplam": 21,
+      "oran": 67,
+      "ortSureSn": 39
+    },
+    {
+      "ad": "Gönder",
+      "toplam": 6,
+      "oran": 100,
+      "ortSureSn": 21
     },
     {
       "ad": "Aforizma",
       "toplam": 2,
       "oran": 100,
       "ortSureSn": 15
-    },
-    {
-      "ad": "Gönder",
-      "toplam": 5,
-      "oran": 100,
-      "ortSureSn": 21
     },
     {
       "ad": "Dinle",
@@ -2605,9 +2605,9 @@
     },
     {
       "ad": "Webhook",
-      "toplam": 11,
+      "toplam": 9,
       "oran": 100,
-      "ortSureSn": 52
+      "ortSureSn": 56
     }
   ],
   "kocKararlari": [],
