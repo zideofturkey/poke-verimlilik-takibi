@@ -1379,6 +1379,12 @@ def process_message(message):
         _aforizma_ekle_isle(text)
         return
 
+    # Takvim sorguları (salt okunur) da SLM'e sorulmadan, deterministik.
+    from takvim import takvim_sorgu_mu, takvim_sorgu_cevapla
+    if takvim_sorgu_mu(metin_kucuk):
+        takvim_sorgu_cevapla(text)
+        return
+
     bekleyen = get_bekleyen_soru()
     _siniflandir_ve_isle(text, bekleyen)
 

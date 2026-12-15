@@ -30,6 +30,13 @@ jobs:
           SHEET_ID: ${{ secrets.SHEET_ID }}
         run: python gonder.py aforizma_kontrol
 
+      - name: Takvim kontrolü (yaklaşan etkinlik bildirimi)
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
+          SHEET_ID: ${{ secrets.SHEET_ID }}
+        run: python gonder.py takvim_kontrol
+
       - name: service_account.json'ı sil (güvenlik)
         if: always()
         run: rm -f service_account.json

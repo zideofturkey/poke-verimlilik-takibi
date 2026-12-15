@@ -18,6 +18,7 @@ Kullanım:
 import sys
 import random
 import datetime
+from takvim import gun_ozeti_gonder, takvim_kontrol
 from common import (
     send_message,
     set_bekleyen_soru,
@@ -212,6 +213,7 @@ def sabah():
         print("Sabah mesajı bugün için zaten gönderilmiş (muhtemelen GitHub'ın kayan cron'u ikinci kez tetikledi), tekrar gönderilmiyor.")
         return
 
+    gun_ozeti_gonder()
     _suresi_dolanlari_isaretle_ve_bildir()
     _gecen_hafta_rutin_cevapsizlari_kapat()
     if datetime.datetime.now(TR_TZ).weekday() == 0:  # Pazartesi
@@ -389,6 +391,7 @@ def hatirlat():
 
 def aksam():
     _sabah_kacti_mi_kontrol_et()
+    gun_ozeti_gonder(yarin=True)
 
     # 1) Rutinler - sadece bugün henüz cevaplanmamış olanlar sorulur
     rutin_sorulari_gonder(baslik="🌙 Akşam kontrolü — günlük rutinlerin:")
@@ -590,6 +593,7 @@ GOREVLER = {
     "hafta_ortasi": hafta_ortasi,
     "hatirlat": hatirlat,
     "aforizma_kontrol": aforizma_kontrol,
+    "takvim_kontrol": takvim_kontrol,
 }
 
 
