@@ -1,5 +1,5 @@
 {
-  "uretim_zamani": "2026-12-16T12:35:49.168631+03:00",
+  "uretim_zamani": "2026-12-16T13:01:17.724804+03:00",
   "heroStats": {
     "haftaTamamlamaYuzdesi": 69
   },
@@ -2463,10 +2463,38 @@
   "workflowGecmisi": [
     {
       "ad": "Panel",
-      "zaman": "2026-12-16T09:35:33Z",
+      "zaman": "2026-12-16T10:00:59Z",
       "durum": "warn",
-      "runId": "49765505670",
+      "runId": "49770136306",
       "sureSn": 4
+    },
+    {
+      "ad": "Gönder",
+      "zaman": "2026-12-16T10:00:40Z",
+      "durum": "ok",
+      "runId": "49770072517",
+      "sureSn": 23
+    },
+    {
+      "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
+      "zaman": "2026-12-16T10:00:40Z",
+      "durum": "ok",
+      "runId": "49770072273",
+      "sureSn": 20
+    },
+    {
+      "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
+      "zaman": "2026-12-16T09:45:40Z",
+      "durum": "ok",
+      "runId": "49767352677",
+      "sureSn": 18
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-16T09:35:33Z",
+      "durum": "ok",
+      "runId": "49765505670",
+      "sureSn": 41
     },
     {
       "ad": "Webhook",
@@ -2504,20 +2532,6 @@
       "sureSn": 29
     },
     {
-      "ad": "gecici tasks token",
-      "zaman": "2026-12-16T09:31:30Z",
-      "durum": "ok",
-      "runId": "49764758753",
-      "sureSn": 14
-    },
-    {
-      "ad": "gecici tasks token",
-      "zaman": "2026-12-16T09:30:40Z",
-      "durum": "warn",
-      "runId": "49764601619",
-      "sureSn": 22
-    },
-    {
       "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
       "zaman": "2026-12-16T09:30:40Z",
       "durum": "ok",
@@ -2551,20 +2565,6 @@
       "durum": "ok",
       "runId": "49763784659",
       "sureSn": 39
-    },
-    {
-      "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
-      "zaman": "2026-12-16T09:15:40Z",
-      "durum": "ok",
-      "runId": "49761848007",
-      "sureSn": 15
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-16T09:07:03Z",
-      "durum": "ok",
-      "runId": "49760249619",
-      "sureSn": 66
     }
   ],
   "workflowTurOzet": [
@@ -2575,22 +2575,22 @@
       "ortSureSn": 47
     },
     {
+      "ad": "Gönder",
+      "toplam": 1,
+      "oran": 100,
+      "ortSureSn": 23
+    },
+    {
+      "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
+      "toplam": 15,
+      "oran": 100,
+      "ortSureSn": 19
+    },
+    {
       "ad": "Webhook",
       "toplam": 11,
       "oran": 100,
       "ortSureSn": 81
-    },
-    {
-      "ad": "gecici tasks token",
-      "toplam": 2,
-      "oran": 50,
-      "ortSureSn": 18
-    },
-    {
-      "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
-      "toplam": 14,
-      "oran": 100,
-      "ortSureSn": 18
     }
   ],
   "kocKararlari": [],
