@@ -459,6 +459,10 @@ def _google_gorev_mu(k):
 
 
 def takvime_ekle_mi(k):
+    # "günlük/bugünkü görev", "haftalık hedef/görev" diyorsa bu Poke'un kendi görev akışıdır; mesajın
+    # içinde tesadüfen "takvim" geçse bile (ör. "günlük görevlere ekle: takvimi güncelle") takvime yönlenmez.
+    if re.search(r"\b(günlük|bugünkü|haftalık)\s+(görev|hedef)|\b(görev|hedef)\w*\s+listem", k):
+        return False
     return bool(re.search(_TAKVIM_KELIMESI, k)) and bool(re.search(_EKLE_FIILI, k)) and not _liste_mi(k)
 
 
