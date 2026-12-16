@@ -1,5 +1,5 @@
 {
-  "uretim_zamani": "2026-12-16T11:53:30.773399+03:00",
+  "uretim_zamani": "2026-12-16T11:54:26.280004+03:00",
   "heroStats": {
     "haftaTamamlamaYuzdesi": 69
   },
@@ -2478,18 +2478,25 @@
   ],
   "workflowGecmisi": [
     {
+      "ad": "Webhook",
+      "zaman": "2026-12-16T08:54:05Z",
+      "durum": "warn",
+      "runId": "49757961094",
+      "sureSn": 3
+    },
+    {
       "ad": "Panel",
       "zaman": "2026-12-16T08:53:15Z",
       "durum": "warn",
       "runId": "49757817921",
-      "sureSn": 2
+      "sureSn": 48
     },
     {
       "ad": "Panel",
       "zaman": "2026-12-16T08:53:13Z",
-      "durum": "warn",
+      "durum": "ok",
       "runId": "49757813111",
-      "sureSn": 4
+      "sureSn": 48
     },
     {
       "ad": "Webhook",
@@ -2574,27 +2581,20 @@
       "durum": "ok",
       "runId": "49735469596",
       "sureSn": 16
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-16T06:22:31Z",
-      "durum": "ok",
-      "runId": "49734283676",
-      "sureSn": 45
     }
   ],
   "workflowTurOzet": [
     {
-      "ad": "Panel",
-      "toplam": 5,
-      "oran": 60,
-      "ortSureSn": 31
+      "ad": "Webhook",
+      "toplam": 3,
+      "oran": 67,
+      "ortSureSn": 29
     },
     {
-      "ad": "Webhook",
-      "toplam": 2,
-      "oran": 100,
-      "ortSureSn": 42
+      "ad": "Panel",
+      "toplam": 4,
+      "oran": 75,
+      "ortSureSn": 46
     },
     {
       "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
