@@ -27,7 +27,8 @@ from common import send_message as _send
 
 
 def send_message(text, buttons=None):
-    print(f"[takvim] gönderiliyor: {text[:90]!r}")
+    # NOT: repo/Actions logları herkese açık - mesaj içeriği (etkinlik başlıkları) loga YAZILMAZ
+    print(f"[takvim] mesaj gönderiliyor ({len(text)} karakter)")
     _send(text, buttons)
 
 

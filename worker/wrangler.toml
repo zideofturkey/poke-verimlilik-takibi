@@ -21,4 +21,8 @@ compatibility_date = "2025-01-01"
 # saatine bakarak karar veriyor - 6 ayrı cron yerine dallanma mantığı,
 # limitin çok altında (1/3) kalıyor.
 [triggers]
-crons = ["0 * * * *"]
+# 16 Aralık 2026: tetikleyici 15 dakikaya sıklaştırıldı (hâlâ TEK cron satırı):
+# takvim bildirimleri (aforizma.yml -> takvim_kontrol) her 15 dk'da bir
+# dispatch edilir; saatlik görevler (sabah/hatırlat/akşam...) yine sadece
+# :00-:05 aralığında dallanır (index.js scheduled()).
+crons = ["*/15 * * * *"]

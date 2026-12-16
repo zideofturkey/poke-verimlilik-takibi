@@ -1,9 +1,15 @@
-name: Aforizma - Rastgele Saatte Gönder
+name: Aforizma + Takvim - 15 dk'lık kontrol
 
+# Tetikleyici: Cloudflare Worker cron'u (*/15) workflow_dispatch ile çağırır
+# (GitHub'ın kendi schedule'ı kayabildiği için kaldırıldı, bkz. gonder.yml).
+# Yaptıkları: günün rastgele saatinde aforizma + takvim bildirimleri/23:00 özeti.
 on:
-  schedule:
-    - cron: "*/15 * * * *"  # Her 15 dakikada bir kontrol - günün rastgele hedef saati geçti mi?
-  workflow_dispatch:         # Manuel tetikleme (test için)
+  workflow_dispatch:
+
+# Seri çalışsın: iki çalıştırma aynı anda aynı bildirimi göndermesin.
+concurrency:
+  group: takvim-aforizma
+  cancel-in-progress: false
 
 jobs:
   aforizma:

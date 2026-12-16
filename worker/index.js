@@ -213,6 +213,27 @@ export default {
     const dakika = zaman.getUTCMinutes();
     const gun = zaman.getUTCDay(); // 0=Pazar, 3=Çarşamba
 
+    // Her 15 dakikada bir: takvim bildirimleri + rastgele saatli aforizma
+    // (aforizma.yml). GitHub'ın kendi cron'u kayabildiği için tek tetikleyici
+    // artık Cloudflare; aforizma.yml'de `schedule:` yok ve concurrency ile
+    // seri çalışıyor (aynı bildirimin çift gönderilmesini engeller).
+    ctx.waitUntil(
+      fetch(
+        "https://api.github.com/repos/zideofturkey/poke-verimlilik-takibi/actions/workflows/aforizma.yml/dispatches",
+        {
+          method: "POST",
+          headers: {
+            "Authorization": `Bearer ${env.GITHUB_TOKEN}`,
+            "Accept": "application/vnd.github+json",
+            "User-Agent": "poke-cron-backup-worker",
+          },
+          body: JSON.stringify({ ref: "main" }),
+        }
+      ).then(async (resp) => {
+        if (!resp.ok) console.log("Takvim/aforizma tetikleme hatasi:", await resp.text());
+      }).catch((err) => console.log("Takvim/aforizma tetikleme fetch hatasi:", err.message))
+    );
+
     // Sadece saat başında (dakika 0'a yakın) hareket et - saatlik tetikleyici
     // teorik olarak her zaman :00'da ateşlenir ama gecikme payı için
     // birkaç dakikalık tolerans bırakılıyor.
