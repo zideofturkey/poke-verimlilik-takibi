@@ -1,36 +1,9 @@
 {
-  "uretim_zamani": "2026-12-15T21:01:34.400367+03:00",
+  "uretim_zamani": "2026-12-16T03:39:04.895839+03:00",
   "heroStats": {
-    "haftaTamamlamaYuzdesi": 69
+    "haftaTamamlamaYuzdesi": 54
   },
   "heatmap": [
-    {
-      "tarih": "01 November 2026",
-      "tarih_iso": "2026-11-01",
-      "level": 4,
-      "rutinler": [
-        {
-          "isim": "Fransızca çalışma",
-          "durum": "Yapıldı"
-        },
-        {
-          "isim": "Sabah telefonsuzluğu",
-          "durum": "Yapılmadı"
-        },
-        {
-          "isim": "Gece telefonsuzluğu",
-          "durum": "Yapıldı"
-        },
-        {
-          "isim": "Verimli video izleme",
-          "durum": "Yapıldı"
-        },
-        {
-          "isim": "Mewing",
-          "durum": "Yapıldı"
-        }
-      ]
-    },
     {
       "tarih": "02 November 2026",
       "tarih_iso": "2026-11-02",
@@ -1218,20 +1191,47 @@
           "durum": null
         }
       ]
+    },
+    {
+      "tarih": "16 December 2026",
+      "tarih_iso": "2026-12-16",
+      "level": 0,
+      "rutinler": [
+        {
+          "isim": "Fransızca çalışma",
+          "durum": null
+        },
+        {
+          "isim": "Sabah telefonsuzluğu",
+          "durum": null
+        },
+        {
+          "isim": "Gece telefonsuzluğu",
+          "durum": null
+        },
+        {
+          "isim": "Verimli video izleme",
+          "durum": null
+        },
+        {
+          "isim": "Mewing",
+          "durum": null
+        }
+      ]
     }
   ],
   "rutinOranlari": [
     {
       "isim": "Fransızca çalışma",
-      "oran": 89
+      "oran": 88
     },
     {
       "isim": "Sabah telefonsuzluğu",
-      "oran": 38
+      "oran": 40
     },
     {
       "isim": "Gece telefonsuzluğu",
-      "oran": 86
+      "oran": 89
     },
     {
       "isim": "Verimli video izleme",
@@ -2478,11 +2478,39 @@
   ],
   "workflowGecmisi": [
     {
+      "ad": "Webhook",
+      "zaman": "2026-12-16T00:38:45Z",
+      "durum": "warn",
+      "runId": "49685341437",
+      "sureSn": 3
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-16T00:38:43Z",
+      "durum": "warn",
+      "runId": "49685336641",
+      "sureSn": 4
+    },
+    {
+      "ad": "gecici_takvim",
+      "zaman": "2026-12-16T00:36:37Z",
+      "durum": "ok",
+      "runId": "49685007753",
+      "sureSn": 14
+    },
+    {
+      "ad": "gecici_takvim",
+      "zaman": "2026-12-16T00:33:43Z",
+      "durum": "ok",
+      "runId": "49684542803",
+      "sureSn": 21
+    },
+    {
       "ad": "Panel",
       "zaman": "2026-12-15T18:01:14Z",
-      "durum": "warn",
+      "durum": "ok",
       "runId": "49609652041",
-      "sureSn": 5
+      "sureSn": 46
     },
     {
       "ad": "Gönder",
@@ -2553,42 +2581,26 @@
       "durum": "ok",
       "runId": "49480950840",
       "sureSn": 182
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-15T06:01:02Z",
-      "durum": "ok",
-      "runId": "49475681426",
-      "sureSn": 42
-    },
-    {
-      "ad": "Gönder",
-      "zaman": "2026-12-15T06:00:46Z",
-      "durum": "ok",
-      "runId": "49475639368",
-      "sureSn": 19
-    },
-    {
-      "ad": "Dinle",
-      "zaman": "2026-12-15T04:51:56Z",
-      "durum": "ok",
-      "runId": "49466390057",
-      "sureSn": 25
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-15T00:50:25Z",
-      "durum": "ok",
-      "runId": "49432785313",
-      "sureSn": 46
     }
   ],
   "workflowTurOzet": [
     {
+      "ad": "Webhook",
+      "toplam": 9,
+      "oran": 78,
+      "ortSureSn": 70
+    },
+    {
       "ad": "Panel",
-      "toplam": 19,
-      "oran": 79,
+      "toplam": 17,
+      "oran": 82,
       "ortSureSn": 45
+    },
+    {
+      "ad": "gecici_takvim",
+      "toplam": 3,
+      "oran": 100,
+      "ortSureSn": 16
     },
     {
       "ad": "Gönder",
@@ -2597,22 +2609,10 @@
       "ortSureSn": 22
     },
     {
-      "ad": "gecici_takvim",
-      "toplam": 1,
-      "oran": 100,
-      "ortSureSn": 14
-    },
-    {
       "ad": "Aforizma",
       "toplam": 2,
       "oran": 100,
       "ortSureSn": 21
-    },
-    {
-      "ad": "Webhook",
-      "toplam": 9,
-      "oran": 78,
-      "ortSureSn": 77
     },
     {
       "ad": "Dinle",
@@ -2879,6 +2879,170 @@
       "tarih": "2026-12-07",
       "saat": "02:48",
       "baglam": "slm_sorgula deneme 2/5 (model=qwen2.5:14b)"
+    }
+  ],
+  "takvim": [
+    {
+      "t": "OtoHemenNakit: Değer bazlı teklif denemesi kurulumu (Claude ile)",
+      "b": "2026-12-02T10:00:00+03:00",
+      "e": "2026-12-02T10:45:00+03:00",
+      "g": false
+    },
+    {
+      "t": "Doğru Spot: Haftalık GBP gönderisi + yorum yanıtları",
+      "b": "2026-12-07T10:00:00+03:00",
+      "e": "2026-12-07T10:30:00+03:00",
+      "g": false
+    },
+    {
+      "t": "OtoHemenNakit: Google + Meta test değerlendirmesi, Kayıp Firmalar kararı (Claude'a hatırlat)",
+      "b": "2026-12-09T10:00:00+03:00",
+      "e": "2026-12-09T11:00:00+03:00",
+      "g": false
+    },
+    {
+      "t": "OtoHemenNakit: Arama kampanyası 0 gösterim kontrolü",
+      "b": "2026-12-11T10:00:00+03:00",
+      "e": "2026-12-11T11:00:00+03:00",
+      "g": false
+    },
+    {
+      "t": "Staj Evrakları için Son Tarih",
+      "b": "2026-12-14T07:00:00+03:00",
+      "e": "2026-12-14T20:05:00+03:00",
+      "g": false
+    },
+    {
+      "t": "Doğru Spot: Haftalık GBP gönderisi + yorum yanıtları",
+      "b": "2026-12-14T10:00:00+03:00",
+      "e": "2026-12-14T10:30:00+03:00",
+      "g": false
+    },
+    {
+      "t": "Doğru Spot: hız ve otomatik tarama kontrolü",
+      "b": "2026-12-15T10:00:00+03:00",
+      "e": "2026-12-15T10:45:00+03:00",
+      "g": false
+    },
+    {
+      "t": "ESC başvurusu: Europa Begegnen (Weimar) + maildeki diğer programlar",
+      "b": "2026-12-15T20:00:00+03:00",
+      "e": "2026-12-15T21:00:00+03:00",
+      "g": false
+    },
+    {
+      "t": "OtoHemenNakit: Meta değer bazlı A/B testi başlat + yeni setlerin ilk haftası",
+      "b": "2026-12-17T10:00:00+03:00",
+      "e": "2026-12-17T11:00:00+03:00",
+      "g": false
+    },
+    {
+      "t": "Doğru Spot: 28 gün sonra önce/sonra ölçümü (GSC, CWV, harita)",
+      "b": "2026-12-21T10:00:00+03:00",
+      "e": "2026-12-21T12:00:00+03:00",
+      "g": false
+    },
+    {
+      "t": "Doğru Spot: Haftalık GBP gönderisi + yorum yanıtları",
+      "b": "2026-12-21T10:00:00+03:00",
+      "e": "2026-12-21T10:30:00+03:00",
+      "g": false
+    },
+    {
+      "t": "Doğru Spot: Haftalık GBP gönderisi + yorum yanıtları",
+      "b": "2026-12-28T10:00:00+03:00",
+      "e": "2026-12-28T10:30:00+03:00",
+      "g": false
+    },
+    {
+      "t": "Erişilebilirlik final raporu teslim",
+      "b": "2026-12-30T00:00:00+03:00",
+      "e": "2026-12-31T00:00:00+03:00",
+      "g": true
+    },
+    {
+      "t": "Aylık gelir-gider: İş Bankası Excel'lerini Claude'a at",
+      "b": "2026-12-31T20:00:00+03:00",
+      "e": "2026-12-31T20:30:00+03:00",
+      "g": false
+    },
+    {
+      "t": "Doğru Spot: Aylık SEO denetimi + rapor",
+      "b": "2027-01-01T10:00:00+03:00",
+      "e": "2027-01-01T11:30:00+03:00",
+      "g": false
+    },
+    {
+      "t": "Doğru Spot: Aylık manuel yedek (site + snippet)",
+      "b": "2027-01-01T12:00:00+03:00",
+      "e": "2027-01-01T12:45:00+03:00",
+      "g": false
+    },
+    {
+      "t": "Doğru Spot: Haftalık GBP gönderisi + yorum yanıtları",
+      "b": "2027-01-04T10:00:00+03:00",
+      "e": "2027-01-04T10:30:00+03:00",
+      "g": false
+    },
+    {
+      "t": "Doğru Spot: Haftalık GBP gönderisi + yorum yanıtları",
+      "b": "2027-01-11T10:00:00+03:00",
+      "e": "2027-01-11T10:30:00+03:00",
+      "g": false
+    },
+    {
+      "t": "OtoHemenNakit: Google değer bazlı deneme sonucu ve karar",
+      "b": "2027-01-14T10:00:00+03:00",
+      "e": "2027-01-14T11:00:00+03:00",
+      "g": false
+    },
+    {
+      "t": "Busuu Yıllık Abonelik",
+      "b": "2027-01-16T00:00:00+03:00",
+      "e": "2027-01-17T00:00:00+03:00",
+      "g": true
+    },
+    {
+      "t": "Doğru Spot: Haftalık GBP gönderisi + yorum yanıtları",
+      "b": "2027-01-18T10:00:00+03:00",
+      "e": "2027-01-18T10:30:00+03:00",
+      "g": false
+    },
+    {
+      "t": "Doğru Spot: Haftalık GBP gönderisi + yorum yanıtları",
+      "b": "2027-01-25T10:00:00+03:00",
+      "e": "2027-01-25T10:30:00+03:00",
+      "g": false
+    },
+    {
+      "t": "Aylık gelir-gider: İş Bankası Excel'lerini Claude'a at",
+      "b": "2027-01-31T20:00:00+03:00",
+      "e": "2027-01-31T20:30:00+03:00",
+      "g": false
+    },
+    {
+      "t": "Doğru Spot: Haftalık GBP gönderisi + yorum yanıtları",
+      "b": "2027-02-01T10:00:00+03:00",
+      "e": "2027-02-01T10:30:00+03:00",
+      "g": false
+    },
+    {
+      "t": "Doğru Spot: Aylık SEO denetimi + rapor",
+      "b": "2027-02-01T10:00:00+03:00",
+      "e": "2027-02-01T11:30:00+03:00",
+      "g": false
+    },
+    {
+      "t": "Doğru Spot: Aylık manuel yedek (site + snippet)",
+      "b": "2027-02-01T12:00:00+03:00",
+      "e": "2027-02-01T12:45:00+03:00",
+      "g": false
+    },
+    {
+      "t": "Doğru Spot: Haftalık GBP gönderisi + yorum yanıtları",
+      "b": "2027-02-08T10:00:00+03:00",
+      "e": "2027-02-08T10:30:00+03:00",
+      "g": false
     }
   ]
 }
