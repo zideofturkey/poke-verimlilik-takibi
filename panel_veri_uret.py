@@ -341,7 +341,38 @@ def gunluk_gorev_arsivle():
     ws_kaynak = get_gorevler_sheet()
     kaynak_satirlari = ws_kaynak.get_all_records()
     ws_arsiv = _arsiv_sheet_al("GunlukGorevArsiv", GUNLUK_GOREV_ARSIV_BASLIKLARI)
-    return _arsive_upsert(ws_arsiv, GUNLUK_GOREV_ARSIV_BASLIKLARI, ("Tarih", "GorevID", "GorevMetni"), kaynak_satirlari)
+    sonuc = _arsive_upsert(ws_arsiv, GUNLUK_GOREV_ARSIV_BASLIKLARI, ("Tarih", "GorevID", "GorevMetni"), kaynak_satirlari)
+    try:
+        _arsivden_silinenleri_dus(ws_arsiv, kaynak_satirlari)
+    except Exception as e:  # noqa: BLE001 - temizlik hatası panel üretimini durdurmasın
+        print(f"Arşiv silme senkronu başarısız (panel etkilenmez): {e}")
+    return sonuc
+
+
+def _arsivden_silinenleri_dus(ws_arsiv, kaynak_satirlari, pencere_gun=13, azami_silme=5):
+    """Kullanıcı bir görevi GunlukGorevler'den elle sildiyse (ya da GOREV_SIL ile
+    CopKutusu'na taşındıysa) arşivde sonsuza kadar kalıp panelde görünmesin diye:
+    KAYNAĞIN hâlâ kapsadığı son `pencere_gun` gün içindeki, kaynakta artık OLMAYAN arşiv
+    satırları silinir. (Daha eski tarihler kaynaktan zaten temizlik gereği düşer, bunlara
+    DOKUNULMAZ - arşivin asıl amacı bu.) Güvenlik: kaynak boş okunduysa (API arızası) ya da
+    silinecek satır sayısı `azami_silme`'yi aşarsa (toplu yanlış silme riski) HİÇBİR ŞEY silinmez."""
+    if not kaynak_satirlari:
+        return
+    sinir = (datetime.datetime.now(TR_TZ).date() - datetime.timedelta(days=pencere_gun)).isoformat()
+    kaynak_anahtarlari = {(str(r.get("Tarih", "")), str(r.get("GorevMetni", ""))) for r in kaynak_satirlari}
+    silinecek = []
+    for i, r in enumerate(ws_arsiv.get_all_records(), start=2):
+        t, m = str(r.get("Tarih", "")), str(r.get("GorevMetni", ""))
+        if t >= sinir and (t, m) not in kaynak_anahtarlari:
+            silinecek.append(i)
+    if not silinecek:
+        return
+    if len(silinecek) > azami_silme:
+        print(f"Arşiv senkronu: {len(silinecek)} satır silinecekti (> {azami_silme}), güvenlik gereği ATLANDI")
+        return
+    for i in sorted(silinecek, reverse=True):  # aşağıdan yukarı: satır kayması olmasın
+        ws_arsiv.delete_rows(i)
+    print(f"Arşiv senkronu: kaynaktan silinmiş {len(silinecek)} görev arşivden de kaldırıldı")
 
 
 def gunluk_gorev_gecmisi(kac_gun=30):
