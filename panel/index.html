@@ -680,27 +680,18 @@
   /* takvim pop-up: Poke logosu (el hareketi) + Google Takvim entegrasyon detayı */
   .cal-marka { display: flex; align-items: center; gap: 10px; min-width: 0; }
   .cal-logo { position: relative; flex: 0 0 56px; width: 56px; height: 56px; margin: -6px 0 -8px -4px; cursor: pointer; }
-  .cal-logo img, .cal-logo .lg-yedek { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
-  .cal-logo .lg-yedek { background: #FCBE95; clip-path: polygon(15.5% 49.2%, 33.2% 48.6%, 47.6% 52.5%, 54.9% 58%, 55.7% 72.2%, 53.1% 82.7%, 33.2% 82.7%, 21% 73.3%, 15.9% 57.3%); }
-  .cal-logo .lg-kafa { clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 15.5% 49.2%, 33.2% 48.6%, 47.6% 52.5%, 54.9% 58%, 55.7% 72.2%, 53.1% 82.7%, 33.2% 82.7%, 21% 73.3%, 15.9% 57.3%, 15.5% 49.2%); transform-origin: 55% 88%; }
-  .cal-logo .lg-el { clip-path: polygon(15.5% 49.2%, 33.2% 48.6%, 47.6% 52.5%, 54.9% 58%, 55.7% 72.2%, 53.1% 82.7%, 33.2% 82.7%, 21% 73.3%, 15.9% 57.3%); transform-origin: 44% 82%; }
-  .cal-logo.anim .lg-el { animation: pokeEl 1.15s ease-in-out; }
-  .cal-logo.anim .lg-kafa { animation: pokeKafa 1.15s ease-in-out; }
-  /* "gözüm üstünde": el göze doğru kalkar, sonra ileri doğru dürter, iki kez */
-  @keyframes pokeEl {
+  .cal-logo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; transform-origin: 45% 85%; }
+  .cal-logo.anim img { animation: pokeBakis 1.2s cubic-bezier(.4, 0, .2, 1); }
+  /* "gözüm üstünde": öne eğilip göze işaret eder, sonra karşıya doğru iki kez dürter (tek parça hareket: logo düz bir görsel) */
+  @keyframes pokeBakis {
     0%   { transform: none; }
-    18%  { transform: translate(0, -2px) rotate(-9deg); }
-    38%  { transform: translate(2px, -2px) rotate(8deg); }
-    52%  { transform: translate(1px, -1px) rotate(-3deg); }
-    68%  { transform: translate(2px, -2px) rotate(8deg); }
+    16%  { transform: translate(-1px, 1px) rotate(-7deg) scale(1.05); }
+    34%  { transform: translate(3px, -3px) rotate(4deg) scale(1.13); }
+    50%  { transform: translate(0, 0) rotate(-3deg) scale(1.04); }
+    68%  { transform: translate(3px, -3px) rotate(4deg) scale(1.13); }
     100% { transform: none; }
   }
-  @keyframes pokeKafa {
-    0%, 100% { transform: none; }
-    30% { transform: rotate(-4deg) translateY(1px); }
-    65% { transform: rotate(3deg); }
-  }
-  @media (prefers-reduced-motion: reduce) { .cal-logo.anim .lg-el, .cal-logo.anim .lg-kafa { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .cal-logo.anim img { animation: none; } }
   .cal-baslik-blok { min-width: 0; }
   .cal-nav { flex-shrink: 0; }
   .cal-bugun-btn { font-size: 11px !important; padding: 0 9px !important; }
@@ -950,9 +941,7 @@
       <div class="cal-head-top">
         <div class="cal-marka">
           <div class="cal-logo" id="calLogo" aria-hidden="true">
-            <div class="lg-yedek"></div>
-            <img class="lg-kafa" src="assets/poke-logo.png" alt="">
-            <img class="lg-el" src="assets/poke-logo.png" alt="">
+            <img src="assets/poke-logo.png" alt="">
           </div>
           <div class="cal-baslik-blok">
             <h3 id="calAyBaslik"></h3>
