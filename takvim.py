@@ -33,7 +33,7 @@ def send_message(text, buttons=None):
 
 
 TAKVIM_ID = os.environ.get("TAKVIM_ID") or "ediz.kacmaz19@gmail.com"
-SCOPE = "https://www.googleapis.com/auth/calendar"
+SCOPE = "https://www.googleapis.com/auth/calendar"  # Görevler ayrı: OAuth (aşağıda)
 # Etkinlik "varsayılan hatırlatma kullan" diyorsa gerçek değer sahibin takvim
 # ayarında (30 dk popup); paylaşılan bir hesap bunu API'den göremiyor.
 VARSAYILAN_HATIRLATMA_DK = int(os.environ.get("TAKVIM_VARSAYILAN_DK", "30"))
@@ -116,8 +116,8 @@ def etkinlikleri_getir(baslangic, bitis):
     return sonuc
 
 
-def etkinlik_ekle(baslik, gun, saat=None, sure_dk=60):
-    """Takvime etkinlik yazar (saat None ise tüm gün). Oluşan olayın id'sini döner."""
+def etkinlik_ekle(baslik, gun, saat=None, sure_dk=60, aciklama=""):
+    """Takvime etkinlik yazar (saat None ise tüm gün; aciklama = not). Oluşan olayın id'sini döner."""
     if saat is None:
         govde = {"summary": baslik,
                  "start": {"date": gun.isoformat()},
@@ -128,9 +128,83 @@ def etkinlik_ekle(baslik, gun, saat=None, sure_dk=60):
                  "start": {"dateTime": b.isoformat(), "timeZone": "Europe/Istanbul"},
                  "end": {"dateTime": (b + datetime.timedelta(minutes=sure_dk)).isoformat(), "timeZone": "Europe/Istanbul"}}
     govde["reminders"] = {"useDefault": True}
+    if aciklama:
+        govde["description"] = aciklama
     r = _oturum().post(_API.format(TAKVIM_ID), json=govde, timeout=30)
     r.raise_for_status()
     return r.json().get("id")
+
+
+# ───────────────────────── Google Görevler (OAuth) ─────────────────────────
+_TASKS_API = "https://tasks.googleapis.com/tasks/v1"
+_tasks_anahtar = {}
+
+
+def _tasks_oturum():
+    """Görevler servis hesabıyla paylaşılamaz; kullanıcının OAuth yenileme jetonuyla (Durum sekmesi) erişilir."""
+    import requests
+
+    if "t" not in _tasks_anahtar:
+        r = requests.post("https://oauth2.googleapis.com/token", data={
+            "client_id": os.environ["TASKS_CLIENT_ID"], "client_secret": os.environ["TASKS_CLIENT_SECRET"],
+            "refresh_token": get_deger("tasks_refresh_token"), "grant_type": "refresh_token"}, timeout=30)
+        r.raise_for_status()
+        _tasks_anahtar["t"] = r.json()["access_token"]
+    oturum = requests.Session()
+    oturum.headers["Authorization"] = "Bearer " + _tasks_anahtar["t"]
+    return oturum
+
+
+def _gorev_ayristir(g, liste_ad):
+    gun = None
+    if g.get("due"):
+        gun = datetime.date.fromisoformat(g["due"][:10])  # Görevler yalnızca gün tutar
+    return {"id": g.get("id", ""), "baslik": (g.get("title") or "(başlıksız)").strip(), "gun": gun,
+            "notlar": (g.get("notes") or "").strip(), "liste": liste_ad}
+
+
+def gorevleri_getir():
+    """Tüm listelerdeki TAMAMLANMAMIŞ görevler (vadesi olan ve olmayan)."""
+    oturum = _tasks_oturum()
+    r = oturum.get(_TASKS_API + "/users/@me/lists", params={"maxResults": 100}, timeout=30)
+    r.raise_for_status()
+    sonuc = []
+    for liste in r.json().get("items", []):
+        sayfa = None
+        for _ in range(3):
+            params = {"showCompleted": "false", "showHidden": "false", "maxResults": 100}
+            if sayfa:
+                params["pageToken"] = sayfa
+            rr = oturum.get(f"{_TASKS_API}/lists/{liste['id']}/tasks", params=params, timeout=30)
+            rr.raise_for_status()
+            v = rr.json()
+            sonuc += [_gorev_ayristir(g, liste.get("title", "")) for g in v.get("items", []) if g.get("status") != "completed"]
+            sayfa = v.get("nextPageToken")
+            if not sayfa:
+                break
+    sonuc.sort(key=lambda x: (x["gun"] is None, x["gun"] or datetime.date.max, x["baslik"]))
+    return sonuc
+
+
+def gorev_ekle(baslik, gun=None, notlar=""):
+    """Varsayılan listeye görev yazar (Görevler saat tutmaz; yalnızca gün)."""
+    govde = {"title": baslik}
+    if gun:
+        govde["due"] = gun.isoformat() + "T00:00:00.000Z"
+    if notlar:
+        govde["notes"] = notlar
+    r = _tasks_oturum().post(_TASKS_API + "/lists/@default/tasks", json=govde, timeout=30)
+    r.raise_for_status()
+    return r.json().get("id")
+
+
+def _gorev_satiri(g, bugun=None):
+    ek = ""
+    if g["gun"] and bugun and g["gun"] < bugun:
+        ek = f" ⚠️ {g['gun']:%d.%m} (gecikmiş)"
+    elif g["gun"]:
+        ek = f" ({g['gun']:%d.%m})"
+    return f"• ☐ {g['baslik']}{ek}"
 
 
 # ───────────────────────── Biçimleme ─────────────────────────
@@ -255,9 +329,19 @@ def aksam_ozeti_kontrol(simdi=None):
     bugun_s = simdi.strftime("%Y-%m-%d")
     if get_deger("takvim_ozet_tarihi") == bugun_s:
         return
-    metin = gun_metni(simdi.date() + datetime.timedelta(days=1), "Yarınki")
+    yarin = simdi.date() + datetime.timedelta(days=1)
+    parcalar = []
+    metin = gun_metni(yarin, "Yarınki")
     if metin:
-        send_message(metin)
+        parcalar.append(metin)
+    try:
+        gorevler = [g for g in gorevleri_getir() if g["gun"] == yarin]
+        if gorevler:
+            parcalar.append("✅ Yarın vadesi gelen Google görevlerin:\n" + "\n".join(_gorev_satiri(g) for g in gorevler))
+    except Exception as e:  # noqa: BLE001
+        print(f"[takvim] görevler okunamadı: {e}")
+    if parcalar:
+        send_message("\n\n".join(parcalar))
     set_deger("takvim_ozet_tarihi", bugun_s)
 
 
@@ -369,6 +453,11 @@ def _liste_mi(k):
     return len(re.findall(r"(?m)^\s*\d+[.)]", k)) >= 3
 
 
+def _google_gorev_mu(k):
+    """"google görevlerim / google tasks" -> yalnızca Google Görevler sorgusu."""
+    return bool(re.search(r"\bgoogle\s*(görev\w*|tasks?)|\btasks\b", k))
+
+
 def takvime_ekle_mi(k):
     return bool(re.search(_TAKVIM_KELIMESI, k)) and bool(re.search(_EKLE_FIILI, k)) and not _liste_mi(k)
 
@@ -380,6 +469,8 @@ def takvim_sorgu_mu(k):
     kelimesi geçmiyorsa takvim sayılır; aksi halde eski sorgu yolları işler."""
     if _liste_mi(k) or re.search(_DEGISTIR_FIILI, k):
         return False
+    if _google_gorev_mu(k):
+        return not re.search(_EKLE_FIILI, k)
     if re.search(_TAKVIM_KELIMESI, k):
         return not re.search(_EKLE_FIILI, k)
     if re.search(_ETKINLIK_KELIMESI, k):
@@ -391,22 +482,43 @@ def takvim_sorgu_cevapla(metin):
     k = metin.lower()
     bugun = datetime.datetime.now(TR_TZ).date()
     try:
+        if _google_gorev_mu(k):
+            gorevler = gorevleri_getir()
+            if not gorevler:
+                send_message("✅ Google Görevler'de açık görev görünmüyor.")
+                return
+            send_message("✅ Google Görevler (açık):\n" + "\n".join(_gorev_satiri(g, bugun) for g in gorevler[:30]))
+            return
         b, s, etiket = aralik_cikar(k, bugun)
         bas = datetime.datetime.combine(b, datetime.time(), TR_TZ)
         bit = datetime.datetime.combine(s + datetime.timedelta(days=1), datetime.time(), TR_TZ)
         evler = etkinlikleri_getir(bas, bit)
         # Tüm gün ve çok günlü olaylar: sadece bu aralığa denk gelen günlerde başlayanlar listelensin
         evler = [e for e in evler if b <= e["baslangic"].date() <= s]
-        if not evler:
-            send_message(f"📅 {_aralik_adi(b, s, bugun)} için takvimde etkinlik görünmüyor.")
+        gorevler = []
+        try:
+            # Bu aralıkta vadesi olanlar + (aralık bugünü içeriyorsa) gecikmiş olanlar
+            gorevler = [g for g in gorevleri_getir() if g["gun"] and (b <= g["gun"] <= s or (b <= bugun <= s and g["gun"] < bugun))]
+        except Exception as e:  # noqa: BLE001 - görev hatası takvim cevabını bozmasın
+            print(f"[takvim] görevler okunamadı: {e}")
+        ad = _aralik_adi(b, s, bugun)
+        if not evler and not gorevler:
+            send_message(f"📅 {ad} için takvimde etkinlik, Google Görevler'de vadesi gelen görev görünmüyor.")
             return
-        if b == s:
-            send_message(f"📅 {_aralik_adi(b, s, bugun)} takvimin:\n" + "\n".join(_satir(e) for e in evler))
+        parcalar = []
+        if evler:
+            if b == s:
+                parcalar.append(f"📅 {ad} takvimin:\n" + "\n".join(_satir(e) for e in evler))
+            else:
+                parcalar.append(_gruplu_metin(evler, f"📅 {ad} takvimin:", bugun))
         else:
-            send_message(_gruplu_metin(evler, f"📅 {_aralik_adi(b, s, bugun)} takvimin:", bugun))
+            parcalar.append(f"📅 {ad} için takvimde etkinlik görünmüyor.")
+        if gorevler:
+            parcalar.append("✅ Google görevlerin:\n" + "\n".join(_gorev_satiri(g, bugun) for g in gorevler))
+        send_message("\n\n".join(parcalar))
     except Exception as e:  # noqa: BLE001
         print(f"[takvim] sorgu başarısız: {e}")
-        send_message("Takvimine şu an ulaşamadım (erişim/izin sorunu olabilir). Biraz sonra tekrar dener misin?")
+        send_message("Takvimine/görevlerine şu an ulaşamadım (erişim/izin sorunu olabilir). Biraz sonra tekrar dener misin?")
 
 
 def _aralik_adi(b, s, bugun):
@@ -416,6 +528,20 @@ def _aralik_adi(b, s, bugun):
 
 
 # ───────────────────────── Takvime yazma (onaylı) ─────────────────────────
+
+_NOT_KALIBI = re.compile(
+    r"\b(?:not\s+olarak(?:\s+da)?|notu?\s*[:\-]|notlar[ıi]?\s*[:\-]|açıklama\s+olarak(?:\s+da)?|açıklama\w*\s*[:\-])\s*(.+)$",
+    re.I | re.S)
+
+
+def not_ayir(metin):
+    """"... not olarak da şunu yaz: X" -> (ana metin, "X"). Not yoksa (metin, "")."""
+    m = _NOT_KALIBI.search(metin)
+    if not m:
+        return metin, ""
+    n = re.sub(r"^(şunu|bunu|şöyle)\s*(yaz\w*|ekle\w*|koy\w*)?\s*[:\-]?\s*", "", m.group(1).strip(), flags=re.I)
+    return metin[:m.start()].strip(), n.strip().strip('"“”').strip()
+
 
 def _baslik_temizle(metin, saat_var):
     m = re.search(r'["“”]([^"“”]+)["“”]', metin)
@@ -429,39 +555,48 @@ def _baslik_temizle(metin, saat_var):
     t = re.sub(r"\b\d{1,2}[./]\d{1,2}([./]\d{2,4})?\b", " ", t)
     t = re.sub(r"\bsaat\s*\d{1,2}([.:]\d{2})?\b|\b([01]?\d|2[0-3])[:.][0-5]\d\b", " ", t, flags=re.I)
     t = re.sub(r"\b(pazartesi|salı|çarşamba|perşembe|cumartesi|cuma|pazar)\w*(\s+günü)?\b", " ", t, flags=re.I)
-    t = re.sub(r"\b(lütfen|ayrıca|olarak|görev|etkinlik|şunu|bunu|de|da|için|şu|bir|tarih\w*|saat\w*)\b", " ", t, flags=re.I)
+    t = re.sub(r"\b(lütfen|ayrıca|olarak|görev\w*|etkinlik|google|şunu|bunu|de|da|için|şu|bir|tarih\w*|saat\w*)\b", " ", t, flags=re.I)
     t = re.sub(r"[:;,\-–—]+", " ", t)
     t = re.sub(r"\s+", " ", t).strip()
     return (t[:1].upper() + t[1:]) if t else ""
 
 
 def _onay_goster(v):
-    gun = datetime.date.fromisoformat(v["g"])
+    gun = datetime.date.fromisoformat(v["g"]) if v["g"] else None
     saat = datetime.time.fromisoformat(v["s"]) if v["s"] else None
-    zaman = f"{gun:%d.%m.%Y} {GUN_ADLARI[gun.weekday()]} " + (
-        f"{saat:%H:%M}–{(datetime.datetime.combine(gun, saat) + datetime.timedelta(hours=1)):%H:%M}" if saat else "(tüm gün)")
-    send_message(
-        f"Takvimine şunu ekleyeyim mi?\n\n📅 {v['b']}\n🕒 {zaman}\n\n(Düzeltmek için yaz: \"saati 10:30 yap\" ya da \"yarına al\")",
-        buttons=[[{"text": "✅ Ekle", "callback_data": "takvimekle_evet"},
-                  {"text": "❌ Vazgeç", "callback_data": "takvimekle_hayir"}]],
-    )
+    if v.get("t") == "g":
+        zaman = f"{gun:%d.%m.%Y} {GUN_ADLARI[gun.weekday()]}" if gun else "(vadesiz)"
+        baslik, ikon, nereye = "Google Görevler'e şunu ekleyeyim mi?", "✅", "görev"
+    else:
+        zaman = f"{gun:%d.%m.%Y} {GUN_ADLARI[gun.weekday()]} " + (
+            f"{saat:%H:%M}–{(datetime.datetime.combine(gun, saat) + datetime.timedelta(hours=1)):%H:%M}" if saat else "(tüm gün)")
+        baslik, ikon, nereye = "Takvimine şunu ekleyeyim mi?", "📅", "etkinlik"
+    metin = f"{baslik}\n\n{ikon} {v['b']}\n🕒 {zaman}"
+    if v.get("n"):
+        metin += f"\n📝 {v['n']}"
+    metin += '\n\n(Düzeltmek için yaz: "saati 10:30 yap" ya da "yarına al")'
+    send_message(metin, buttons=[[{"text": "✅ Ekle", "callback_data": "takvimekle_evet"},
+                                  {"text": "❌ Vazgeç", "callback_data": "takvimekle_hayir"}]])
 
 
 def takvime_ekle_oner(metin):
-    """Mesajı ayrıştırır, özeti gösterip ONAY ister (takvim dışarıya görünür bir yazma)."""
-    k = metin.lower()
+    """Mesajı ayrıştırır, özeti gösterip ONAY ister (takvim dışarıya görünür bir yazma).
+    Saat varsa takvim etkinliği; "görev" geçip saat yoksa Google Görevler. "not olarak ..." not/açıklama olur."""
+    ana, notlar = not_ayir(metin)
+    k = ana.lower()
     bugun = datetime.datetime.now(TR_TZ).date()
     gun = tek_tarih_cikar(k, bugun)
     saat = saat_cikar(k)
-    baslik = _baslik_temizle(metin, saat is not None)
-    if gun is None:
+    gorev = bool(re.search(r"\bgörev\w*|\btask\w*", k)) and saat is None
+    baslik = _baslik_temizle(ana, saat is not None)
+    if gun is None and not gorev:
         send_message("Hangi güne ekleyeyim? Ör: \"takvime ekle: yarın 14:00 müşteri toplantısı\" (saat yoksa tüm gün olarak eklerim).")
         return
     if not baslik:
-        send_message("Etkinliğin adını anlayamadım. Ör: \"takvime ekle: yarın 14:00 müşteri toplantısı\"")
+        send_message("Adını anlayamadım. Ör: \"takvime ekle: yarın 14:00 müşteri toplantısı, not olarak da sunumu getir\"")
         return
-    v = {"b": baslik, "g": gun.isoformat(), "s": saat.strftime("%H:%M") if saat else "",
-         "z": datetime.datetime.now(TR_TZ).isoformat()}
+    v = {"b": baslik, "g": gun.isoformat() if gun else "", "s": saat.strftime("%H:%M") if saat else "",
+         "t": "g" if gorev else "e", "n": notlar, "z": datetime.datetime.now(TR_TZ).isoformat()}
     set_deger("takvim_bekleyen", json.dumps(v))
     _onay_goster(v)
 
@@ -493,6 +628,9 @@ def takvim_bekleyen_duzelt(metin):
         gun = None
     if saat is not None:
         v["s"] = saat.strftime("%H:%M")
+        if v.get("t") == "g":  # Görevler saat tutmaz -> takvim etkinliğine çevir
+            v["t"] = "e"
+            v["g"] = v["g"] or bugun.isoformat()
     if gun is not None:
         v["g"] = gun.isoformat()
     set_deger("takvim_bekleyen", json.dumps(v))
@@ -511,10 +649,14 @@ def takvime_ekle_onayla(kabul):
         return
     try:
         v = json.loads(ham)
-        gun = datetime.date.fromisoformat(v["g"])
+        gun = datetime.date.fromisoformat(v["g"]) if v["g"] else None
         saat = datetime.time.fromisoformat(v["s"]) if v["s"] else None
-        etkinlik_ekle(v["b"], gun, saat)
-        send_message(f"✅ Takvime eklendi: {v['b']} — {gun:%d.%m} " + (v["s"] if v["s"] else "(tüm gün)"))
+        if v.get("t") == "g":
+            gorev_ekle(v["b"], gun, v.get("n", ""))
+            send_message(f"✅ Google Görevler'e eklendi: {v['b']}" + (f" — {gun:%d.%m}" if gun else ""))
+        else:
+            etkinlik_ekle(v["b"], gun, saat, aciklama=v.get("n", ""))
+            send_message(f"✅ Takvime eklendi: {v['b']} — {gun:%d.%m} " + (v["s"] if v["s"] else "(tüm gün)"))
     except Exception as e:  # noqa: BLE001
         print(f"[takvim] ekleme başarısız: {e}")
         send_message("Takvime ekleyemedim (izin veya erişim sorunu olabilir). Biraz sonra tekrar dener misin?")
