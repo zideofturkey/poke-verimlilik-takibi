@@ -22,7 +22,14 @@ import json
 import os
 import re
 
-from common import CREDENTIALS_FILE, TR_TZ, get_deger, send_message, set_deger
+from common import CREDENTIALS_FILE, TR_TZ, get_deger, set_deger
+from common import send_message as _send
+
+
+def send_message(text, buttons=None):
+    print(f"[takvim] gönderiliyor: {text[:90]!r}")
+    _send(text, buttons)
+
 
 TAKVIM_ID = os.environ.get("TAKVIM_ID") or "ediz.kacmaz19@gmail.com"
 SCOPE = "https://www.googleapis.com/auth/calendar"
