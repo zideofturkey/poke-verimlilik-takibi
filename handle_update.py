@@ -1385,7 +1385,10 @@ def process_message(message):
         return
 
     # Takvim sorguları (salt okunur) da SLM'e sorulmadan, deterministik.
-    from takvim import takvime_ekle_mi, takvime_ekle_oner, takvim_sorgu_mu, takvim_sorgu_cevapla
+    from takvim import takvime_ekle_mi, takvime_ekle_oner, takvim_sorgu_mu, takvim_sorgu_cevapla, takvim_bekleyen_duzelt
+    if not takvime_ekle_mi(metin_kucuk) and takvim_bekleyen_duzelt(text):
+        print("[takvim] bekleyen ekleme düzeltildi")
+        return
     if takvime_ekle_mi(metin_kucuk):
         print("[takvim] ekleme önerisi işleniyor")
         takvime_ekle_oner(text)

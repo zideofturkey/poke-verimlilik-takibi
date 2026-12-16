@@ -296,8 +296,9 @@ def tek_tarih_cikar(k, bugun):
             return d
         except ValueError:
             return None
-    m = re.search(r"\b(\d{1,2})[./](\d{1,2})(?:[./](\d{2,4}))?\b", k)
-    if m and 1 <= int(m.group(2)) <= 12 and 1 <= int(m.group(1)) <= 31:
+    for m in re.finditer(r"\b(\d{1,2})[./](\d{1,2})(?:[./](\d{2,4}))?\b", k):
+        if not (1 <= int(m.group(2)) <= 12 and 1 <= int(m.group(1)) <= 31):
+            continue  # "9.30" gibi saatler tarih değildir
         try:
             yil = bugun.year if not m.group(3) else (int(m.group(3)) + (2000 if len(m.group(3)) == 2 else 0))
             d = datetime.date(yil, int(m.group(2)), int(m.group(1)))
@@ -305,7 +306,7 @@ def tek_tarih_cikar(k, bugun):
                 d = d.replace(year=yil + 1)
             return d
         except ValueError:
-            pass
+            continue
     gi = _gun_adi_indeksi(k)
     if gi is not None:
         fark = (gi - bugun.weekday()) % 7
@@ -337,10 +338,18 @@ def aralik_cikar(k, bugun):
 
 
 def saat_cikar(k):
-    """Metinden saat (datetime.time) bulur; yoksa None."""
-    m = re.search(r"\bsaat\s*(\d{1,2})(?:[.:](\d{2}))?\b", k) or re.search(r"\b([01]?\d|2[0-3])[:.]([0-5]\d)\b", k)
+    """Metinden saat (datetime.time) bulur; yoksa None. Tarihler (17.12.2026,
+    15 aralık) saat sanılmaz; "9.30" gibi noktalı saat desteklenir."""
+    k = re.sub(r"\b\d{1,2}[./]\d{1,2}[./]\d{2,4}\b", " ", k)
+    k = re.sub(r"\b\d{1,2}\s+(" + "|".join(AYLAR) + r")\w*(\s+\d{4})?", " ", k)
+    m = re.search(r"\bsaat\w*\s*(\d{1,2})(?:[.:]([0-5]\d))?\b", k) or re.search(r"\b([01]?\d|2[0-3]):([0-5]\d)\b", k)
     if not m:
-        return None
+        adaylar = re.findall(r"\b([01]?\d|2[0-3])\.([0-5]\d)\b", k)
+        # noktalı aday aynı zamanda geçerli bir gün.ay ise (17.12) ve tek aday ise tarih say
+        adaylar = [(h, mm) for h, mm in adaylar if not (1 <= int(mm) <= 12 and 1 <= int(h) <= 31) or len(adaylar) > 1]
+        if not adaylar:
+            return None
+        m = re.match(r"(\d+)\D+(\d+)", f"{adaylar[-1][0]}.{adaylar[-1][1]}")
     h, mm = int(m.group(1)), int(m.group(2) or 0)
     if h > 23:
         return None
@@ -420,10 +429,22 @@ def _baslik_temizle(metin, saat_var):
     t = re.sub(r"\b\d{1,2}[./]\d{1,2}([./]\d{2,4})?\b", " ", t)
     t = re.sub(r"\bsaat\s*\d{1,2}([.:]\d{2})?\b|\b([01]?\d|2[0-3])[:.][0-5]\d\b", " ", t, flags=re.I)
     t = re.sub(r"\b(pazartesi|salı|çarşamba|perşembe|cumartesi|cuma|pazar)\w*(\s+günü)?\b", " ", t, flags=re.I)
-    t = re.sub(r"\b(lütfen|ayrıca|olarak|görev|etkinlik|şunu|bunu|de|da|için|şu|bir)\b", " ", t, flags=re.I)
+    t = re.sub(r"\b(lütfen|ayrıca|olarak|görev|etkinlik|şunu|bunu|de|da|için|şu|bir|tarih\w*|saat\w*)\b", " ", t, flags=re.I)
     t = re.sub(r"[:;,\-–—]+", " ", t)
     t = re.sub(r"\s+", " ", t).strip()
     return (t[:1].upper() + t[1:]) if t else ""
+
+
+def _onay_goster(v):
+    gun = datetime.date.fromisoformat(v["g"])
+    saat = datetime.time.fromisoformat(v["s"]) if v["s"] else None
+    zaman = f"{gun:%d.%m.%Y} {GUN_ADLARI[gun.weekday()]} " + (
+        f"{saat:%H:%M}–{(datetime.datetime.combine(gun, saat) + datetime.timedelta(hours=1)):%H:%M}" if saat else "(tüm gün)")
+    send_message(
+        f"Takvimine şunu ekleyeyim mi?\n\n📅 {v['b']}\n🕒 {zaman}\n\n(Düzeltmek için yaz: \"saati 10:30 yap\" ya da \"yarına al\")",
+        buttons=[[{"text": "✅ Ekle", "callback_data": "takvimekle_evet"},
+                  {"text": "❌ Vazgeç", "callback_data": "takvimekle_hayir"}]],
+    )
 
 
 def takvime_ekle_oner(metin):
@@ -439,13 +460,44 @@ def takvime_ekle_oner(metin):
     if not baslik:
         send_message("Etkinliğin adını anlayamadım. Ör: \"takvime ekle: yarın 14:00 müşteri toplantısı\"")
         return
-    set_deger("takvim_bekleyen", json.dumps({"b": baslik, "g": gun.isoformat(), "s": saat.strftime("%H:%M") if saat else ""}))
-    zaman = f"{gun:%d.%m} {GUN_ADLARI[gun.weekday()]} " + (f"{saat:%H:%M}–{(datetime.datetime.combine(gun, saat) + datetime.timedelta(hours=1)):%H:%M}" if saat else "(tüm gün)")
-    send_message(
-        f"Takvimine şunu ekleyeyim mi?\n\n📅 {baslik}\n🕒 {zaman}",
-        buttons=[[{"text": "✅ Ekle", "callback_data": "takvimekle_evet"},
-                  {"text": "❌ Vazgeç", "callback_data": "takvimekle_hayir"}]],
-    )
+    v = {"b": baslik, "g": gun.isoformat(), "s": saat.strftime("%H:%M") if saat else "",
+         "z": datetime.datetime.now(TR_TZ).isoformat()}
+    set_deger("takvim_bekleyen", json.dumps(v))
+    _onay_goster(v)
+
+
+def takvim_bekleyen_duzelt(metin):
+    """Onay beklerken gelen kısa düzeltme ("saati 09:30 olarak ekle", "yarına al")
+    bekleyen eklemeyi günceller ve onayı yeniden gösterir. İşlediyse True döner.
+    Yalnızca taze (60 dk) bir bekleyen varsa ve mesaj kısa/liste değilse devreye girer."""
+    k = metin.lower()
+    if len(k) > 100 or _liste_mi(k):
+        return False
+    ham = get_deger("takvim_bekleyen")
+    if not ham:
+        return False
+    try:
+        v = json.loads(ham)
+        if datetime.datetime.now(TR_TZ) - datetime.datetime.fromisoformat(v["z"]) > datetime.timedelta(minutes=60):
+            return False
+    except Exception:  # noqa: BLE001
+        return False
+    bugun = datetime.datetime.now(TR_TZ).date()
+    saat = saat_cikar(k)
+    gun = tek_tarih_cikar(k, bugun)
+    # Tarih tek başına ("bugün çok yoruldum") düzeltme sayılmaz: açık bir değiştirme fiili şart
+    gun_duzeltme = gun is not None and re.search(r"\b(al\b|alsana|yap\b|yapsana|olsun|ertele\w*|kaydır\w*|değiştir\w*|taşı\w*)", k)
+    if saat is None and not gun_duzeltme:
+        return False
+    if not gun_duzeltme:
+        gun = None
+    if saat is not None:
+        v["s"] = saat.strftime("%H:%M")
+    if gun is not None:
+        v["g"] = gun.isoformat()
+    set_deger("takvim_bekleyen", json.dumps(v))
+    _onay_goster(v)
+    return True
 
 
 def takvime_ekle_onayla(kabul):
