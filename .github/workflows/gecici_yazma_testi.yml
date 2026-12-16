@@ -1,0 +1,25 @@
+name: gecici yazma testi
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  x:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests gspread google-auth python-dotenv
+      - env:
+          SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+        run: echo "$SERVICE_ACCOUNT_JSON" > service_account.json
+      - env:
+          TASKS_CLIENT_ID: ${{ secrets.TASKS_CLIENT_ID }}
+          TASKS_CLIENT_SECRET: ${{ secrets.TASKS_CLIENT_SECRET }}
+          SHEET_ID: ${{ secrets.SHEET_ID }}
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
+        run: python temp_yazma_testi.py
+      - if: always()
+        run: rm -f service_account.json
