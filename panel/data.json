@@ -1,5 +1,5 @@
 {
-  "uretim_zamani": "2026-12-16T12:27:13.230957+03:00",
+  "uretim_zamani": "2026-12-16T12:28:03.567253+03:00",
   "heroStats": {
     "haftaTamamlamaYuzdesi": 69
   },
@@ -2462,18 +2462,25 @@
   ],
   "workflowGecmisi": [
     {
+      "ad": "Panel",
+      "zaman": "2026-12-16T09:27:45Z",
+      "durum": "warn",
+      "runId": "49764066599",
+      "sureSn": 4
+    },
+    {
       "ad": "Webhook",
       "zaman": "2026-12-16T09:27:05Z",
-      "durum": "warn",
+      "durum": "ok",
       "runId": "49763949743",
-      "sureSn": 4
+      "sureSn": 45
     },
     {
       "ad": "Panel",
       "zaman": "2026-12-16T09:26:47Z",
-      "durum": "warn",
+      "durum": "ok",
       "runId": "49763894896",
-      "sureSn": 5
+      "sureSn": 50
     },
     {
       "ad": "Webhook",
@@ -2558,33 +2565,26 @@
       "durum": "ok",
       "runId": "49757817921",
       "sureSn": 97
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-16T08:53:13Z",
-      "durum": "ok",
-      "runId": "49757813111",
-      "sureSn": 48
     }
   ],
   "workflowTurOzet": [
     {
-      "ad": "Webhook",
-      "toplam": 8,
-      "oran": 88,
-      "ortSureSn": 94
-    },
-    {
       "ad": "Panel",
-      "toplam": 9,
-      "oran": 78,
+      "toplam": 10,
+      "oran": 80,
       "ortSureSn": 49
     },
     {
-      "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
-      "toplam": 22,
+      "ad": "Webhook",
+      "toplam": 8,
       "oran": 100,
-      "ortSureSn": 18
+      "ortSureSn": 99
+    },
+    {
+      "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
+      "toplam": 21,
+      "oran": 100,
+      "ortSureSn": 19
     },
     {
       "ad": "Gönder",
@@ -2894,6 +2894,12 @@
       "t": "ESC başvurusu: Europa Begegnen (Weimar) + maildeki diğer programlar",
       "b": "2026-12-15T20:00:00+03:00",
       "e": "2026-12-15T21:00:00+03:00",
+      "g": false
+    },
+    {
+      "t": "Cildiye Randevusu",
+      "b": "2026-12-17T09:30:00+03:00",
+      "e": "2026-12-17T10:30:00+03:00",
       "g": false
     },
     {
