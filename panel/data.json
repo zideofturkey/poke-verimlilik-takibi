@@ -1,5 +1,5 @@
 {
-  "uretim_zamani": "2026-12-16T12:07:35.405537+03:00",
+  "uretim_zamani": "2026-12-16T12:27:13.230957+03:00",
   "heroStats": {
     "haftaTamamlamaYuzdesi": 69
   },
@@ -2462,11 +2462,39 @@
   ],
   "workflowGecmisi": [
     {
+      "ad": "Webhook",
+      "zaman": "2026-12-16T09:27:05Z",
+      "durum": "warn",
+      "runId": "49763949743",
+      "sureSn": 4
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-16T09:26:47Z",
+      "durum": "warn",
+      "runId": "49763894896",
+      "sureSn": 5
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-12-16T09:26:11Z",
+      "durum": "ok",
+      "runId": "49763784659",
+      "sureSn": 39
+    },
+    {
+      "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
+      "zaman": "2026-12-16T09:15:40Z",
+      "durum": "ok",
+      "runId": "49761848007",
+      "sureSn": 15
+    },
+    {
       "ad": "Panel",
       "zaman": "2026-12-16T09:07:03Z",
-      "durum": "warn",
+      "durum": "ok",
       "runId": "49760249619",
-      "sureSn": 16
+      "sureSn": 66
     },
     {
       "ad": "Webhook",
@@ -2537,52 +2565,24 @@
       "durum": "ok",
       "runId": "49757813111",
       "sureSn": 48
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-12-16T08:52:37Z",
-      "durum": "ok",
-      "runId": "49757709256",
-      "sureSn": 43
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-12-16T08:52:37Z",
-      "durum": "ok",
-      "runId": "49757709000",
-      "sureSn": 41
-    },
-    {
-      "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
-      "zaman": "2026-12-16T08:45:40Z",
-      "durum": "ok",
-      "runId": "49756531634",
-      "sureSn": 19
-    },
-    {
-      "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
-      "zaman": "2026-12-16T08:30:40Z",
-      "durum": "ok",
-      "runId": "49753985313",
-      "sureSn": 28
     }
   ],
   "workflowTurOzet": [
     {
-      "ad": "Panel",
+      "ad": "Webhook",
       "toplam": 8,
-      "oran": 75,
+      "oran": 88,
+      "ortSureSn": 94
+    },
+    {
+      "ad": "Panel",
+      "toplam": 9,
+      "oran": 78,
       "ortSureSn": 49
     },
     {
-      "ad": "Webhook",
-      "toplam": 6,
-      "oran": 100,
-      "ortSureSn": 118
-    },
-    {
       "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
-      "toplam": 25,
+      "toplam": 22,
       "oran": 100,
       "ortSureSn": 18
     },
