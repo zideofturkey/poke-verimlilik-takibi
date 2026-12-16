@@ -533,6 +533,22 @@ def hata_gecmisi():
     return list(reversed(sonuc))[:15]
 
 
+def takvim_verisi():
+    """Google Takvim etkinlikleri (SADECE başlık/zaman - panel herkese açık,
+    açıklama metinleri asla yazılmaz). Takvime ulaşılamazsa önceki
+    data.json'daki son bilinen veri korunur (panel widget'ı kaybolmasın)."""
+    try:
+        from takvim import panel_etkinlikleri
+        return panel_etkinlikleri()
+    except Exception as e:  # noqa: BLE001
+        print(f"UYARI: takvim verisi alınamadı: {e}")
+        try:
+            with open("panel/data.json", encoding="utf-8") as f:
+                return json.load(f).get("takvim")
+        except Exception:  # noqa: BLE001
+            return None
+
+
 def main():
     # ARŞİVLEME - veri üretiminden ÖNCE çalışmalı: canlı (kısa ömürlü)
     # sekmelerdeki güncel satırları kalıcı arşivlere yazıyoruz, sonra
@@ -579,6 +595,7 @@ def main():
         "slmKararlari": slm_liste,
         "slmDagilim": slm_dagilim,
         "hataGecmisi": hata_gecmisi(),
+        "takvim": takvim_verisi(),
     }
 
     with open("panel/data.json", "w", encoding="utf-8") as f:

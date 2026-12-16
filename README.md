@@ -218,6 +218,16 @@ aynı platform sorunu). Sabah yazılan görevler panele saatlerce yansımıyordu
 - **"listelerini" olayı:** "listele" alt dizgisi sorgu sanılıyordu; kelime sınırlı eşleşme + 3+ numaralı satır koruması.
 - **Kalan not:** GunlukGorevArsiv'de eski kayma artığı satırlar panel hatasına yol açmıştı, temizlendi; Ollama 7b ilk deneme zaman aşımı nedeni hâlâ incelenmedi.
 
+## Google Takvim Entegrasyonu (16 Aralık 2026)
+
+Servis hesabı (`verimlilik-bot@...`) kullanıcının takvimine "etkinliklerde değişiklik yapma" yetkisiyle paylaşıldı; Calendar API etkin. `takvim.py` Sheets'le aynı `service_account.json`'u kullanıyor.
+- **Bildirimler** (`takvim_kontrol`, `aforizma.yml` içinde 15 dk'da bir): etkinliğin KENDİ Google hatırlatma zamanlarına (1 hafta/1 gün/30 dk önce... ne ayarlıysa) göre bildirim atılır. Etkinlik gününe denk gelen hiçbir hatırlatması yoksa o gün ayrıca bir hatırlatma (başlangıçtan 1 saat önce, en erken 08:00; tüm gün olaylar 08:00). Aynı etkinlik için aynı gün EN FAZLA BİR bildirim (`Durum`: `takvim_bildirilen`). `useDefault` olaylarda varsayılan 30 dk kabul ediliyor (paylaşılan hesap sahibin varsayılanını API'den göremiyor; `TAKVIM_VARSAYILAN_DK`).
+- **Akşam özeti:** 23:00'ten sonra günde bir kez yarının takvimi (`takvim_ozet_tarihi`). Sabah takvim mesajı YOK (kullanıcı istemedi).
+- **Sorgu** (SLM'e sorulmadan, `handle_update.process_message`): bugün/yarın/öbür gün/hafta içi gün adı/"15 aralık"/bu hafta/haftaya/7 gün/bu ay. "takvim/ajanda" kelimesi varsa takvimdir; "etkinlik/toplantı/randevu" yalnızca görev/rutin/hedef kelimesi yoksa. Günlük görev/haftalık hedef/rutin sorguları eski yoldan.
+- **Takvime yazma:** "takvime ekle: yarın 14:30 müşteri toplantısı" -> özet + ✅/❌ onayı (`takvimekle_evet/hayir`, bekleyen: `Durum.takvim_bekleyen`); saat yoksa tüm gün. Silme/düzenleme henüz yok.
+- **Panel:** sağ altta yüzen takvim butonu + ay görünümlü pop-up (`panel/index.html`, `takvimWidgetKur`). Veri `data.json -> takvim` (SADECE başlık/zaman; panel herkese açık olduğu için açıklama metni asla yazılmaz). Takvim alınamazsa son bilinen veri korunur.
+- **Bekleyen:** Google Tasks (OAuth gerektirir, servis hesabıyla okunamıyor).
+
 ## Roadmap Durumu
 
 - Seviye 1 (✅ tamamlandı): mesaj/ton değişimi + en riskli rutin en üste sıralanır
