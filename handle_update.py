@@ -125,6 +125,11 @@ def process_callback(cq):
     print(f"[webhook] Buton basıldı: {callback_data}")
     answer_callback(cq["id"])
 
+    if callback_data in ("takvimekle_evet", "takvimekle_hayir"):
+        from takvim import takvime_ekle_onayla
+        takvime_ekle_onayla(callback_data.endswith("evet"))
+        return
+
     if callback_data == "fransizca_evet":
         send_message(
             "Süper! Kaç dakika çalıştın?",
@@ -1380,7 +1385,10 @@ def process_message(message):
         return
 
     # Takvim sorguları (salt okunur) da SLM'e sorulmadan, deterministik.
-    from takvim import takvim_sorgu_mu, takvim_sorgu_cevapla
+    from takvim import takvime_ekle_mi, takvime_ekle_oner, takvim_sorgu_mu, takvim_sorgu_cevapla
+    if takvime_ekle_mi(metin_kucuk):
+        takvime_ekle_oner(text)
+        return
     if takvim_sorgu_mu(metin_kucuk):
         takvim_sorgu_cevapla(text)
         return
