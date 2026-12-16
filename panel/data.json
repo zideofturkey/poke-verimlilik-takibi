@@ -1,5 +1,5 @@
 {
-  "uretim_zamani": "2026-12-16T03:42:59.791331+03:00",
+  "uretim_zamani": "2026-12-16T03:46:39.572448+03:00",
   "heroStats": {
     "haftaTamamlamaYuzdesi": 54
   },
@@ -1544,11 +1544,11 @@
         },
         {
           "metin": "Okul",
-          "durum": "Bekliyor"
+          "durum": "Yapıldı"
         },
         {
           "metin": "Notlardan PM sunum nihai kontrolü",
-          "durum": "Bekliyor"
+          "durum": "Yapıldı"
         }
       ]
     },
@@ -2479,10 +2479,45 @@
   "workflowGecmisi": [
     {
       "ad": "Panel",
-      "zaman": "2026-12-16T00:42:44Z",
+      "zaman": "2026-12-16T00:46:21Z",
       "durum": "warn",
-      "runId": "49685963056",
+      "runId": "49686540475",
+      "sureSn": 2
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-16T00:46:18Z",
+      "durum": "warn",
+      "runId": "49686532843",
+      "sureSn": 5
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-12-16T00:45:47Z",
+      "durum": "ok",
+      "runId": "49686450060",
+      "sureSn": 37
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-12-16T00:45:46Z",
+      "durum": "ok",
+      "runId": "49686446556",
+      "sureSn": 37
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-12-16T00:45:45Z",
+      "durum": "warn",
+      "runId": "49686444840",
       "sureSn": 4
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-16T00:42:44Z",
+      "durum": "ok",
+      "runId": "49685963056",
+      "sureSn": 42
     },
     {
       "ad": "Webhook",
@@ -2546,55 +2581,20 @@
       "durum": "ok",
       "runId": "49685336641",
       "sureSn": 46
-    },
-    {
-      "ad": "gecici_takvim",
-      "zaman": "2026-12-16T00:36:37Z",
-      "durum": "ok",
-      "runId": "49685007753",
-      "sureSn": 14
-    },
-    {
-      "ad": "gecici_takvim",
-      "zaman": "2026-12-16T00:33:43Z",
-      "durum": "ok",
-      "runId": "49684542803",
-      "sureSn": 21
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-15T18:01:14Z",
-      "durum": "ok",
-      "runId": "49609652041",
-      "sureSn": 46
-    },
-    {
-      "ad": "Gönder",
-      "zaman": "2026-12-15T18:00:46Z",
-      "durum": "ok",
-      "runId": "49609548725",
-      "sureSn": 32
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-15T14:01:03Z",
-      "durum": "ok",
-      "runId": "49557588257",
-      "sureSn": 48
     }
   ],
   "workflowTurOzet": [
     {
       "ad": "Panel",
-      "toplam": 17,
-      "oran": 71,
-      "ortSureSn": 45
+      "toplam": 18,
+      "oran": 67,
+      "ortSureSn": 42
     },
     {
       "ad": "Webhook",
-      "toplam": 12,
-      "oran": 83,
-      "ortSureSn": 63
+      "toplam": 13,
+      "oran": 77,
+      "ortSureSn": 57
     },
     {
       "ad": "gecici_takvim",
@@ -2604,7 +2604,7 @@
     },
     {
       "ad": "Gönder",
-      "toplam": 5,
+      "toplam": 4,
       "oran": 100,
       "ortSureSn": 24
     },
@@ -2619,12 +2619,6 @@
       "toplam": 1,
       "oran": 100,
       "ortSureSn": 25
-    },
-    {
-      "ad": "Temizle",
-      "toplam": 1,
-      "oran": 100,
-      "ortSureSn": 21
     }
   ],
   "kocKararlari": [],
