@@ -1,5 +1,5 @@
 {
-  "uretim_zamani": "2026-12-16T09:01:24.675130+03:00",
+  "uretim_zamani": "2026-12-16T09:22:49.568527+03:00",
   "heroStats": {
     "haftaTamamlamaYuzdesi": 63
   },
@@ -2479,10 +2479,24 @@
   "workflowGecmisi": [
     {
       "ad": "Panel",
-      "zaman": "2026-12-16T06:01:04Z",
+      "zaman": "2026-12-16T06:22:31Z",
       "durum": "warn",
+      "runId": "49734283676",
+      "sureSn": 2
+    },
+    {
+      "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
+      "zaman": "2026-12-16T06:15:40Z",
+      "durum": "ok",
+      "runId": "49733284098",
+      "sureSn": 15
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-16T06:01:04Z",
+      "durum": "ok",
       "runId": "49731159175",
-      "sureSn": 8
+      "sureSn": 43
     },
     {
       "ad": "Gönder",
@@ -2567,40 +2581,26 @@
       "durum": "ok",
       "runId": "49710586862",
       "sureSn": 15
-    },
-    {
-      "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
-      "zaman": "2026-12-16T03:15:40Z",
-      "durum": "ok",
-      "runId": "49708488722",
-      "sureSn": 16
-    },
-    {
-      "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
-      "zaman": "2026-12-16T03:00:40Z",
-      "durum": "ok",
-      "runId": "49706325642",
-      "sureSn": 18
     }
   ],
   "workflowTurOzet": [
     {
       "ad": "Panel",
       "toplam": 9,
-      "oran": 44,
+      "oran": 56,
       "ortSureSn": 32
+    },
+    {
+      "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
+      "toplam": 20,
+      "oran": 100,
+      "ortSureSn": 19
     },
     {
       "ad": "Gönder",
       "toplam": 1,
       "oran": 100,
       "ortSureSn": 27
-    },
-    {
-      "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
-      "toplam": 19,
-      "oran": 100,
-      "ortSureSn": 20
     },
     {
       "ad": "Worker - Cloudflare Deploy",
@@ -2616,9 +2616,9 @@
     },
     {
       "ad": "Webhook",
-      "toplam": 9,
-      "oran": 78,
-      "ortSureSn": 39
+      "toplam": 8,
+      "oran": 88,
+      "ortSureSn": 38
     }
   ],
   "kocKararlari": [],
