@@ -1,5 +1,5 @@
 {
-  "uretim_zamani": "2026-12-16T03:39:04.895839+03:00",
+  "uretim_zamani": "2026-12-16T03:41:07.769295+03:00",
   "heroStats": {
     "haftaTamamlamaYuzdesi": 54
   },
@@ -2478,18 +2478,46 @@
   ],
   "workflowGecmisi": [
     {
+      "ad": "Panel",
+      "zaman": "2026-12-16T00:40:54Z",
+      "durum": "warn",
+      "runId": "49685675568",
+      "sureSn": 3
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-12-16T00:40:42Z",
+      "durum": "warn",
+      "runId": "49685646822",
+      "sureSn": 2
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-12-16T00:40:20Z",
+      "durum": "ok",
+      "runId": "49685588402",
+      "sureSn": 38
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-16T00:39:07Z",
+      "durum": "warn",
+      "runId": "49685398801",
+      "sureSn": 35
+    },
+    {
       "ad": "Webhook",
       "zaman": "2026-12-16T00:38:45Z",
-      "durum": "warn",
+      "durum": "ok",
       "runId": "49685341437",
-      "sureSn": 3
+      "sureSn": 26
     },
     {
       "ad": "Panel",
       "zaman": "2026-12-16T00:38:43Z",
-      "durum": "warn",
+      "durum": "ok",
       "runId": "49685336641",
-      "sureSn": 4
+      "sureSn": 46
     },
     {
       "ad": "gecici_takvim",
@@ -2553,48 +2581,20 @@
       "durum": "ok",
       "runId": "49513903076",
       "sureSn": 47
-    },
-    {
-      "ad": "Gönder",
-      "zaman": "2026-12-15T10:00:46Z",
-      "durum": "ok",
-      "runId": "49513838675",
-      "sureSn": 24
-    },
-    {
-      "ad": "Aforizma",
-      "zaman": "2026-12-15T07:35:43Z",
-      "durum": "ok",
-      "runId": "49489384702",
-      "sureSn": 13
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-15T06:41:20Z",
-      "durum": "ok",
-      "runId": "49481364072",
-      "sureSn": 39
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-12-15T06:38:22Z",
-      "durum": "ok",
-      "runId": "49480950840",
-      "sureSn": 182
     }
   ],
   "workflowTurOzet": [
     {
-      "ad": "Webhook",
-      "toplam": 9,
-      "oran": 78,
-      "ortSureSn": 70
-    },
-    {
       "ad": "Panel",
       "toplam": 17,
-      "oran": 82,
-      "ortSureSn": 45
+      "oran": 76,
+      "ortSureSn": 46
+    },
+    {
+      "ad": "Webhook",
+      "toplam": 10,
+      "oran": 80,
+      "ortSureSn": 66
     },
     {
       "ad": "gecici_takvim",
@@ -2604,7 +2604,7 @@
     },
     {
       "ad": "Gönder",
-      "toplam": 7,
+      "toplam": 6,
       "oran": 100,
       "ortSureSn": 22
     },
