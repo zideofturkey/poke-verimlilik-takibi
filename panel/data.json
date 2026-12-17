@@ -1,36 +1,9 @@
 {
-  "uretim_zamani": "2026-12-17T20:18:40.835802+03:00",
+  "uretim_zamani": "2026-12-18T00:18:44.967174+03:00",
   "heroStats": {
-    "haftaTamamlamaYuzdesi": 69
+    "haftaTamamlamaYuzdesi": 63
   },
   "heatmap": [
-    {
-      "tarih": "03 November 2026",
-      "tarih_iso": "2026-11-03",
-      "level": 4,
-      "rutinler": [
-        {
-          "isim": "Fransızca çalışma",
-          "durum": "Yapılmadı"
-        },
-        {
-          "isim": "Sabah telefonsuzluğu",
-          "durum": "Yapıldı"
-        },
-        {
-          "isim": "Gece telefonsuzluğu",
-          "durum": "Yapıldı"
-        },
-        {
-          "isim": "Verimli video izleme",
-          "durum": "Yapıldı"
-        },
-        {
-          "isim": "Mewing",
-          "durum": "Yapıldı"
-        }
-      ]
-    },
     {
       "tarih": "04 November 2026",
       "tarih_iso": "2026-11-04",
@@ -1195,6 +1168,33 @@
     {
       "tarih": "17 December 2026",
       "tarih_iso": "2026-12-17",
+      "level": 0,
+      "rutinler": [
+        {
+          "isim": "Fransızca çalışma",
+          "durum": null
+        },
+        {
+          "isim": "Sabah telefonsuzluğu",
+          "durum": null
+        },
+        {
+          "isim": "Gece telefonsuzluğu",
+          "durum": null
+        },
+        {
+          "isim": "Verimli video izleme",
+          "durum": null
+        },
+        {
+          "isim": "Mewing",
+          "durum": null
+        }
+      ]
+    },
+    {
+      "tarih": "18 December 2026",
+      "tarih_iso": "2026-12-18",
       "level": 0,
       "rutinler": [
         {
@@ -2500,107 +2500,107 @@
   "workflowGecmisi": [
     {
       "ad": "Panel",
-      "zaman": "2026-12-17T17:18:23Z",
+      "zaman": "2026-12-17T21:18:00Z",
       "durum": "warn",
-      "runId": "50112002557",
-      "sureSn": 2
+      "runId": "50159907585",
+      "sureSn": 24
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-12-17T21:17:18Z",
+      "durum": "ok",
+      "runId": "50159774358",
+      "sureSn": 47
     },
     {
       "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
-      "zaman": "2026-12-17T17:15:40Z",
+      "zaman": "2026-12-17T21:15:40Z",
       "durum": "ok",
-      "runId": "50111425454",
-      "sureSn": 25
+      "runId": "50159462404",
+      "sureSn": 30
+    },
+    {
+      "ad": "Dinle",
+      "zaman": "2026-12-17T21:02:58Z",
+      "durum": "ok",
+      "runId": "50156979326",
+      "sureSn": 65
     },
     {
       "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
-      "zaman": "2026-12-17T17:00:40Z",
+      "zaman": "2026-12-17T21:00:40Z",
       "durum": "ok",
-      "runId": "50108161493",
-      "sureSn": 26
+      "runId": "50156524801",
+      "sureSn": 22
     },
     {
       "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
-      "zaman": "2026-12-17T16:45:40Z",
+      "zaman": "2026-12-17T20:45:40Z",
       "durum": "ok",
-      "runId": "50105004478",
+      "runId": "50153658030",
       "sureSn": 28
     },
     {
       "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
-      "zaman": "2026-12-17T16:30:40Z",
+      "zaman": "2026-12-17T20:30:40Z",
       "durum": "ok",
-      "runId": "50101783100",
-      "sureSn": 25
-    },
-    {
-      "ad": "Dinle",
-      "zaman": "2026-12-17T16:24:11Z",
-      "durum": "ok",
-      "runId": "50100354571",
-      "sureSn": 32
-    },
-    {
-      "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
-      "zaman": "2026-12-17T16:15:40Z",
-      "durum": "ok",
-      "runId": "50098476413",
-      "sureSn": 17
-    },
-    {
-      "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
-      "zaman": "2026-12-17T16:00:40Z",
-      "durum": "ok",
-      "runId": "50095443874",
-      "sureSn": 53
-    },
-    {
-      "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
-      "zaman": "2026-12-17T15:45:40Z",
-      "durum": "ok",
-      "runId": "50092453079",
-      "sureSn": 15
-    },
-    {
-      "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
-      "zaman": "2026-12-17T15:30:40Z",
-      "durum": "ok",
-      "runId": "50089196812",
+      "runId": "50150752280",
       "sureSn": 18
     },
     {
       "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
-      "zaman": "2026-12-17T15:15:40Z",
+      "zaman": "2026-12-17T20:15:40Z",
       "durum": "ok",
-      "runId": "50085943882",
+      "runId": "50147840768",
       "sureSn": 23
     },
     {
       "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
-      "zaman": "2026-12-17T15:00:40Z",
+      "zaman": "2026-12-17T20:00:40Z",
       "durum": "ok",
-      "runId": "50082676397",
+      "runId": "50144837818",
       "sureSn": 19
     },
     {
       "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
-      "zaman": "2026-12-17T14:45:40Z",
+      "zaman": "2026-12-17T19:45:40Z",
       "durum": "ok",
-      "runId": "50079565558",
-      "sureSn": 21
+      "runId": "50141916575",
+      "sureSn": 25
     },
     {
       "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
-      "zaman": "2026-12-17T14:30:40Z",
+      "zaman": "2026-12-17T19:30:40Z",
       "durum": "ok",
-      "runId": "50076409558",
-      "sureSn": 31
+      "runId": "50138917032",
+      "sureSn": 24
     },
     {
       "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
-      "zaman": "2026-12-17T14:15:40Z",
+      "zaman": "2026-12-17T19:15:40Z",
       "durum": "ok",
-      "runId": "50073306876",
+      "runId": "50135901459",
+      "sureSn": 24
+    },
+    {
+      "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
+      "zaman": "2026-12-17T19:00:41Z",
+      "durum": "ok",
+      "runId": "50132850030",
+      "sureSn": 20
+    },
+    {
+      "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
+      "zaman": "2026-12-17T18:45:40Z",
+      "durum": "ok",
+      "runId": "50129877162",
+      "sureSn": 42
+    },
+    {
+      "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
+      "zaman": "2026-12-17T18:30:40Z",
+      "durum": "ok",
+      "runId": "50126864830",
       "sureSn": 17
     }
   ],
@@ -2608,26 +2608,32 @@
     {
       "ad": "Panel",
       "toplam": 4,
-      "oran": 75,
-      "ortSureSn": 37
+      "oran": 50,
+      "ortSureSn": 36
+    },
+    {
+      "ad": "Webhook",
+      "toplam": 1,
+      "oran": 100,
+      "ortSureSn": 47
     },
     {
       "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
-      "toplam": 32,
+      "toplam": 31,
       "oran": 100,
-      "ortSureSn": 21
+      "ortSureSn": 23
     },
     {
       "ad": "Dinle",
       "toplam": 2,
       "oran": 100,
-      "ortSureSn": 28
+      "ortSureSn": 48
     },
     {
       "ad": "Gönder",
       "toplam": 2,
       "oran": 100,
-      "ortSureSn": 21
+      "ortSureSn": 23
     }
   ],
   "kocKararlari": [],
@@ -2946,6 +2952,12 @@
       "g": false
     },
     {
+      "t": "FitCheck: Elasticsearch'te console_log indeksi geri geldi mi?",
+      "b": "2026-12-21T10:00:00+03:00",
+      "e": "2026-12-21T10:15:00+03:00",
+      "g": false
+    },
+    {
       "t": "Doğru Spot: 28 gün sonra önce/sonra ölçümü (GSC, CWV, harita)",
       "b": "2026-12-21T10:00:00+03:00",
       "e": "2026-12-21T12:00:00+03:00",
@@ -2994,6 +3006,12 @@
       "g": false
     },
     {
+      "t": "FitCheck: yedek geri yükleme provası (aylık)",
+      "b": "2027-01-04T10:00:00+03:00",
+      "e": "2027-01-04T10:15:00+03:00",
+      "g": false
+    },
+    {
       "t": "Doğru Spot: Haftalık GBP gönderisi + yorum yanıtları",
       "b": "2027-01-04T10:00:00+03:00",
       "e": "2027-01-04T10:30:00+03:00",
@@ -3036,6 +3054,12 @@
       "g": false
     },
     {
+      "t": "FitCheck: yedek geri yükleme provası (aylık)",
+      "b": "2027-02-01T10:00:00+03:00",
+      "e": "2027-02-01T10:15:00+03:00",
+      "g": false
+    },
+    {
       "t": "Doğru Spot: Haftalık GBP gönderisi + yorum yanıtları",
       "b": "2027-02-01T10:00:00+03:00",
       "e": "2027-02-01T10:30:00+03:00",
@@ -3057,6 +3081,12 @@
       "t": "Doğru Spot: Haftalık GBP gönderisi + yorum yanıtları",
       "b": "2027-02-08T10:00:00+03:00",
       "e": "2027-02-08T10:30:00+03:00",
+      "g": false
+    },
+    {
+      "t": "Doğru Spot: Haftalık GBP gönderisi + yorum yanıtları",
+      "b": "2027-02-15T10:00:00+03:00",
+      "e": "2027-02-15T10:30:00+03:00",
       "g": false
     }
   ]
