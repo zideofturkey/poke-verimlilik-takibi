@@ -1,5 +1,5 @@
 {
-  "uretim_zamani": "2026-12-17T02:31:10.503457+03:00",
+  "uretim_zamani": "2026-12-17T07:56:17.514921+03:00",
   "heroStats": {
     "haftaTamamlamaYuzdesi": 69
   },
@@ -2500,140 +2500,134 @@
   "workflowGecmisi": [
     {
       "ad": "Panel",
-      "zaman": "2026-12-16T23:30:54Z",
+      "zaman": "2026-12-17T04:56:02Z",
       "durum": "warn",
-      "runId": "49932252842",
-      "sureSn": 3
+      "runId": "49979554491",
+      "sureSn": 2
     },
     {
       "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
-      "zaman": "2026-12-16T23:30:40Z",
+      "zaman": "2026-12-17T04:45:40Z",
       "durum": "ok",
-      "runId": "49932208854",
-      "sureSn": 19
-    },
-    {
-      "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
-      "zaman": "2026-12-16T23:15:40Z",
-      "durum": "ok",
-      "runId": "49929613080",
-      "sureSn": 25
-    },
-    {
-      "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
-      "zaman": "2026-12-16T23:00:40Z",
-      "durum": "ok",
-      "runId": "49926890048",
-      "sureSn": 29
-    },
-    {
-      "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
-      "zaman": "2026-12-16T22:45:40Z",
-      "durum": "ok",
-      "runId": "49924228578",
-      "sureSn": 29
-    },
-    {
-      "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
-      "zaman": "2026-12-16T22:30:40Z",
-      "durum": "ok",
-      "runId": "49921435158",
+      "runId": "49978219270",
       "sureSn": 17
     },
     {
       "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
-      "zaman": "2026-12-16T22:15:40Z",
+      "zaman": "2026-12-17T04:30:40Z",
       "durum": "ok",
-      "runId": "49918571742",
+      "runId": "49976231547",
+      "sureSn": 28
+    },
+    {
+      "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
+      "zaman": "2026-12-17T04:15:39Z",
+      "durum": "ok",
+      "runId": "49974245982",
+      "sureSn": 23
+    },
+    {
+      "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
+      "zaman": "2026-12-17T04:00:40Z",
+      "durum": "ok",
+      "runId": "49972194868",
+      "sureSn": 17
+    },
+    {
+      "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
+      "zaman": "2026-12-17T03:45:40Z",
+      "durum": "ok",
+      "runId": "49970255281",
+      "sureSn": 16
+    },
+    {
+      "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
+      "zaman": "2026-12-17T03:30:40Z",
+      "durum": "ok",
+      "runId": "49968210181",
+      "sureSn": 21
+    },
+    {
+      "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
+      "zaman": "2026-12-17T03:15:40Z",
+      "durum": "ok",
+      "runId": "49966112117",
+      "sureSn": 24
+    },
+    {
+      "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
+      "zaman": "2026-12-17T03:00:40Z",
+      "durum": "ok",
+      "runId": "49963990603",
       "sureSn": 18
     },
     {
       "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
-      "zaman": "2026-12-16T22:00:40Z",
+      "zaman": "2026-12-17T02:45:40Z",
       "durum": "ok",
-      "runId": "49915602580",
-      "sureSn": 17
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-16T21:54:37Z",
-      "durum": "ok",
-      "runId": "49914437975",
-      "sureSn": 42
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-12-16T21:54:08Z",
-      "durum": "ok",
-      "runId": "49914347468",
-      "sureSn": 33
+      "runId": "49961965740",
+      "sureSn": 22
     },
     {
       "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
-      "zaman": "2026-12-16T21:45:40Z",
+      "zaman": "2026-12-17T02:30:40Z",
       "durum": "ok",
-      "runId": "49912695940",
-      "sureSn": 17
+      "runId": "49959880472",
+      "sureSn": 22
+    },
+    {
+      "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
+      "zaman": "2026-12-17T02:15:40Z",
+      "durum": "ok",
+      "runId": "49957745412",
+      "sureSn": 22
     },
     {
       "ad": "Dinle",
-      "zaman": "2026-12-16T21:37:15Z",
+      "zaman": "2026-12-17T02:09:18Z",
       "durum": "ok",
-      "runId": "49911028292",
-      "sureSn": 33
+      "runId": "49956820249",
+      "sureSn": 25
     },
     {
       "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
-      "zaman": "2026-12-16T21:30:40Z",
+      "zaman": "2026-12-17T02:00:40Z",
       "durum": "ok",
-      "runId": "49909716602",
-      "sureSn": 19
+      "runId": "49955560616",
+      "sureSn": 20
     },
     {
       "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
-      "zaman": "2026-12-16T21:15:40Z",
+      "zaman": "2026-12-17T01:45:40Z",
       "durum": "ok",
-      "runId": "49906747627",
-      "sureSn": 16
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-16T21:11:05Z",
-      "durum": "ok",
-      "runId": "49905813970",
-      "sureSn": 51
+      "runId": "49953420442",
+      "sureSn": 15
     }
   ],
   "workflowTurOzet": [
     {
       "ad": "Panel",
-      "toplam": 8,
-      "oran": 62,
-      "ortSureSn": 36
+      "toplam": 5,
+      "oran": 80,
+      "ortSureSn": 39
     },
     {
       "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
-      "toplam": 25,
+      "toplam": 31,
       "oran": 100,
-      "ortSureSn": 22
-    },
-    {
-      "ad": "Webhook",
-      "toplam": 5,
-      "oran": 100,
-      "ortSureSn": 71
+      "ortSureSn": 20
     },
     {
       "ad": "Dinle",
-      "toplam": 1,
+      "toplam": 2,
       "oran": 100,
-      "ortSureSn": 33
+      "ortSureSn": 29
     },
     {
-      "ad": "Gönder",
-      "toplam": 1,
+      "ad": "Webhook",
+      "toplam": 2,
       "oran": 100,
-      "ortSureSn": 25
+      "ortSureSn": 110
     }
   ],
   "kocKararlari": [],
