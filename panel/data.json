@@ -1,36 +1,9 @@
 {
-  "uretim_zamani": "2026-12-18T23:47:02.602285+03:00",
+  "uretim_zamani": "2026-12-19T01:18:17.997961+03:00",
   "heroStats": {
-    "haftaTamamlamaYuzdesi": 89
+    "haftaTamamlamaYuzdesi": 77
   },
   "heatmap": [
-    {
-      "tarih": "04 November 2026",
-      "tarih_iso": "2026-11-04",
-      "level": 5,
-      "rutinler": [
-        {
-          "isim": "Fransızca çalışma",
-          "durum": "Yapıldı"
-        },
-        {
-          "isim": "Sabah telefonsuzluğu",
-          "durum": "Yapıldı"
-        },
-        {
-          "isim": "Gece telefonsuzluğu",
-          "durum": "Yapıldı"
-        },
-        {
-          "isim": "Verimli video izleme",
-          "durum": "Yapıldı"
-        },
-        {
-          "isim": "Mewing",
-          "durum": "Yapıldı"
-        }
-      ]
-    },
     {
       "tarih": "05 November 2026",
       "tarih_iso": "2026-11-05",
@@ -1218,20 +1191,47 @@
           "durum": "Yapılmadı"
         }
       ]
+    },
+    {
+      "tarih": "19 December 2026",
+      "tarih_iso": "2026-12-19",
+      "level": 0,
+      "rutinler": [
+        {
+          "isim": "Fransızca çalışma",
+          "durum": null
+        },
+        {
+          "isim": "Sabah telefonsuzluğu",
+          "durum": null
+        },
+        {
+          "isim": "Gece telefonsuzluğu",
+          "durum": null
+        },
+        {
+          "isim": "Verimli video izleme",
+          "durum": null
+        },
+        {
+          "isim": "Mewing",
+          "durum": null
+        }
+      ]
     }
   ],
   "rutinOranlari": [
     {
       "isim": "Fransızca çalışma",
-      "oran": 90
+      "oran": 89
     },
     {
       "isim": "Sabah telefonsuzluğu",
-      "oran": 46
+      "oran": 48
     },
     {
       "isim": "Gece telefonsuzluğu",
-      "oran": 90
+      "oran": 93
     },
     {
       "isim": "Verimli video izleme",
@@ -2500,10 +2500,59 @@
   "workflowGecmisi": [
     {
       "ad": "Panel",
-      "zaman": "2026-12-18T20:46:39Z",
+      "zaman": "2026-12-18T22:17:56Z",
       "durum": "warn",
+      "runId": "50400140561",
+      "sureSn": 8
+    },
+    {
+      "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
+      "zaman": "2026-12-18T22:15:39Z",
+      "durum": "ok",
+      "runId": "50399779745",
+      "sureSn": 39
+    },
+    {
+      "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
+      "zaman": "2026-12-18T22:00:40Z",
+      "durum": "ok",
+      "runId": "50397317378",
+      "sureSn": 21
+    },
+    {
+      "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
+      "zaman": "2026-12-18T21:45:40Z",
+      "durum": "ok",
+      "runId": "50394893706",
+      "sureSn": 23
+    },
+    {
+      "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
+      "zaman": "2026-12-18T21:30:40Z",
+      "durum": "ok",
+      "runId": "50392451199",
+      "sureSn": 19
+    },
+    {
+      "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
+      "zaman": "2026-12-18T21:15:40Z",
+      "durum": "ok",
+      "runId": "50389967672",
+      "sureSn": 23
+    },
+    {
+      "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
+      "zaman": "2026-12-18T21:00:40Z",
+      "durum": "ok",
+      "runId": "50387389526",
+      "sureSn": 23
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-18T20:46:39Z",
+      "durum": "ok",
       "runId": "50385054256",
-      "sureSn": 9
+      "sureSn": 49
     },
     {
       "ad": "Webhook",
@@ -2553,69 +2602,14 @@
       "durum": "ok",
       "runId": "50383223391",
       "sureSn": 67
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-12-18T20:35:50Z",
-      "durum": "ok",
-      "runId": "50383221615",
-      "sureSn": 37
-    },
-    {
-      "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
-      "zaman": "2026-12-18T20:30:40Z",
-      "durum": "ok",
-      "runId": "50382320240",
-      "sureSn": 20
-    },
-    {
-      "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
-      "zaman": "2026-12-18T20:15:39Z",
-      "durum": "ok",
-      "runId": "50379767181",
-      "sureSn": 47
-    },
-    {
-      "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
-      "zaman": "2026-12-18T20:00:40Z",
-      "durum": "ok",
-      "runId": "50377301127",
-      "sureSn": 36
-    },
-    {
-      "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
-      "zaman": "2026-12-18T19:45:40Z",
-      "durum": "ok",
-      "runId": "50374750217",
-      "sureSn": 18
-    },
-    {
-      "ad": "Dinle",
-      "zaman": "2026-12-18T19:37:32Z",
-      "durum": "ok",
-      "runId": "50373312735",
-      "sureSn": 34
-    },
-    {
-      "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
-      "zaman": "2026-12-18T19:30:40Z",
-      "durum": "ok",
-      "runId": "50372063525",
-      "sureSn": 21
     }
   ],
   "workflowTurOzet": [
     {
       "ad": "Panel",
-      "toplam": 6,
-      "oran": 50,
-      "ortSureSn": 39
-    },
-    {
-      "ad": "Webhook",
-      "toplam": 4,
-      "oran": 100,
-      "ortSureSn": 44
+      "toplam": 7,
+      "oran": 57,
+      "ortSureSn": 41
     },
     {
       "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
@@ -2624,8 +2618,14 @@
       "ortSureSn": 25
     },
     {
+      "ad": "Webhook",
+      "toplam": 4,
+      "oran": 100,
+      "ortSureSn": 44
+    },
+    {
       "ad": "Dinle",
-      "toplam": 2,
+      "toplam": 1,
       "oran": 100,
       "ortSureSn": 34
     },
