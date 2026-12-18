@@ -1,7 +1,7 @@
 {
-  "uretim_zamani": "2026-12-18T23:36:48.003421+03:00",
+  "uretim_zamani": "2026-12-18T23:37:42.686586+03:00",
   "heroStats": {
-    "haftaTamamlamaYuzdesi": 83
+    "haftaTamamlamaYuzdesi": 86
   },
   "heatmap": [
     {
@@ -1195,7 +1195,7 @@
     {
       "tarih": "18 December 2026",
       "tarih_iso": "2026-12-18",
-      "level": 2,
+      "level": 3,
       "rutinler": [
         {
           "isim": "Fransızca çalışma",
@@ -1207,7 +1207,7 @@
         },
         {
           "isim": "Gece telefonsuzluğu",
-          "durum": "Yapılmadı"
+          "durum": "Yapıldı"
         },
         {
           "isim": "Verimli video izleme",
@@ -2500,17 +2500,24 @@
   "workflowGecmisi": [
     {
       "ad": "Panel",
+      "zaman": "2026-12-18T20:36:53Z",
+      "durum": "warn",
+      "runId": "50383401264",
+      "sureSn": 29
+    },
+    {
+      "ad": "Panel",
       "zaman": "2026-12-18T20:36:25Z",
       "durum": "warn",
       "runId": "50383324630",
-      "sureSn": 2
+      "sureSn": 30
     },
     {
       "ad": "Panel",
       "zaman": "2026-12-18T20:36:24Z",
-      "durum": "warn",
+      "durum": "ok",
       "runId": "50383320512",
-      "sureSn": 10
+      "sureSn": 51
     },
     {
       "ad": "Webhook",
@@ -2522,9 +2529,9 @@
     {
       "ad": "Webhook",
       "zaman": "2026-12-18T20:35:51Z",
-      "durum": "warn",
+      "durum": "ok",
       "runId": "50383223391",
-      "sureSn": 18
+      "sureSn": 67
     },
     {
       "ad": "Webhook",
@@ -2595,31 +2602,24 @@
       "durum": "ok",
       "runId": "50363948554",
       "sureSn": 21
-    },
-    {
-      "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
-      "zaman": "2026-12-18T18:30:40Z",
-      "durum": "ok",
-      "runId": "50361206641",
-      "sureSn": 36
     }
   ],
   "workflowTurOzet": [
     {
       "ad": "Panel",
-      "toplam": 5,
-      "oran": 40,
-      "ortSureSn": 29
+      "toplam": 6,
+      "oran": 50,
+      "ortSureSn": 41
     },
     {
       "ad": "Webhook",
       "toplam": 3,
-      "oran": 67,
-      "ortSureSn": 30
+      "oran": 100,
+      "ortSureSn": 46
     },
     {
       "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
-      "toplam": 28,
+      "toplam": 27,
       "oran": 100,
       "ortSureSn": 25
     },
