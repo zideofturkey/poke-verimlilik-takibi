@@ -1,0 +1,21 @@
+name: GEÇİCİ - Bağlayıcı testi
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests gspread google-auth
+      - name: SA dosyası
+        env: { J: "${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}" }
+        run: echo "$J" > service_account.json
+      - name: Test
+        env: { NOTION_TOKEN: "${{ secrets.NOTION_TOKEN }}" }
+        run: python temp_baglayici_test.py
+      - name: SA dosyasını sil
+        if: always()
+        run: rm -f service_account.json
