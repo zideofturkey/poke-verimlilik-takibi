@@ -160,7 +160,10 @@ def _kaynak_degeri(d, yil):
     if d.get("Kaynak Ayarı") != "portfoy_yil_degisim":
         return None
     try:
-        ws = get_sheet().spreadsheet.client.open_by_key(PORTFOY_SHEET_ID).worksheet(PORTFOY_SEKME)
+        from google.oauth2.service_account import Credentials
+        from common import CREDENTIALS_FILE, SCOPES
+        istemci = gspread.authorize(Credentials.from_service_account_file(CREDENTIALS_FILE, scopes=SCOPES))
+        ws = istemci.open_by_key(PORTFOY_SHEET_ID).worksheet(PORTFOY_SEKME)
         v = ws.get("D29:E29", value_render_option="UNFORMATTED_VALUE")[0]
         if int(v[1]) != yil or not isinstance(v[0], (int, float)):
             return None
