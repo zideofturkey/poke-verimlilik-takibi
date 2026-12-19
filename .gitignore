@@ -220,3 +220,6 @@ __marimo__/
 # Bota özel hassas dosyalar
 service_account.json
 .env
+
+# Panel verisi (takvim/görev/not içeriyor) - asla git'e girmez; workflow üretip doğrudan Cloudflare'e deploy eder
+panel/data.json
