@@ -36,6 +36,43 @@ def _a1_tabanli_append_row(self, values, *args, **kwargs):
 
 gspread.Worksheet.append_row = _a1_tabanli_append_row
 
+# --- Sheets 429 (dakika başı okuma kotası) koruması - 19 Aralık 2026 ---
+# Panel üretimi (onlarca okuma) ile webhook/aforizma çalıştırmaları AYNI
+# servis hesabının "Read requests per minute per user" kotasını (varsayılan
+# 60/dk) paylaşıyor; üst üste binince 429 geliyor ve işlem düşüyordu
+# (21:01'de bir panel çalıştırması böyle düştü). Kota DAKİKA bazlı sıfırlandığı
+# için beklemek işe yarar: 429'da (ve SADECE 429'da) kademeli bekleyip aynı
+# isteği tekrar deniyoruz - merkezi tek nokta, tüm gspread çağrılarını
+# (okuma/yazma) kapsıyor. 429'da istek işlenmeden reddedildiği için yazma
+# çağrılarını tekrarlamak güvenli. Diğer hatalar (5xx vb.) eskisi gibi
+# çağıran koda bırakılıyor. Loglara yalnızca sayaç/süre yazılır (içerik değil).
+SHEETS_SAYAC = {"cagri": 0, "kota_429": 0, "bekleme_sn": 0}
+_429_BEKLEMELERI = (15, 30, 60, 60, 60)
+_orijinal_gs_request = gspread.http_client.HTTPClient.request
+
+
+def _kotaya_dayanikli_request(self, method, endpoint, *args, **kwargs):
+    for deneme in range(len(_429_BEKLEMELERI) + 1):
+        SHEETS_SAYAC["cagri"] += 1
+        try:
+            return _orijinal_gs_request(self, method, endpoint, *args, **kwargs)
+        except APIError as e:
+            kod = e.response.status_code if e.response is not None else None
+            if kod != 429 or deneme == len(_429_BEKLEMELERI):
+                raise
+            bekleme = _429_BEKLEMELERI[deneme]
+            try:
+                bekleme = max(bekleme, min(int(float(e.response.headers.get("Retry-After", 0))), 90))
+            except (TypeError, ValueError):
+                pass
+            SHEETS_SAYAC["kota_429"] += 1
+            SHEETS_SAYAC["bekleme_sn"] += bekleme
+            print(f"Sheets kota (429) - {bekleme}sn sonra tekrar denenecek ({deneme + 1}/{len(_429_BEKLEMELERI)})")
+            time.sleep(bekleme)
+
+
+gspread.http_client.HTTPClient.request = _kotaya_dayanikli_request
+
 load_dotenv()  # Yerelde .env varsa oradan okur; Actions'ta zaten env var olarak gelir
 
 BOT_TOKEN = os.environ["BOT_TOKEN"]

@@ -632,6 +632,11 @@ def main():
     with open("panel/data.json", "w", encoding="utf-8") as f:
         json.dump(veri, f, ensure_ascii=False, indent=2)
     print("panel/data.json yazıldı.")
+    try:
+        from common import SHEETS_SAYAC
+        print(f"Sheets API çağrısı: {SHEETS_SAYAC['cagri']} (kota 429: {SHEETS_SAYAC['kota_429']}, toplam bekleme: {SHEETS_SAYAC['bekleme_sn']}sn)")
+    except Exception:  # noqa: BLE001
+        pass
 
 
 if __name__ == "__main__":
