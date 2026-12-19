@@ -47,11 +47,14 @@ def notion_testi():
             if m: yil = int(m.group(1))
         elif t == "table":
             satirlar = cocuklar(b["id"])
-            dolu = 0
+            dolu, baslik_satiri = 0, 0
             for i, s in enumerate(satirlar):
-                if i == 0 and b["table"].get("has_column_header"): continue
                 hucre = s["table_row"]["cells"]
-                if len(hucre) > 1 and metin(hucre[1]).strip(): dolu += 1
+                t1 = metin(hucre[1]).strip() if len(hucre) > 1 else ""
+                if t1.lower() == "title":  # başlık satırı (has_column_header işaretli olmasa da)
+                    baslik_satiri += 1; continue
+                if t1: dolu += 1
+            print(f"  tablo yil={yil} satir={len(satirlar)} has_column_header={b['table'].get('has_column_header')} baslik_satiri={baslik_satiri} dolu={dolu}")
             sonuc[yil] = dolu
     print("NOTION OK  yil->kitap:", dict(sorted(sonuc.items(), key=lambda x: str(x[0]))))
 
