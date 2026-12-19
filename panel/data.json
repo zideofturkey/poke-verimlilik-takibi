@@ -1,7 +1,7 @@
 {
-  "uretim_zamani": "2026-12-19T13:01:25.404270+03:00",
+  "uretim_zamani": "2026-12-19T14:04:54.868055+03:00",
   "heroStats": {
-    "haftaTamamlamaYuzdesi": 77
+    "haftaTamamlamaYuzdesi": 80
   },
   "heatmap": [
     {
@@ -1168,7 +1168,7 @@
     {
       "tarih": "18 December 2026",
       "tarih_iso": "2026-12-18",
-      "level": 4,
+      "level": 5,
       "rutinler": [
         {
           "isim": "Fransızca çalışma",
@@ -1188,7 +1188,7 @@
         },
         {
           "isim": "Mewing",
-          "durum": "Yapılmadı"
+          "durum": "Yapıldı"
         }
       ]
     },
@@ -2500,10 +2500,59 @@
   "workflowGecmisi": [
     {
       "ad": "Panel",
-      "zaman": "2026-12-19T10:01:02Z",
+      "zaman": "2026-12-19T11:04:31Z",
       "durum": "warn",
+      "runId": "50479598416",
+      "sureSn": 8
+    },
+    {
+      "ad": "Webhook",
+      "zaman": "2026-12-19T11:03:26Z",
+      "durum": "ok",
+      "runId": "50479495197",
+      "sureSn": 70
+    },
+    {
+      "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
+      "zaman": "2026-12-19T11:00:40Z",
+      "durum": "ok",
+      "runId": "50479226680",
+      "sureSn": 36
+    },
+    {
+      "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
+      "zaman": "2026-12-19T10:45:40Z",
+      "durum": "ok",
+      "runId": "50477884909",
+      "sureSn": 18
+    },
+    {
+      "ad": "Dinle",
+      "zaman": "2026-12-19T10:35:14Z",
+      "durum": "ok",
+      "runId": "50476947446",
+      "sureSn": 39
+    },
+    {
+      "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
+      "zaman": "2026-12-19T10:30:39Z",
+      "durum": "ok",
+      "runId": "50476521278",
+      "sureSn": 20
+    },
+    {
+      "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
+      "zaman": "2026-12-19T10:15:39Z",
+      "durum": "ok",
+      "runId": "50475153780",
+      "sureSn": 20
+    },
+    {
+      "ad": "Panel",
+      "zaman": "2026-12-19T10:01:02Z",
+      "durum": "ok",
       "runId": "50473774380",
-      "sureSn": 9
+      "sureSn": 51
     },
     {
       "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
@@ -2553,87 +2602,38 @@
       "durum": "ok",
       "runId": "50467524335",
       "sureSn": 49
-    },
-    {
-      "ad": "Webhook",
-      "zaman": "2026-12-19T08:48:55Z",
-      "durum": "ok",
-      "runId": "50467221793",
-      "sureSn": 210
-    },
-    {
-      "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
-      "zaman": "2026-12-19T08:45:39Z",
-      "durum": "ok",
-      "runId": "50466939888",
-      "sureSn": 39
-    },
-    {
-      "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
-      "zaman": "2026-12-19T08:30:39Z",
-      "durum": "ok",
-      "runId": "50465568335",
-      "sureSn": 21
-    },
-    {
-      "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
-      "zaman": "2026-12-19T08:15:40Z",
-      "durum": "ok",
-      "runId": "50464194346",
-      "sureSn": 19
-    },
-    {
-      "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
-      "zaman": "2026-12-19T08:00:39Z",
-      "durum": "ok",
-      "runId": "50462789159",
-      "sureSn": 23
-    },
-    {
-      "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
-      "zaman": "2026-12-19T07:45:39Z",
-      "durum": "ok",
-      "runId": "50461474944",
-      "sureSn": 25
-    },
-    {
-      "ad": "Panel",
-      "zaman": "2026-12-19T07:31:23Z",
-      "durum": "ok",
-      "runId": "50460204237",
-      "sureSn": 62
     }
   ],
   "workflowTurOzet": [
     {
       "ad": "Panel",
-      "toplam": 4,
-      "oran": 75,
-      "ortSureSn": 42
+      "toplam": 5,
+      "oran": 80,
+      "ortSureSn": 44
+    },
+    {
+      "ad": "Webhook",
+      "toplam": 2,
+      "oran": 100,
+      "ortSureSn": 140
     },
     {
       "ad": "Aforizma + Takvim - 15 dk'lık kontrol",
-      "toplam": 32,
+      "toplam": 29,
       "oran": 100,
       "ortSureSn": 25
+    },
+    {
+      "ad": "Dinle",
+      "toplam": 2,
+      "oran": 100,
+      "ortSureSn": 36
     },
     {
       "ad": "Gönder",
       "toplam": 2,
       "oran": 100,
       "ortSureSn": 26
-    },
-    {
-      "ad": "Webhook",
-      "toplam": 1,
-      "oran": 100,
-      "ortSureSn": 210
-    },
-    {
-      "ad": "Dinle",
-      "toplam": 1,
-      "oran": 100,
-      "ortSureSn": 34
     }
   ],
   "kocKararlari": [],
@@ -2813,7 +2813,83 @@
       "sayi": 1
     }
   ],
-  "hataGecmisi": [],
+  "hataGecmisi": [
+    {
+      "tarih": "2026-12-16",
+      "saat": "11:59",
+      "baglam": "slm_sorgula deneme 1/5 (model=qwen2.5:7b)"
+    },
+    {
+      "tarih": "2026-12-14",
+      "saat": "10:18",
+      "baglam": "slm_sorgula deneme 1/5 (model=qwen2.5:14b)"
+    },
+    {
+      "tarih": "2026-12-11",
+      "saat": "10:10",
+      "baglam": "slm_sorgula deneme 1/5 (model=qwen2.5:7b)"
+    },
+    {
+      "tarih": "2026-12-10",
+      "saat": "01:38",
+      "baglam": "slm_sorgula deneme 3/5 (model=qwen2.5:7b)"
+    },
+    {
+      "tarih": "2026-12-10",
+      "saat": "01:36",
+      "baglam": "slm_sorgula deneme 2/5 (model=qwen2.5:7b)"
+    },
+    {
+      "tarih": "2026-12-10",
+      "saat": "01:33",
+      "baglam": "slm_sorgula deneme 1/5 (model=qwen2.5:7b)"
+    },
+    {
+      "tarih": "2026-12-10",
+      "saat": "00:49",
+      "baglam": "slm_sorgula deneme 1/5 (model=qwen2.5:7b)"
+    },
+    {
+      "tarih": "2026-12-09",
+      "saat": "15:52",
+      "baglam": "slm_sorgula deneme 2/5 (model=qwen2.5:7b)"
+    },
+    {
+      "tarih": "2026-12-09",
+      "saat": "15:50",
+      "baglam": "slm_sorgula deneme 1/5 (model=qwen2.5:7b)"
+    },
+    {
+      "tarih": "2026-12-08",
+      "saat": "10:19",
+      "baglam": "slm_sorgula deneme 1/5 (model=qwen2.5:7b)"
+    },
+    {
+      "tarih": "2026-12-07",
+      "saat": "23:41",
+      "baglam": "slm_sorgula deneme 1/5 (model=qwen2.5:7b)"
+    },
+    {
+      "tarih": "2026-12-07",
+      "saat": "21:17",
+      "baglam": "slm_sorgula deneme 2/5 (model=qwen2.5:7b)"
+    },
+    {
+      "tarih": "2026-12-07",
+      "saat": "21:14",
+      "baglam": "slm_sorgula deneme 1/5 (model=qwen2.5:7b)"
+    },
+    {
+      "tarih": "2026-12-07",
+      "saat": "18:09",
+      "baglam": "slm_sorgula deneme 2/5 (model=qwen2.5:7b)"
+    },
+    {
+      "tarih": "2026-12-07",
+      "saat": "18:07",
+      "baglam": "slm_sorgula deneme 1/5 (model=qwen2.5:7b)"
+    }
+  ],
   "takvim": [
     {
       "t": "Doğru Spot: Haftalık GBP gönderisi + yorum yanıtları",
