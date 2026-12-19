@@ -198,7 +198,7 @@ aynı platform sorunu). Sabah yazılan görevler panele saatlerce yansımıyordu
 - `webhook.yml` (her Telegram mesajı/butonu) ve `gonder.yml` işini bitirince
   `gh workflow run panel_guncelle.yml` ile paneli hemen tetikler (`actions: write`).
 - `panel_guncelle.yml` `concurrency: panel-guncelle` grubunda; birden çok tetikleyici
-  data.json push yarışına girmez. 30 dk cron yedek olarak duruyor.
+  birbirinin deploy'unu ezmez. 30 dk cron yedek olarak duruyor.
 - Panel sağ üstte `uretim_zamani`'ndan "Son veri: SS:DD · X dk önce" rozeti gösterir
   (2 saatten eskiyse hafif sıcak ton) ve **Verileri çek** butonu vardır.
 - Buton, Telegram worker'ındaki `POST /panel-yenile` ucunu çağırır (token tarayıcıya
@@ -231,6 +231,19 @@ aynı platform sorunu). Sabah yazılan görevler panele saatlerce yansımıyordu
 - **Panel:** sağ altta yüzen takvim butonu + ay görünümlü pop-up (`panel/index.html`, `takvimWidgetKur`), Poke logosu (üstte, açılışta/hover'da "gözüm üstünde" animasyonu: tüm çıkartma tek parça sallanır; elin ayrı hareketi için katmanlı varlık gerekir) ve "Google Takvim" rozeti. Veri `data.json -> takvim` (SADECE başlık/zaman; panel herkese açık olduğu için açıklama/not ve görevler asla yazılmaz). Panelde `/gizlilik` sayfası var (Google OAuth yayınlama için gizlilik politikası; panel altında bağlantı).
 - **GİZLİLİK KURALI:** Repo herkese açık, Actions logları da. Loglara etkinlik/görev başlığı, mesaj içeriği ASLA yazılmaz (`takvim.send_message` yalnızca karakter sayısı basar). Geçici test workflow'larında da yalnızca sayaç/OK basılır.
 - **Cloudflare Access (16 Aralık 2026, kuruldu):** `poke-observability` worker'ı (panel) Zero Trust Free (50 kullanıcı, 0 $) ile korunuyor; politika "Cloudflare account members" (yalnızca hesap sahibi), oturum süresi 1 ay (uygulama düzeyi; politika "uygulamayla aynı"). Panel, `data.json` ve `/gizlilik` giriş ister (`*.cloudflareaccess.com` yönlendirmesi). `poke-telegram-webhook` worker'ı AYRI ve korumasız (Access'e ALINMAMALI). **Bilinen ödün:** `/gizlilik` de giriş ardında; Google OAuth uygulaması şu an yayında ama doğrulama (verification) istenirse gizlilik sayfasının herkese açık olması gerekir -> o zaman sayfayı herkese açık bir yere taşı (ör. kendi alan adı). Workers hedefli uygulamada "public path override" eklenemedi (public hostname gerektiriyor).
+- **Panel verisi artık git'e YAZILMIYOR (19 Aralık 2026):** Depo herkese açık olduğu için `panel/data.json`
+  (takvim başlıkları, görev/not metinleri) `raw.githubusercontent.com`'dan okunabiliyordu; Access bunu
+  engellemiyordu. Şimdi `panel_guncelle.yml` veriyi üretir ve doğrudan `wrangler deploy` ile Cloudflare'e
+  yayınlar; `data.json` `.gitignore`'da, depoda yok (raw -> 404). Takvim "son bilinen veri" yedeği depo DIŞINDA,
+  Actions önbelleğinde (`actions/cache`, anahtar `panel-data-<run_id>`) tutulur. Üretim düşerse (ör. Sheets 429
+  kotası) deploy atlanır, canlı panel son iyi halinde kalır.
+  - **Cloudflare Workers Builds (Git bağlantısı) KAPATILDI** (Settings > Builds > "Disable builds"; bağlantı
+    duruyor, geri açmak için düğmeyi kapat). Açık kalırsa her push, depoda `data.json` olmadığı için paneli
+    verisiz yeniden deploy ederdi. Tek deploy yolu `panel_guncelle.yml`; `panel/**` değişiklikleri push ile
+    tetikler. Panel dosyasını Cloudflare'in kendi build'ine bırakma!
+  - **Kalan açık nokta:** git GEÇMİŞİNDEKİ ~91 eski `data.json` commit'i hâlâ herkese açık (kullanıcı depoyu
+    private yapmak ve geçmişi temizlemek istemedi). Hassas bir şey (finans, özel not) panele konmadan önce bu
+    karar yeniden düşünülmeli.
 - **Bekleyen:** Görevler için tamamlandı işaretleme/silme.
 
 ## Roadmap Durumu
