@@ -447,7 +447,7 @@ def workflow_gecmisi():
         resp = requests.get(
             f"https://api.github.com/repos/{GITHUB_REPO}/actions/runs",
             headers={"Authorization": f"Bearer {GITHUB_TOKEN}", "Accept": "application/vnd.github+json"},
-            params={"per_page": 40},
+            params={"per_page": 60},
             timeout=15,
         )
         resp.raise_for_status()
@@ -477,15 +477,30 @@ def workflow_gecmisi():
         except Exception:
             pass
 
+        # "cancelled" = concurrency grubunda daha yeni bir koşu geçtiği için
+        # atlanan koşu (ör. arka arkaya birkaç buton basışında tetiklenen
+        # Panel koşuları). Başarısızlık değil, gürültü: ne listede ne de
+        # başarı oranında gösteriliyor. Önceden "Bekliyor" olarak görünüp
+        # işlemin takılı kaldığı izlenimi veriyordu.
+        if run["conclusion"] == "cancelled":
+            continue
         basarili = run["conclusion"] == "success"
+        if basarili:
+            durum = "ok"
+        elif run["conclusion"] is None:
+            durum = "calisiyor"  # henüz bitmedi (queued / in_progress)
+        else:
+            durum = "hata"
         sonuc.append({
             "ad": ad,
             "zaman": run["created_at"],
-            "durum": "ok" if basarili else "warn",
+            "durum": durum,
             "runId": str(run["id"]),
             "sureSn": sure_sn,
         })
 
+        if durum == "calisiyor":
+            continue  # bitmemiş koşu başarı oranını ve süre ortalamasını bozmasın
         if ad not in tur_istatistik:
             tur_istatistik[ad] = {"toplam": 0, "basarili": 0, "sureler": []}
         tur_istatistik[ad]["toplam"] += 1

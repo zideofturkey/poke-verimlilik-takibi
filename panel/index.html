@@ -1382,7 +1382,7 @@
           <td>${w.ad}</td>
           <td>${zamanGoster(w.zaman)}</td>
           <td>${sureGoster(w.sureSn)}</td>
-          <td>${durumBadge(w.durum === 'ok' ? 'Yapıldı' : 'Bekliyor')}</td>
+          <td>${w.durum === 'ok' ? durumBadge('Yapıldı') : w.durum === 'calisiyor' ? '<span class="badge warn">Çalışıyor</span>' : '<span class="badge fail">Hata</span>'}</td>
           <td><a class="gh-link" href="${REPO_URL}/actions/runs/${w.runId}" target="_blank" rel="noopener">GitHub'da gör &rarr;</a></td>
         </tr>
       `).join('') || '<tr><td colspan="5" style="color:var(--text-muted);">Kayıt yok.</td></tr>';
