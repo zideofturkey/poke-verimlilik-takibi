@@ -522,6 +522,18 @@ def workflow_gecmisi():
     return sonuc[:15], tur_ozet
 
 
+def yillik_hedefler_verisi():
+    """Yıllık hedefler (yillik.py). Hata olursa panelin geri kalanı etkilenmesin: None (panel alanı gizler)."""
+    try:
+        import yillik
+        veri = yillik.panel_verisi()
+        print(f"Yıllık hedefler OK ({len(veri['hedefler'])} hedef)")  # içerik loga yazılmaz
+        return veri
+    except Exception as e:  # noqa: BLE001
+        print(f"Yıllık hedefler okunamadı: {type(e).__name__}")
+        return None
+
+
 def koc_kararlari():
     ws = get_sheet()
     rows = ws.get_all_records()
@@ -642,6 +654,7 @@ def main():
         "slmDagilim": slm_dagilim,
         "hataGecmisi": hata_gecmisi(),
         "takvim": takvim_verisi(),
+        "yillikHedefler": yillik_hedefler_verisi(),
     }
 
     with open("panel/data.json", "w", encoding="utf-8") as f:

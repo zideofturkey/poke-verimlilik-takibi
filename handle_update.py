@@ -125,6 +125,11 @@ def process_callback(cq):
     print(f"[webhook] Buton basıldı: {callback_data}")
     answer_callback(cq["id"])
 
+    if callback_data.startswith("yh_"):
+        from yillik import callback_isle
+        callback_isle(callback_data)
+        return
+
     if callback_data in ("takvimekle_evet", "takvimekle_hayir"):
         from takvim import takvime_ekle_onayla
         takvime_ekle_onayla(callback_data.endswith("evet"))
@@ -1380,6 +1385,13 @@ def process_message(message):
         return
 
     metin_kucuk = text.lower()
+    # Yıllık hedefler (deterministik; yazma için SLM yok). Hata diğer akışı bozmasın.
+    try:
+        from yillik import mesaj_isle
+        if mesaj_isle(text):
+            return
+    except Exception as e:  # noqa: BLE001
+        print(f"[yillik] mesaj işlenemedi: {type(e).__name__}")
     if "aforizma" in metin_kucuk and (_ekle_koku_var_mi(metin_kucuk) or "kaydet" in metin_kucuk):
         _aforizma_ekle_isle(text)
         return

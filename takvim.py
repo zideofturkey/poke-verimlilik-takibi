@@ -346,7 +346,13 @@ def aksam_ozeti_kontrol(simdi=None):
 
 
 def takvim_kontrol():
-    for fn in (bildirim_kontrol, aksam_ozeti_kontrol):
+    fonksiyonlar = [bildirim_kontrol, aksam_ozeti_kontrol]
+    try:
+        from yillik import yillik_kontrol  # kontrol ayları + yıl sonu
+        fonksiyonlar.append(yillik_kontrol)
+    except Exception as e:  # noqa: BLE001 - modül hatası takvim bildirimlerini durdurmasın
+        print(f"[takvim] yillik yüklenemedi: {type(e).__name__}")
+    for fn in fonksiyonlar:
         try:
             fn()
         except Exception as e:  # noqa: BLE001 - takvim hatası akışı bozmasın
