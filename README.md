@@ -244,6 +244,7 @@ aynı platform sorunu). Sabah yazılan görevler panele saatlerce yansımıyordu
   - **Kalan açık nokta:** git GEÇMİŞİNDEKİ ~91 eski `data.json` commit'i hâlâ herkese açık (kullanıcı depoyu
     private yapmak ve geçmişi temizlemek istemedi). Hassas bir şey (finans, özel not) panele konmadan önce bu
     karar yeniden düşünülmeli.
+- **Sheets 429 koruması (19 Aralık 2026):** Panel üretimi (~40 Sheets çağrısı/çalıştırma) ile webhook/aforizma aynı servis hesabının "Read requests per minute" kotasını (60/dk) paylaşıyor; üst üste binince 429 ile iş düşüyordu. `common.py`'de gspread `HTTPClient.request` sarıldı: SADECE 429'da 15/30/60/60/60 sn bekleyip aynı isteği tekrar dener (diğer hatalara dokunmaz); `SHEETS_SAYAC` panel logunda "Sheets API çağrısı: N (kota 429: X, toplam bekleme: Ysn)" olarak görünür. Daha fazla marj gerekirse: `spreadsheet.worksheet()` metadata çağrılarını önbelleğe almak.
 - **Bekleyen:** Görevler için tamamlandı işaretleme/silme.
 
 ## Roadmap Durumu
