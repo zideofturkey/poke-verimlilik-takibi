@@ -699,7 +699,7 @@ def degerlendirme_metni(yil):
     if yorum:
         metin += "\n\n💬 Genel gözlem:\n" + yorum
     if sayac["Yapılmadı"] or acik:
-        metin += f"\n\nTamamlanamayanları {yil + 1}'e taşımak ister misin? (Karar verilmeyenleri önce işaretle.)"
+        metin += f"\n\nTamamlanamayanları {yil + 1} yılına taşımak ister misin? (Karar verilmeyenleri önce işaretle.)"
     else:
         metin += f"\n\n{yil + 1} için hedef eklemek istersen bana yaz, birlikte kuralım."
     return metin, yorum
@@ -726,7 +726,7 @@ def tasi(yil):
 
 def _degerlendirme_gonder(yil, zorunlu=False):
     metin, yorum = degerlendirme_metni(yil)
-    butonlar = [[{"text": f"📤 Yapılamayanları {yil + 1}'e taşı", "callback_data": f"yh_t_{yil}"}]] \
+    butonlar = [[{"text": f"📤 Yapılamayanları {yil + 1} yılına taşı", "callback_data": f"yh_t_{yil}"}]] \
         if any(d["Durum"] == "Yapılmadı" for d in hedefleri_oku(yil, canli=False)) else None
     send_message(metin, butonlar)
     try:
