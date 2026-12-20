@@ -247,6 +247,19 @@ aynı platform sorunu). Sabah yazılan görevler panele saatlerce yansımıyordu
 - **Sheets 429 koruması (19 Aralık 2026):** Panel üretimi (~40 Sheets çağrısı/çalıştırma) ile webhook/aforizma aynı servis hesabının "Read requests per minute" kotasını (60/dk) paylaşıyor; üst üste binince 429 ile iş düşüyordu. `common.py`'de gspread `HTTPClient.request` sarıldı: SADECE 429'da 15/30/60/60/60 sn bekleyip aynı isteği tekrar dener (diğer hatalara dokunmaz); `SHEETS_SAYAC` panel logunda "Sheets API çağrısı: N (kota 429: X, toplam bekleme: Ysn)" olarak görünür. Daha fazla marj gerekirse: `spreadsheet.worksheet()` metadata çağrılarını önbelleğe almak.
 - **Bekleyen:** Görevler için tamamlandı işaretleme/silme.
 
+## Yıllık Hedefler (20 Aralık 2026)
+
+`yillik.py`. Veri Poke's Database içinde üç sekmede (ilk kullanımda otomatik oluşur, `temizle.py` dokunmaz, kalıcı):
+`YillikHedefler` (güncel durum), `YillikHedefOlaylar` (yalnızca ekleme; her not/durum değişikliği o anın durumu + kaynak değeri + tempo etiketiyle damgalı), `YillikKocDegerlendirme`. 2026 için Ediz'in 5 hedefi ilk çağrıda tohumlanır.
+- **Telegram:** "yıllık hedeflerim" / `/hedefler` → butonlu liste; hedef menüsünde durum (Bekliyor/İşleniyor kendiliğinden, Tamamlandı/Yapılmadı onaylı), not ekle (bekleyen-durum, 30 dk), zaman çizgisi, +1 ilerlet. Doğal dil: "fransızca hedefini tamamlandı yap", "yatırım hedefine not: ..." - hedef, başlık/not içindeki AYIRT EDİCİ kelimelerden dinamik eşleşir (sabit liste yok), emin değilse mesaj diğer işleyicilere bırakılır. Yazma yolunda SLM yok. Buton verisi `yh_*`.
+- **Tempo** kodda: doğrusal / bileşik / yok, ±%10 = Uyumlu. Portföy hedefi (`Kaynak=sheet`, `Kaynak Ayarı=portfoy_yil_degisim`) değeri portföy dosyasındaki `D29`'dan (yalnız `E29` aynı yılı gösteriyorsa) servis hesabıyla okunur.
+- **Kontrol ayları:** Şubat/Nisan/Haziran/Ağustos/Ekim/Aralık ayının ilk 7 günü, 10:00'dan sonra bir kez (aforizma+takvim 15 dk akışından `yillik_kontrol`).
+- **31 Aralık:** 10:00 açık hedefler sorulur (hedef başına ✅/❌ butonu), 20:00 hatırlatma, hepsi kapanınca (ya da 23:15'te zorunlu) yıl sonu değerlendirmesi. Hedef satırları KODLA üretilir; SLM yalnızca ≤3 cümlelik genel gözlem yazar ve övgü sözcüğü / olgularda olmayan sayı filtresinden geçmezse hiç gösterilmez. Değerlendirme `YillikKocDegerlendirme`'ye de yazılır. "Yapılamayanları 2027 yılına taşı" düğmesi `Bekliyor` kopyaları açar (bir kez).
+- **Panel:** `panel/data.json` içinde `yillikHedefler` (şema: `yillik_hedefler_panel_tasarim_raporu.md`, Project dokümanı). Hata olursa `null`, panelin geri kalanı etkilenmez. UI henüz yok (observability sohbetinde yapılacak).
+- Loglara hedef başlığı/not/portföy değeri YAZILMAZ (Actions logları herkese açık).
+- Panel "Workflow çalıştırmaları": iptal edilen (concurrency'de yenisi geçen) koşular artık listede/oranda görünmüyor; `Çalışıyor` / `Hata` ayrı.
+- Test edildi (gerçek pipeline): liste, durum butonu, doğal dil notu, bekleyen not, kaynak damgası ve tempo, 31 Aralık sorusu ve değerlendirme (sahte tarihle), panel verisi. Test izleri silindi.
+
 ## Roadmap Durumu
 
 - Seviye 1 (✅ tamamlandı): mesaj/ton değişimi + en riskli rutin en üste sıralanır
