@@ -608,23 +608,25 @@ def _yilsonu_devam_et():
 # ───────────────────────── Yıl sonu değerlendirmesi ─────────────────────────
 
 def olgular(yil):
-    """Değerlendirmenin dayanağı: yalnızca kayıtlı gerçekler (kodla), SLM'e verilir."""
+    """Değerlendirmenin dayanağı: yalnızca kayıtlı gerçekler (kodla hesaplanmış), SLM'e verilir."""
     hedefler = hedefleri_oku(yil)
     olaylar = olaylari_oku()
     satirlar, sayac = [], {d: 0 for d in DURUMLAR}
+    sonuc_sozu = {"Tamamlandı": "TAMAMLANDI", "Yapılmadı": "YAPILAMADI",
+                  "İşleniyor": "KARAR VERİLMEDİ (üzerinde çalışılıyordu)", "Bekliyor": "KARAR VERİLMEDİ (hiç başlanmamış görünüyor)"}
     for d in hedefler:
         sayac[d["Durum"]] += 1
         notlar = [o for o in olaylar if o["HedefID"] == d["HedefID"] and o["Tür"] == "not"]
-        durumlar = [o for o in olaylar if o["HedefID"] == d["HedefID"] and o["Tür"] == "durum"]
-        s = f"- {d['Başlık']} ({d['Not']}): durum {d['Durum']}"
+        s = f"- Hedef: {d['Başlık']} ({d['Not']}). SONUÇ: {sonuc_sozu[d['Durum']]}."
         if d["hedef"] is not None:
-            s += f", ilerleme {d['mevcut'] or 0:g}/{d['hedef']:g} {d.get('Birim', '')}".rstrip()
+            oran = round((d["mevcut"] or 0) / d["hedef"] * 100) if d["hedef"] else 0
+            s += f" Sayısal durum: hedefin %{oran}'ine ulaşıldı ({d['mevcut'] or 0:g}/{d['hedef']:g} {d.get('Birim', '')})."
             t = tempo(d, datetime.date(yil, 12, 31))
             if t:
-                s += f", yıl sonu tempo etiketi {t['etiket']}"
-        s += f", {len(notlar)} not, {len(durumlar)} durum değişikliği"
+                s += f" Yıl boyu tempo etiketi: {t['etiket']}."
+        s += f" Kayıtlı not sayısı: {len(notlar)}."
         if notlar:
-            s += f". Notlar: " + " | ".join(n["Metin"] for n in notlar[-3:])
+            s += " Son notlar: " + " | ".join(n["Metin"] for n in notlar[-3:])
         satirlar.append(s)
     return hedefler, sayac, "\n".join(satirlar)
 
@@ -648,16 +650,23 @@ def degerlendirme_metni(yil):
     yorum = ""
     try:
         prompt = (
-            "Sen kullanıcının dürüst ama destekleyici yıl sonu koçusun. Aşağıdaki YILLIK HEDEF OLGULARINA dayanarak "
-            "Türkçe, kısa (en fazla 8 cümle) bir değerlendirme yaz.\n"
-            "KURALLAR: Yalnızca olgularda yazanları kullan; olgularda olmayan hiçbir SAYI, tarih veya olay uydurma. "
-            "Tamamlananları kısaca ve abartmadan takdir et. Tamamlanmayanlar için suçlama yapma; olgulardaki notlara "
-            "bakarak neyin engellemiş olabileceğini temkinli sor ve gelecek yıla taşımak isteyip istemediğini sor. "
-            "Karar verilmemiş hedef varsa belirt. Boş övgü, klişe motivasyon cümleleri ve emoji yok.\n\n"
+            "Sen kullanıcının (Ediz) dürüst, doğrudan ve destekleyici yıl sonu koçusun. Ona 'sen' diye hitap et. "
+            "Aşağıdaki OLGULARA dayanarak Türkçe, en fazla 6 cümlelik bir değerlendirme yaz.\n"
+            "KURALLAR:\n"
+            "1. SADECE olgularda yazanı kullan. Olgularda olmayan hiçbir sayı, tarih, olay veya nedeni uydurma.\n"
+            "2. SONUÇ'u neyse onu söyle: TAMAMLANDI ise kısaca takdir et; YAPILAMADI ise suçlama, nedenini merak et; "
+            "KARAR VERİLMEDİ ise bunu açıkça belirt.\n"
+            "3. Tempo etiketi 'Geride' ise bunu dürüstçe söyle; 'iyi ilerleme' deme.\n"
+            "4. Tamamlanmayan hedefler için, notlarda ipucu varsa ona dayanarak engeli temkinli sor; ipucu yoksa "
+            "'not düşülmemiş' de. Sonunda tamamlanmayanları gelecek yıla taşımak isteyip istemediğini sor.\n"
+            "5. Klişe motivasyon cümlesi, boş övgü ('harika', 'mükemmel', 'tebrikler'), emoji ve tavsiye listesi yok.\n\n"
             f"OLGULAR ({yil}):\n{olgu}\n\nDEĞERLENDİRME:"
         )
-        yorum = slm_sorgula(prompt, sicaklik=0.4, zaman_asimi=240, model=SLM_MODEL).strip()
-        if not yorum or not _sayilar_tutarli(yorum, f"{olgu} {ozet} {ayrintilar} {yil} {yil + 1}"):
+        yorum = slm_sorgula(prompt, sicaklik=0.3, zaman_asimi=300, model=SLM_MODEL).strip()
+        gevsek_ovgu = sayac["Tamamlandı"] == 0 and re.search(r"harika|mükemmel|çok iyi|oldukça iyi|tebrik", yorum, re.I)
+        if gevsek_ovgu:
+            print("[yillik] SLM yorumu temelsiz övgü içeriyor: kullanılmıyor")
+        if not yorum or gevsek_ovgu or not _sayilar_tutarli(yorum, f"{olgu} {ozet} {ayrintilar} {yil} {yil + 1}"):
             print("[yillik] SLM yorumu sayı tutarsızlığı/boş: kullanılmıyor")
             yorum = ""
     except Exception as e:  # noqa: BLE001
