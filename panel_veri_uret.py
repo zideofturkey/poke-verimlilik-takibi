@@ -537,6 +537,17 @@ def yillik_hedefler_verisi():
         import yillik
         veri = yillik.panel_verisi()
         print(f"Yıllık hedefler OK ({len(veri['hedefler'])} hedef)")  # içerik loga yazılmaz
+        # Geçmiş yıllar: salt-okunur (tohum yazmaz). Biri okunamazsa yalnız o yıl atlanır.
+        gecmis = {}
+        for y in veri.get("yillar", []):
+            if y == veri["yil"]:
+                continue
+            try:
+                gecmis[str(y)] = yillik.panel_verisi(y, tohum=False)
+            except Exception as e:  # noqa: BLE001
+                print(f"Yıllık hedefler {y} okunamadı: {type(e).__name__}")
+        if gecmis:
+            veri["gecmisYillar"] = gecmis
         return veri
     except Exception as e:  # noqa: BLE001
         print(f"Yıllık hedefler okunamadı: {type(e).__name__}")

@@ -747,9 +747,11 @@ def yillik_kontrol():
 
 # ───────────────────────── Panel verisi ─────────────────────────
 
-def panel_verisi(yil=None):
+def panel_verisi(yil=None, tohum=True):
+    """tohum=False: salt-okunur okuma (geçmiş yıllar için; o yıla hedef YAZMAZ)."""
     yil = yil or _simdi().year
-    tohumla(yil)
+    if tohum:
+        tohumla(yil)
     hedefler = hedefleri_oku(yil)
     olaylar = olaylari_oku()
     bugun = _simdi().date()

@@ -329,20 +329,21 @@
   /* ---------- YILLIK HEDEFLER ---------- */
   .yil-head { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
   .yil-sec {
-    border: 1px solid var(--border); background: var(--bg); color: var(--text-primary);
-    font-family: 'Inter', sans-serif; font-weight: 600; font-size: 13px;
-    padding: 5px 10px; border-radius: 999px; cursor: pointer;
+    appearance: none; -webkit-appearance: none;
+    border: 1px solid var(--border); color: var(--navy);
+    background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2330537E' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 11px center;
+    font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 13px;
+    padding: 5px 30px 5px 14px; border-radius: 999px; cursor: pointer;
   }
+  .yil-sec:hover { background-color: #EAF4F6; }
+  .yil-geri {
+    width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--border); background: var(--white);
+    color: var(--navy); font-size: 15px; line-height: 1; cursor: pointer; display:flex; align-items:center; justify-content:center;
+    transition: background .15s ease;
+  }
+  .yil-geri:hover { background: var(--bg); }
   .yil-yil-etiket { font-family:'Poppins',sans-serif; font-weight:700; font-size:13px; color:var(--navy); background:var(--bg); border:1px solid var(--border); padding:4px 12px; border-radius:999px; }
 
-  .yil-sayaclar { display:grid; grid-template-columns: repeat(4, 1fr); gap:12px; margin-bottom:20px; }
-  .yil-sayac { background: var(--bg); border-radius: 12px; padding: 12px 14px; border-top: 3px solid var(--border); }
-  .yil-sayac .num { font-family:'Poppins',sans-serif; font-weight:700; font-size:22px; color:var(--text-primary); }
-  .yil-sayac .label { font-size:12px; color:var(--text-muted); font-weight:600; margin-top:2px; }
-  .yil-sayac.ok { border-top-color: var(--ok); }
-  .yil-sayac.info { border-top-color: #59B0D3; }
-  .yil-sayac.mute { border-top-color: #A9BAC6; }
-  .yil-sayac.fail { border-top-color: var(--fail); }
 
   .kontrol-seridi { display:flex; align-items:flex-start; justify-content:space-between; gap:6px; position:relative; padding:4px 6px 0; }
   .kontrol-seridi::before { content:""; position:absolute; left:28px; right:28px; top:17px; height:2px; background:var(--border); }
@@ -389,8 +390,6 @@
   .zc-metin { font-size:13.5px; color:var(--text-primary); margin-top:2px; white-space:pre-line; overflow-wrap:anywhere; }
   .zc-an { display:inline-block; margin-top:5px; font-size:11px; color:var(--text-muted); background:#EEF4F6; border-radius:999px; padding:2px 9px; }
 
-  .yil-bant { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; background:var(--warn-bg); color:#8A4A22; border-radius:12px; padding:12px 16px; margin-bottom:20px; font-size:13.5px; font-weight:600; }
-  .yil-bant a { color:var(--navy-deep); font-weight:700; text-decoration:none; white-space:nowrap; }
 
   .koc-son { font-size:13.5px; line-height:1.65; color:var(--text-primary); white-space:pre-line; overflow-wrap:anywhere; }
   .koc-etiket { font-size:11.5px; color:var(--text-muted); font-weight:600; margin-bottom:6px; }
@@ -398,21 +397,64 @@
   .koc-eski summary { cursor:pointer; font-weight:600; color:var(--navy); }
   .koc-eski .koc-son { font-size:12.5px; margin-top:10px; padding-top:10px; border-top:1px solid var(--border); }
 
-  .yil-serit { display:flex; flex-wrap:wrap; gap:8px; }
-  .yil-cip { display:inline-flex; align-items:center; gap:8px; border:1px solid var(--border); background:var(--bg); border-radius:999px; padding:6px 12px; font-family:'Inter',sans-serif; font-size:12.5px; font-weight:600; color:var(--text-primary); cursor:pointer; max-width:100%; }
-  .yil-cip:hover { background:#EAF4F6; }
-  .yil-cip .metin { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:200px; }
-  .yil-cip .nokta { width:8px; height:8px; border-radius:50%; flex-shrink:0; background:#A9BAC6; }
-  .yil-cip.ok .nokta { background:var(--ok); }
-  .yil-cip.info .nokta { background:#59B0D3; }
-  .yil-cip.fail .nokta { background:var(--fail); }
+
+  /* ---- Yıllık: kompakt durum özeti (tek çubuk + açıklama) ---- */
+  .yil-ozet { margin-bottom: 18px; }
+  .yil-ozet-bar { display:flex; gap:3px; height:8px; }
+  .yil-ozet-bar .seg { border-radius:999px; min-width:8px; }
+  .yil-ozet-bar .seg.bos { flex:1; background:#EAF3F4; }
+  .seg.ok, .d.ok { background: var(--ok); }
+  .seg.info, .d.info { background: #59B0D3; }
+  .seg.mute, .d.mute { background: #C5D4DB; }
+  .seg.fail, .d.fail { background: var(--fail); }
+  .yil-ozet-leg { display:flex; flex-wrap:wrap; gap:6px 18px; margin-top:10px; font-size:12.5px; color:var(--text-secondary); }
+  .yil-ozet-leg span { display:inline-flex; align-items:center; gap:6px; font-weight:500; }
+  .yil-ozet-leg b { color:var(--text-primary); font-weight:700; }
+  .yil-ozet-leg .sifir { opacity:.5; }
+  .yil-ozet-leg .d { width:8px; height:8px; border-radius:50%; }
+
+  /* ---- Yıllık: yıl sonu bandı (Poke renkleri) ---- */
+  .yil-bant {
+    display:flex; align-items:center; gap:14px; margin-bottom:18px; padding:12px 14px 12px 12px;
+    border:1px solid var(--border); border-radius:12px;
+    background: linear-gradient(90deg, rgba(92,207,203,.16) 0%, rgba(89,176,211,.07) 55%, rgba(255,255,255,0) 100%), var(--white);
+  }
+  .yil-bant .ikon { width:34px; height:34px; border-radius:50%; background:var(--gradient); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .yil-bant .ikon svg { width:17px; height:17px; }
+  .yil-bant .metin { flex:1; min-width:0; display:flex; flex-direction:column; gap:1px; }
+  .yil-bant .metin b { font-family:'Poppins',sans-serif; font-weight:600; font-size:13.5px; color:var(--navy-deep); }
+  .yil-bant .metin span { font-size:12.5px; color:var(--text-secondary); }
+  .yil-bant a { background:var(--navy); color:var(--white); text-decoration:none; font-weight:600; font-size:12.5px; padding:6px 14px; border-radius:999px; white-space:nowrap; transition: background .15s ease; }
+  .yil-bant a:hover { background:var(--navy-deep); }
+
+  /* ---- Kişisel: Yıllık hedefler satırları ---- */
+  .yil-satir {
+    display:grid; grid-template-columns: minmax(0,1fr) 200px 92px; align-items:center; gap:18px;
+    padding:11px 8px; margin:0 -8px; border-bottom:1px solid var(--border); border-radius:10px; cursor:pointer;
+    transition: background .12s ease;
+  }
+  .yil-satir:last-child { border-bottom:none; }
+  .yil-satir:hover { background:#F6FBFB; }
+  .ys-baslik { font-family:'Poppins',sans-serif; font-weight:600; font-size:13.5px; color:var(--text-primary); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .ys-alt { font-size:12px; color:var(--text-muted); margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .ys-ilerleme { min-width:0; }
+  .ys-ilerleme .bar-track { height:6px; }
+  .ys-ilerleme .ys-deger { font-size:11.5px; color:var(--text-secondary); font-weight:600; margin-top:5px; }
+  .ys-badge { justify-self:end; }
+  .yil-tumu:hover { text-decoration:underline; }
+
+  @media (max-width: 640px) {
+    .yil-satir { grid-template-columns: minmax(0,1fr) auto; gap:8px 12px; }
+    .ys-ilerleme { grid-column: 1 / -1; order: 3; }
+    .yil-bant { flex-wrap: wrap; }
+    .yil-bant .metin { flex: 1 1 calc(100% - 56px); }
+    .yil-bant a { margin-left: 48px; }
+  }
   .yil-tumu { border:none; background:none; color:var(--navy); font-family:'Inter',sans-serif; font-weight:700; font-size:13px; cursor:pointer; padding:0; }
 
   @media (max-width: 640px) {
     .yil-grid { grid-template-columns: 1fr; }
-    .yil-sayaclar { grid-template-columns: repeat(2, 1fr); }
-    .yil-cip .metin { max-width: 140px; }
-  }
+      }
 
   .section-divider {
     height: 1px;
@@ -822,7 +864,6 @@
     </div>
     <div class="tabs">
       <button class="tab-btn active" data-tab="kisisel">Kişisel</button>
-      <button class="tab-btn" data-tab="yillik">Yıllık</button>
       <button class="tab-btn" data-tab="teknik">Teknik</button>
     </div>
   </div>
@@ -864,14 +905,6 @@
       <div id="routineList"></div>
     </div>
 
-    <div class="section" id="yilSeritKart" style="display:none;">
-      <div class="section-head">
-        <h2>Yıllık hedefler</h2>
-        <button class="yil-tumu" id="yilTumu" type="button">Tümü &rarr;</button>
-      </div>
-      <div class="yil-serit" id="yilSerit"></div>
-    </div>
-
     <div class="section">
       <div class="section-head">
         <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
@@ -894,6 +927,17 @@
       <div class="pager" id="hedefGecmisPager"></div>
     </div>
 
+    <div class="section" id="yilSeritKart" style="display:none;">
+      <div class="section-head">
+        <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+          <h2>Yıllık hedefler</h2>
+          <span class="yil-yil-etiket" id="yilKisaYil"></span>
+        </div>
+        <button class="yil-tumu" id="yilTumu" type="button">Tümü &rarr;</button>
+      </div>
+      <div id="yilSatirlar"></div>
+    </div>
+
   </div>
 
   <!-- ============ YILLIK SEKME ============ -->
@@ -901,13 +945,14 @@
     <div class="section">
       <div class="section-head">
         <div class="yil-head">
+          <button class="yil-geri" id="yilGeri" type="button" aria-label="Kişisel sayfaya dön" title="Kişisel sayfaya dön">&larr;</button>
           <h2>Yıllık hedefler</h2>
           <span id="yilSecimAlani"></span>
         </div>
         <span class="empty-hint">Bir karta tıkla, zaman çizgisini gör</span>
       </div>
       <div id="yilBant"></div>
-      <div class="yil-sayaclar" id="yilSayaclar"></div>
+      <div class="yil-ozet" id="yilOzet"></div>
       <div style="font-size:12.5px; color:var(--text-muted); font-weight:600; margin-bottom:8px;">KONTROL AYLARI</div>
       <div class="kontrol-seridi" id="kontrolSeridi"></div>
     </div>
@@ -1114,24 +1159,45 @@
   }
 
   // ---------- SEKME GEÇİŞİ (veri gelmeden de çalışsın) ----------
+  // Üstte yalnız Kişisel | Teknik var. Yıllık, Kişisel'in alt sayfasıdır (#yillik):
+  // açıkken Kişisel sekmesi vurgulu kalır, ← butonu ve tarayıcı geri tuşu döndürür.
+  let aktifSekme = 'kisisel';
+  let yillikHazir = true; // veri gelince yillikKur günceller
+
+  function gorunumuGoster() {
+    const yillikMi = location.hash === '#yillik' && yillikHazir && aktifSekme === 'kisisel';
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === aktifSekme));
+    document.querySelectorAll('.panel-view').forEach(v => v.classList.remove('active'));
+    document.getElementById('view-' + (yillikMi ? 'yillik' : aktifSekme)).classList.add('active');
+  }
+  function yillikAc() {
+    if (location.hash !== '#yillik') location.hash = '#yillik'; // geri tuşu için geçmişe girer
+    gorunumuGoster(); // hashchange asenkron: görünümü hemen güncelle
+    window.scrollTo(0, 0);
+  }
+  function yillikKapat() {
+    if (location.hash === '#yillik') {
+      try { history.pushState(null, '', location.pathname + location.search); } catch (e) { location.hash = ''; }
+    }
+    gorunumuGoster();
+    window.scrollTo(0, 0);
+  }
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.panel-view').forEach(v => v.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById('view-' + btn.dataset.tab).classList.add('active');
-      try { history.replaceState(null, '', btn.dataset.tab === 'yillik' ? '#yillik' : location.pathname + location.search); } catch (e) {}
+      aktifSekme = btn.dataset.tab;
+      if (location.hash === '#yillik') {
+        try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+      }
+      gorunumuGoster();
     });
   });
-
   function sekmeAc(ad) {
     const b = document.querySelector(`.tab-btn[data-tab="${ad}"]`);
-    if (b && b.style.display !== 'none') b.click();
+    if (b) b.click();
   }
-  window.addEventListener('hashchange', () => {
-    if (location.hash === '#yillik') sekmeAc('yillik');
-  });
-  if (location.hash === '#yillik') sekmeAc('yillik');
+  window.addEventListener('hashchange', gorunumuGoster);
+  document.getElementById('yilGeri').addEventListener('click', yillikKapat);
+  gorunumuGoster();
 
   // ---------- ORTAK YARDIMCILAR (tarih, kaçış) ----------
   const AY_UZUN = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
@@ -1270,40 +1336,53 @@
   }
 
   function yillikKur(yh) {
-    const sekme = document.querySelector('.tab-btn[data-tab="yillik"]');
-    const serit = document.getElementById('yilSeritKart');
+    const kart = document.getElementById('yilSeritKart');
     if (!yh || !Array.isArray(yh.hedefler)) {
-      sekme.style.display = 'none'; serit.style.display = 'none';
-      if (document.getElementById('view-yillik').classList.contains('active')) sekmeAc('kisisel');
+      kart.style.display = 'none';
+      yillikHazir = false;
+      gorunumuGoster(); // #yillik ile açılmışsa Kişisel'e düşer
       return;
     }
-    sekme.style.display = '';
+    yillikHazir = true;
+    gorunumuGoster();
 
-    // --- Ana sayfa özet şeridi (her zaman güncel yıl) ---
+    // --- Kişisel sayfadaki bölüm (her zaman güncel yıl): hedef başına bir satır ---
     if (yh.hedefler.length) {
-      serit.style.display = '';
-      document.getElementById('yilSerit').innerHTML = yh.hedefler.map(h =>
-        `<button class="yil-cip ${YIL_DURUM_SINIFI[h.durum] || 'mute'}" type="button" title="${esc(h.baslik)} · ${esc(h.durum)}">
-           <span class="nokta"></span><span class="metin">${esc(h.baslik)}</span></button>`).join('');
-      document.getElementById('yilSerit').onclick = e => { if (e.target.closest('.yil-cip')) sekmeAc('yillik'); };
-      document.getElementById('yilTumu').onclick = () => sekmeAc('yillik');
+      kart.style.display = '';
+      document.getElementById('yilKisaYil').textContent = yh.yil;
+      document.getElementById('yilSatirlar').innerHTML = yh.hedefler.map((h, i) => {
+        const sayisal = h.hedef !== undefined && h.hedef !== null;
+        const oran = sayisal ? Math.max(0, Math.min(1, h.ilerleme != null ? h.ilerleme : (h.hedef ? (h.mevcut || 0) / h.hedef : 0))) : 0;
+        const alt = h.sonNot ? esc(h.sonNot.metin) : (h.not ? esc(h.not) : '');
+        return `<div class="yil-satir" data-i="${i}">
+          <div style="min-width:0;"><div class="ys-baslik" title="${esc(h.baslik)}">${esc(h.baslik)}</div>${alt ? `<div class="ys-alt">${alt}</div>` : ''}</div>
+          <div class="ys-ilerleme">${sayisal ? `<div class="bar-track"><div class="bar-fill" style="width:${(oran * 100).toFixed(1)}%"></div></div>
+            <div class="ys-deger">${ilerlemeYaz(h.mevcut || 0, h.hedef, h.birim)}</div>` : ''}</div>
+          <div class="ys-badge">${yillikBadge(h.durum)}</div>
+        </div>`;
+      }).join('');
+      document.getElementById('yilSatirlar').onclick = e => {
+        const r = e.target.closest('.yil-satir');
+        if (r) zamanCizgisiAc(yh.hedefler[+r.dataset.i]);
+      };
+      document.getElementById('yilTumu').onclick = yillikAc;
     } else {
-      serit.style.display = 'none';
+      kart.style.display = 'none';
     }
 
-    // --- Yıl seçici: yalnız birden fazla yılın verisi varsa ---
+    // --- Yıllık sayfa: yıl seçici HER ZAMAN açılır menü ---
     const yillar = {};
     yillar[yh.yil] = yh;
     Object.entries(yh.gecmisYillar || {}).forEach(([y, v]) => { yillar[y] = v; });
+    (yh.yillar || []).forEach(y => { if (!yillar[y]) yillar[y] = null; });
     const yilAnahtarlari = Object.keys(yillar).sort((a, b) => b - a);
-    const alan = document.getElementById('yilSecimAlani');
-    if (yilAnahtarlari.length > 1) {
-      alan.innerHTML = `<select class="yil-sec" id="yilSec">${yilAnahtarlari.map(y =>
+    document.getElementById('yilSecimAlani').innerHTML =
+      `<select class="yil-sec" id="yilSec" aria-label="Yıl">${yilAnahtarlari.map(y =>
         `<option value="${y}" ${+y === +yh.yil ? 'selected' : ''}>${y}</option>`).join('')}</select>`;
-      document.getElementById('yilSec').onchange = e => yilCiz(yillar[e.target.value], +e.target.value === +yh.yil);
-    } else {
-      alan.innerHTML = `<span class="yil-yil-etiket">${esc(yh.yil)}</span>`;
-    }
+    document.getElementById('yilSec').onchange = e => {
+      const v = yillar[e.target.value];
+      yilCiz(v || { ozet: {}, kontrol: { aylar: [], durum: [] }, hedefler: [], koc: [] }, +e.target.value === +yh.yil);
+    };
     yilCiz(yh, true);
   }
 
@@ -1314,15 +1393,19 @@
     // Yıl sonu bandı: yalnız güncel yılın Aralık ayında ve açık hedef varsa
     const acik = (ozet.bekliyor || 0) + (ozet.isleniyor || 0);
     document.getElementById('yilBant').innerHTML = (guncelYil && trNow.getMonth() === 11 && acik > 0)
-      ? `<div class="yil-bant"><span>Açık kalan ${acik} hedef var, yıl sonu değerlendirmesini yap.</span>
-           <a href="https://t.me/poke_please_bot" target="_blank" rel="noopener">Telegram'da aç &rarr;</a></div>` : '';
+      ? `<div class="yil-bant">
+           <span class="ikon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg></span>
+           <div class="metin"><b>Yıl sonu değerlendirmesi</b><span>Açık kalan ${acik} hedef var. 31 Aralık'ta Telegram'dan sorulur.</span></div>
+           <a href="https://t.me/poke_please_bot" target="_blank" rel="noopener">Telegram'da aç</a></div>` : '';
 
-    // Sayaçlar
-    const sayac = (anahtar, sinif, etiket) =>
-      `<div class="yil-sayac ${sinif}"><div class="num">${ozet[anahtar] || 0}</div><div class="label">${etiket}</div></div>`;
-    document.getElementById('yilSayaclar').innerHTML =
-      sayac('tamamlandi', 'ok', 'Tamamlandı') + sayac('isleniyor', 'info', 'İşleniyor') +
-      sayac('bekliyor', 'mute', 'Bekliyor') + sayac('yapilmadi', 'fail', 'Yapılmadı');
+    // Durum özeti: tek çubuk + açıklama
+    const DURUMLAR = [['tamamlandi', 'ok', 'Tamamlandı'], ['isleniyor', 'info', 'İşleniyor'], ['bekliyor', 'mute', 'Bekliyor'], ['yapilmadi', 'fail', 'Yapılmadı']];
+    const toplamHedef = DURUMLAR.reduce((t, d) => t + (ozet[d[0]] || 0), 0);
+    document.getElementById('yilOzet').innerHTML =
+      `<div class="yil-ozet-bar">${toplamHedef
+        ? DURUMLAR.filter(d => ozet[d[0]]).map(d => `<span class="seg ${d[1]}" style="flex:${ozet[d[0]]}" title="${d[2]}: ${ozet[d[0]]}"></span>`).join('')
+        : '<span class="seg bos"></span>'}</div>
+       <div class="yil-ozet-leg">${DURUMLAR.map(d => `<span class="${ozet[d[0]] ? '' : 'sifir'}"><i class="d ${d[1]}"></i><b>${ozet[d[0]] || 0}</b> ${d[2]}</span>`).join('')}</div>`;
 
     // Kontrol şeridi
     const k = y.kontrol || { aylar: [], durum: [] };
