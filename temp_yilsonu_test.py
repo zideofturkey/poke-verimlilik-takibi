@@ -1,18 +1,18 @@
-"""GEÇİCİ: 31 Aralık akışı simülasyonu. Mesajlar 'TEST' önekiyle gider; loga yalnızca sayaç."""
-import datetime
-from common import TR_TZ, set_deger, get_deger
+"""GEÇİCİ: değerlendirme kalitesi testi (sentetik durumlar; Telegram'a gönderilmez; sonuç özel Sheet'e yazılır)."""
+import datetime, copy
 import yillik as y
 
-sahte = datetime.datetime(2026, 12, 31, 10, 30, tzinfo=TR_TZ)
-y._simdi = lambda: sahte
-orijinal = y._send
-y._send = lambda text, buttons=None: orijinal("🧪 TEST (31 Aralık simülasyonu, gerçek değil)\n\n" + text, buttons)
-
-set_deger("yillik_yilsonu_asama", "")
-y._yilsonu_kontrol(sahte)
-print("asama1:", get_deger("yillik_yilsonu_asama"))
+gercek = y.hedefleri_oku
+def sahte(yil=None, canli=True):
+    h = copy.deepcopy(gercek(yil, canli))
+    if len(h) == 5:
+        h[0]["Durum"], h[0]["mevcut"] = "Tamamlandı", 2.0      # 2 Countries
+        h[2]["Durum"] = "Yapılmadı"                             # Fransızca
+        h[3]["Durum"], h[3]["mevcut"] = "Tamamlandı", 1.0      # enstrüman
+        h[1]["Durum"] = "İşleniyor"                             # portföy: karar verilmedi
+    return h
+y.hedefleri_oku = sahte
+y._send = lambda t, b=None: print(f"[test] gönderim atlandı ({len(t)} karakter)")
 metin, yorum = y.degerlendirme_metni(2026)
-print(f"degerlendirme OK uzunluk={len(metin)} slm_yorum_var={bool(yorum)}")
-y._degerlendirme_gonder(2026)
-set_deger("yillik_yilsonu_asama", "")
-print("temizlendi:", repr(get_deger("yillik_yilsonu_asama")))
+print(f"degerlendirme OK slm_yorum_var={bool(yorum)} uzunluk={len(metin)}")
+y.guvenli_append_row(y._koc_ws(), ["TEST-KALITE", y._zaman(), metin])
