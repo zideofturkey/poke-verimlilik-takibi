@@ -423,6 +423,10 @@ def callback_isle(veri):
         d = durum_ayarla(p[2], KOD[p[3]])
         send_message(_donustur_durum_mesaji(d, KOD[p[3]]) if d else "Hedefi bulamadım.")
         _yilsonu_devam_et()
+    elif islem == "t" and len(p) == 3 and p[2].isdigit():
+        n = tasi(int(p[2]))
+        send_message(f"📤 {n} hedef {int(p[2]) + 1} yılına “Bekliyor” olarak taşındı. Hedef değerlerini düzenlemek istersen bana yaz."
+                     if n else "Taşınacak hedef yok ya da daha önce taşındı.")
     elif islem == "k":
         _kontrol_tamam()
     else:
@@ -640,49 +644,91 @@ def _sayilar_tutarli(yorum, olgu_metni):
     return all(s in izinli for s in _SAYI_RE.findall(yorum))
 
 
+def _hedef_degerlendirme_satiri(d, notlar, yil):
+    """Kodla üretilen, olgulara birebir bağlı hedef değerlendirmesi (SLM yok)."""
+    sayisal = ""
+    t = None
+    if d["hedef"] is not None:
+        oran = round((d["mevcut"] or 0) / d["hedef"] * 100) if d["hedef"] else 0
+        sayisal = f" (hedefin %{oran}'i: {d['mevcut'] or 0:g}/{d['hedef']:g} {d.get('Birim', '')})".replace(" )", ")")
+        t = tempo(d, datetime.date(yil, 12, 31))
+    son_not = f' Son not: “{notlar[-1]["Metin"]}”' if notlar else " Hiç not düşülmemiş."
+    if d["Durum"] == "Tamamlandı":
+        return f"✅ {d['Başlık']}: tamamlandı{sayisal}." + (f" {len(notlar)} not kayıtlı." if notlar else "")
+    if d["Durum"] == "Yapılmadı":
+        tempo_notu = f" Yıl boyu tempo: {t['etiket']}." if t else ""
+        return f"❌ {d['Başlık']}: yapılamadı{sayisal}.{tempo_notu}{son_not}"
+    durum = "üzerinde çalışılıyordu" if d["Durum"] == "İşleniyor" else "hiç başlanmamış görünüyor"
+    return f"⏳ {d['Başlık']}: karar verilmedi ({durum}){sayisal}. Tamamlandı mı, yapılamadı mı?"
+
+
+_YASAK_OVGU = re.compile(r"harika|mükemmel|muhteşem|tebrik|çok iyi|oldukça iyi|iyi bir ilerleme|başarı", re.I)
+
+
 def degerlendirme_metni(yil):
     hedefler, sayac, olgu = olgular(yil)
+    olaylar = olaylari_oku()
     toplam = len(hedefler)
+    acik = sayac["Bekliyor"] + sayac["İşleniyor"]
     ozet = (f"🎆 {yil} yıl sonu değerlendirmesi\n\n"
-            f"Tamamlanan: {sayac['Tamamlandı']}/{toplam} · Yapılmayan: {sayac['Yapılmadı']}"
-            + (f" · Karar verilmeyen: {sayac['Bekliyor'] + sayac['İşleniyor']}" if sayac["Bekliyor"] + sayac["İşleniyor"] else ""))
-    ayrintilar = "\n".join(_ozet_satiri(d) for d in hedefler)
+            f"Tamamlanan: {sayac['Tamamlandı']}/{toplam} · Yapılamayan: {sayac['Yapılmadı']}"
+            + (f" · Karar verilmeyen: {acik}" if acik else ""))
+    satirlar = []
+    for d in hedefler:
+        notlar = [o for o in olaylar if o["HedefID"] == d["HedefID"] and o["Tür"] == "not"]
+        satirlar.append(_hedef_degerlendirme_satiri(d, notlar, yil))
+    ayrintilar = "\n".join(satirlar)
     yorum = ""
     try:
         prompt = (
-            "Sen kullanıcının (Ediz) dürüst, doğrudan ve destekleyici yıl sonu koçusun. Ona 'sen' diye hitap et. "
-            "Aşağıdaki OLGULARA dayanarak Türkçe, en fazla 6 cümlelik bir değerlendirme yaz.\n"
-            "KURALLAR:\n"
-            "1. SADECE olgularda yazanı kullan. Olgularda olmayan hiçbir sayı, tarih, olay veya nedeni uydurma.\n"
-            "2. SONUÇ'u neyse onu söyle: TAMAMLANDI ise kısaca takdir et; YAPILAMADI ise suçlama, nedenini merak et; "
-            "KARAR VERİLMEDİ ise bunu açıkça belirt.\n"
-            "3. Tempo etiketi 'Geride' ise bunu dürüstçe söyle; 'iyi ilerleme' deme.\n"
-            "4. Tamamlanmayan hedefler için, notlarda ipucu varsa ona dayanarak engeli temkinli sor; ipucu yoksa "
-            "'not düşülmemiş' de. Sonunda tamamlanmayanları gelecek yıla taşımak isteyip istemediğini sor.\n"
-            "5. Klişe motivasyon cümlesi, boş övgü ('harika', 'mükemmel', 'tebrikler'), emoji ve tavsiye listesi yok.\n\n"
-            f"OLGULAR ({yil}):\n{olgu}\n\nDEĞERLENDİRME:"
+            "Kullanıcıya (Ediz) 'sen' diye hitap eden dürüst bir yıl sonu koçusun. Aşağıdaki OLGULARA dayanarak "
+            "Türkçe, EN FAZLA 3 cümlelik genel bir gözlem yaz: örüntü ne (ör. hangi tür hedefler tamamlandı, "
+            "hangileri yapılamadı) ve gelecek yıl için tek bir somut soru.\n"
+            "KURALLAR: Yalnızca olgularda yazanı kullan; olmayan sayı/olay/neden uydurma. 'Geride' tempo varsa "
+            "bunu yumuşatma. Övgü sözcükleri (harika, mükemmel, tebrik, başarı), klişe motivasyon, emoji ve tavsiye listesi yok. "
+            "Hedef adlarını kendi cümlende çevirmeden aynen yaz.\n\n"
+            f"OLGULAR ({yil}):\n{olgu}\n\nGÖZLEM:"
         )
-        yorum = slm_sorgula(prompt, sicaklik=0.3, zaman_asimi=300, model=SLM_MODEL).strip()
-        gevsek_ovgu = sayac["Tamamlandı"] == 0 and re.search(r"harika|mükemmel|çok iyi|oldukça iyi|tebrik", yorum, re.I)
-        if gevsek_ovgu:
-            print("[yillik] SLM yorumu temelsiz övgü içeriyor: kullanılmıyor")
-        if not yorum or gevsek_ovgu or not _sayilar_tutarli(yorum, f"{olgu} {ozet} {ayrintilar} {yil} {yil + 1}"):
-            print("[yillik] SLM yorumu sayı tutarsızlığı/boş: kullanılmıyor")
+        yorum = slm_sorgula(prompt, sicaklik=0.2, zaman_asimi=300, model=SLM_MODEL).strip()
+        if not yorum or _YASAK_OVGU.search(yorum) or not _sayilar_tutarli(yorum, f"{olgu} {ozet} {ayrintilar} {yil} {yil + 1}"):
+            print("[yillik] SLM gözlemi filtreden geçmedi: kullanılmıyor")
             yorum = ""
     except Exception as e:  # noqa: BLE001
         print(f"[yillik] SLM yorumu üretilemedi: {type(e).__name__}")
     metin = ozet + "\n\n" + ayrintilar
     if yorum:
-        metin += "\n\n💬 Koç yorumu:\n" + yorum
+        metin += "\n\n💬 Genel gözlem:\n" + yorum
+    if sayac["Yapılmadı"] or acik:
+        metin += f"\n\nTamamlanamayanları {yil + 1}'e taşımak ister misin? (Karar verilmeyenleri önce işaretle.)"
     else:
-        metin += "\n\nYorum üretemedim; yukarıdaki tablo kayıtlı gerçeklerdir."
-    metin += f"\n\n{yil + 1} için hedef eklemek istersen bana yaz, birlikte kuralım."
+        metin += f"\n\n{yil + 1} için hedef eklemek istersen bana yaz, birlikte kuralım."
     return metin, yorum
+
+
+def tasi(yil):
+    """Yapılmadı hedefleri yil+1'e Bekliyor olarak kopyalar (bir kez)."""
+    if get_deger(f"yillik_tasindi_{yil}") == "1":
+        return 0
+    ws = _hedef_ws()
+    simdi = _zaman()
+    kaynak = [d for d in hedefleri_oku(yil, canli=False) if d["Durum"] == "Yapılmadı"]
+    sira = len(hedefleri_oku(yil + 1, canli=False))
+    for d in kaynak:
+        sira += 1
+        guvenli_append_row(ws, [
+            f"{yil + 1}-{sira:02d}", yil + 1, sira, d["Başlık"], d["Not"], "Bekliyor",
+            "" if d["hedef"] is None else d["hedef"], d.get("Birim", ""),
+            "" if d["baslangic"] is None else d["baslangic"], "" if d["hedef"] is None else 0,
+            d["Kaynak"], d.get("Kaynak Ayarı", ""), d["Tempo Modu"], simdi, simdi, ""])
+    set_deger(f"yillik_tasindi_{yil}", "1")
+    return len(kaynak)
 
 
 def _degerlendirme_gonder(yil, zorunlu=False):
     metin, yorum = degerlendirme_metni(yil)
-    send_message(metin)
+    butonlar = [[{"text": f"📤 Yapılamayanları {yil + 1}'e taşı", "callback_data": f"yh_t_{yil}"}]] \
+        if any(d["Durum"] == "Yapılmadı" for d in hedefleri_oku(yil, canli=False)) else None
+    send_message(metin, butonlar)
     try:
         guvenli_append_row(_koc_ws(), [f"{yil}-YS", _zaman(), metin])
     except Exception as e:  # noqa: BLE001
