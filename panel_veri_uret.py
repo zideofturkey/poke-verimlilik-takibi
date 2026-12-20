@@ -167,7 +167,7 @@ def gunluk_verileri_topla():
         ]
         tamamlanan = sum(1 for x in rutin_listesi if x["durum"] in ("Yapıldı", "Telafi"))
         heatmap.append({
-            "tarih": d.strftime("%d %B %Y"),
+            "tarih": _tr_tarih(d, True),
             "tarih_iso": d_str,
             "level": tamamlanan if d_str in gunluk else 0,
             "rutinler": rutin_listesi,
@@ -187,6 +187,15 @@ def _hafta_baslangiclari_uret(kac_hafta):
         (bu_hafta_pazartesi - datetime.timedelta(weeks=i)).strftime("%Y-%m-%d")
         for i in range(kac_hafta - 1, -1, -1)
     ]
+
+
+TR_AYLAR_UZUN = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
+
+
+def _tr_tarih(d, yil=False):
+    """date -> '19 Aralık' / '19 Aralık 2026'. strftime('%B') sunucu dilinde
+    (İngilizce) ay adı verdiği için panelde 'October' görünüyordu."""
+    return f"{d.day} {TR_AYLAR_UZUN[d.month - 1]}" + (f" {d.year}" if yil else "")
 
 
 def _hafta_etiketi(hafta_baslangic_str_deger):
@@ -392,7 +401,7 @@ def gunluk_gorev_gecmisi(kac_gun=30):
     for tarih in sorted(gruplu.keys(), reverse=True)[:kac_gun]:
         d = datetime.datetime.strptime(tarih, "%Y-%m-%d")
         sonuc.append({
-            "tarih": d.strftime("%d %B"),
+            "tarih": _tr_tarih(d),
             "gunAdi": ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"][d.weekday()],
             "gorevler": gruplu[tarih],
         })

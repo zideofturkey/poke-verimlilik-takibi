@@ -321,6 +321,98 @@
   .pager-btn:not(:disabled):not(.active):hover {
     background: var(--bg);
   }
+  .pager-nokta { color: var(--text-muted); font-size: 12.5px; padding: 0 4px; }
+
+  .badge.info { background: #E3F0F8; color: #2F7FA8; }
+  .badge.mute { background: #EAF0F3; color: #6B8396; }
+
+  /* ---------- YILLIK HEDEFLER ---------- */
+  .yil-head { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .yil-sec {
+    border: 1px solid var(--border); background: var(--bg); color: var(--text-primary);
+    font-family: 'Inter', sans-serif; font-weight: 600; font-size: 13px;
+    padding: 5px 10px; border-radius: 999px; cursor: pointer;
+  }
+  .yil-yil-etiket { font-family:'Poppins',sans-serif; font-weight:700; font-size:13px; color:var(--navy); background:var(--bg); border:1px solid var(--border); padding:4px 12px; border-radius:999px; }
+
+  .yil-sayaclar { display:grid; grid-template-columns: repeat(4, 1fr); gap:12px; margin-bottom:20px; }
+  .yil-sayac { background: var(--bg); border-radius: 12px; padding: 12px 14px; border-top: 3px solid var(--border); }
+  .yil-sayac .num { font-family:'Poppins',sans-serif; font-weight:700; font-size:22px; color:var(--text-primary); }
+  .yil-sayac .label { font-size:12px; color:var(--text-muted); font-weight:600; margin-top:2px; }
+  .yil-sayac.ok { border-top-color: var(--ok); }
+  .yil-sayac.info { border-top-color: #59B0D3; }
+  .yil-sayac.mute { border-top-color: #A9BAC6; }
+  .yil-sayac.fail { border-top-color: var(--fail); }
+
+  .kontrol-seridi { display:flex; align-items:flex-start; justify-content:space-between; gap:6px; position:relative; padding:4px 6px 0; }
+  .kontrol-seridi::before { content:""; position:absolute; left:28px; right:28px; top:17px; height:2px; background:var(--border); }
+  .kontrol-adim { position:relative; display:flex; flex-direction:column; align-items:center; gap:6px; background:none; border:none; cursor:pointer; padding:0; font-family:'Inter',sans-serif; }
+  .kontrol-nokta { width:26px; height:26px; border-radius:50%; background:var(--white); border:2px solid #C5D4DB; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; color:var(--white); position:relative; z-index:1; }
+  .kontrol-adim.yapildi .kontrol-nokta { background:var(--ok); border-color:var(--ok); }
+  .kontrol-adim.yapilmadi .kontrol-nokta { border-color:var(--fail); }
+  .kontrol-adim.simdi .kontrol-nokta { box-shadow: 0 0 0 4px rgba(89,176,211,0.28); border-color: var(--navy); }
+  .kontrol-adim.simdi.yapildi .kontrol-nokta { border-color: var(--ok); }
+  .kontrol-ay { font-size:11.5px; font-weight:600; color:var(--text-muted); }
+  .kontrol-adim.simdi .kontrol-ay { color: var(--navy); }
+
+  .yil-grid { display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:14px; }
+  .hedef-kart { border:1px solid var(--border); border-radius:12px; padding:16px; cursor:pointer; background:var(--white); transition: box-shadow .15s ease, transform .15s ease; min-width:0; }
+  .hedef-kart:hover { box-shadow: 0 8px 22px rgba(27,58,92,0.09); transform: translateY(-1px); }
+  .hk-ust { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+  .hk-baslik { font-family:'Poppins',sans-serif; font-weight:600; font-size:14.5px; color:var(--text-primary); line-height:1.35; min-width:0; overflow-wrap:anywhere; }
+  .hk-ust .badge { flex-shrink:0; }
+  .hk-not { font-size:12.5px; color:var(--text-secondary); margin-top:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .hk-ilerleme { margin-top:12px; }
+  .hk-bar { position:relative; }
+  .hk-bar .bar-track { overflow:visible; }
+  .hk-bar .bar-fill { min-width:0; }
+  .hk-isaret { position:absolute; top:-4px; width:2px; height:16px; background:var(--navy-deep); border-radius:2px; opacity:.7; transform:translateX(-1px); }
+  .hk-meta { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:7px; font-size:12px; color:var(--text-secondary); font-weight:600; flex-wrap:wrap; }
+  .tempo-etiket { font-size:11px; font-weight:600; padding:2px 8px; border-radius:999px; white-space:nowrap; }
+  .tempo-etiket.onde { background:var(--ok-bg); color:var(--ok); }
+  .tempo-etiket.uyumlu { background:#E3F0F8; color:#2F7FA8; }
+  .tempo-etiket.geride { background:var(--warn-bg); color:var(--warn); }
+  .hk-son { margin-top:10px; font-size:12px; color:var(--text-muted); display:flex; justify-content:space-between; gap:10px; align-items:center; }
+  .hk-son span.metin { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
+  .hk-zc { color:var(--navy); font-weight:600; white-space:nowrap; flex-shrink:0; }
+
+  .zc-ozet { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:14px; font-size:12.5px; color:var(--text-secondary); font-weight:600; }
+  .zc-liste { position:relative; padding-left:18px; }
+  .zc-liste::before { content:""; position:absolute; left:5px; top:6px; bottom:6px; width:2px; background:var(--border); }
+  .zc-olay { position:relative; padding:0 0 14px; }
+  .zc-olay::before { content:""; position:absolute; left:-18px; top:5px; width:10px; height:10px; border-radius:50%; background:var(--white); border:2px solid var(--blue-mid); }
+  .zc-olay.t-durum::before { border-color: var(--navy); }
+  .zc-olay.t-kontrol::before { border-color: var(--ok); }
+  .zc-olay.t-deger::before { border-color: var(--teal); }
+  .zc-ust { font-size:11.5px; color:var(--text-muted); font-weight:600; display:flex; gap:8px; align-items:center; }
+  .zc-tur { text-transform:uppercase; letter-spacing:.04em; font-size:10.5px; color:var(--text-secondary); }
+  .zc-metin { font-size:13.5px; color:var(--text-primary); margin-top:2px; white-space:pre-line; overflow-wrap:anywhere; }
+  .zc-an { display:inline-block; margin-top:5px; font-size:11px; color:var(--text-muted); background:#EEF4F6; border-radius:999px; padding:2px 9px; }
+
+  .yil-bant { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; background:var(--warn-bg); color:#8A4A22; border-radius:12px; padding:12px 16px; margin-bottom:20px; font-size:13.5px; font-weight:600; }
+  .yil-bant a { color:var(--navy-deep); font-weight:700; text-decoration:none; white-space:nowrap; }
+
+  .koc-son { font-size:13.5px; line-height:1.65; color:var(--text-primary); white-space:pre-line; overflow-wrap:anywhere; }
+  .koc-etiket { font-size:11.5px; color:var(--text-muted); font-weight:600; margin-bottom:6px; }
+  .koc-eski { margin-top:14px; font-size:12.5px; color:var(--text-secondary); }
+  .koc-eski summary { cursor:pointer; font-weight:600; color:var(--navy); }
+  .koc-eski .koc-son { font-size:12.5px; margin-top:10px; padding-top:10px; border-top:1px solid var(--border); }
+
+  .yil-serit { display:flex; flex-wrap:wrap; gap:8px; }
+  .yil-cip { display:inline-flex; align-items:center; gap:8px; border:1px solid var(--border); background:var(--bg); border-radius:999px; padding:6px 12px; font-family:'Inter',sans-serif; font-size:12.5px; font-weight:600; color:var(--text-primary); cursor:pointer; max-width:100%; }
+  .yil-cip:hover { background:#EAF4F6; }
+  .yil-cip .metin { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:200px; }
+  .yil-cip .nokta { width:8px; height:8px; border-radius:50%; flex-shrink:0; background:#A9BAC6; }
+  .yil-cip.ok .nokta { background:var(--ok); }
+  .yil-cip.info .nokta { background:#59B0D3; }
+  .yil-cip.fail .nokta { background:var(--fail); }
+  .yil-tumu { border:none; background:none; color:var(--navy); font-family:'Inter',sans-serif; font-weight:700; font-size:13px; cursor:pointer; padding:0; }
+
+  @media (max-width: 640px) {
+    .yil-grid { grid-template-columns: 1fr; }
+    .yil-sayaclar { grid-template-columns: repeat(2, 1fr); }
+    .yil-cip .metin { max-width: 140px; }
+  }
 
   .section-divider {
     height: 1px;
@@ -730,6 +822,7 @@
     </div>
     <div class="tabs">
       <button class="tab-btn active" data-tab="kisisel">Kişisel</button>
+      <button class="tab-btn" data-tab="yillik">Yıllık</button>
       <button class="tab-btn" data-tab="teknik">Teknik</button>
     </div>
   </div>
@@ -771,38 +864,58 @@
       <div id="routineList"></div>
     </div>
 
-    <div class="section">
+    <div class="section" id="yilSeritKart" style="display:none;">
       <div class="section-head">
-        <h2>Günlük hedef geçmişi</h2>
-        <span class="empty-hint">Bir güne tıkla, o günkü görevleri gör</span>
+        <h2>Yıllık hedefler</h2>
+        <button class="yil-tumu" id="yilTumu" type="button">Tümü &rarr;</button>
       </div>
-      <div class="table-scroll">
-      <table class="log-table">
-        <thead>
-          <tr><th>Gün</th><th>Özet</th><th></th></tr>
-        </thead>
-        <tbody id="gunlukTablo"></tbody>
-      </table>
-      </div>
-      <div class="pager" id="gunlukPager"></div>
+      <div class="yil-serit" id="yilSerit"></div>
     </div>
 
     <div class="section">
       <div class="section-head">
-        <h2>Haftalık hedef geçmişi</h2>
-        <span class="empty-hint">Bir haftaya tıkla, o haftaki hedefleri gör</span>
+        <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+          <h2>Hedef geçmişi</h2>
+          <div class="rutin-toggle" id="hedefToggle">
+            <button class="rutin-toggle-btn active" data-mod="gunluk">Günlük</button>
+            <button class="rutin-toggle-btn" data-mod="haftalik">Haftalık</button>
+          </div>
+        </div>
+        <span class="empty-hint" id="hedefHint">Bir güne tıkla, o günkü görevleri gör</span>
       </div>
       <div class="table-scroll">
       <table class="log-table">
         <thead>
-          <tr><th>Hafta</th><th>Özet</th><th></th></tr>
+          <tr><th id="hedefKolon">Gün</th><th>Özet</th><th></th></tr>
         </thead>
-        <tbody id="hedefTablo"></tbody>
+        <tbody id="hedefGecmisTablo"></tbody>
       </table>
       </div>
-      <div class="pager" id="hedefPager"></div>
+      <div class="pager" id="hedefGecmisPager"></div>
     </div>
 
+  </div>
+
+  <!-- ============ YILLIK SEKME ============ -->
+  <div class="panel-view" id="view-yillik">
+    <div class="section">
+      <div class="section-head">
+        <div class="yil-head">
+          <h2>Yıllık hedefler</h2>
+          <span id="yilSecimAlani"></span>
+        </div>
+        <span class="empty-hint">Bir karta tıkla, zaman çizgisini gör</span>
+      </div>
+      <div id="yilBant"></div>
+      <div class="yil-sayaclar" id="yilSayaclar"></div>
+      <div style="font-size:12.5px; color:var(--text-muted); font-weight:600; margin-bottom:8px;">KONTROL AYLARI</div>
+      <div class="kontrol-seridi" id="kontrolSeridi"></div>
+    </div>
+    <div id="yilKartlar"></div>
+    <div class="section">
+      <div class="section-head"><h2>Koç değerlendirmesi</h2></div>
+      <div id="yilKoc"></div>
+    </div>
   </div>
 
   <!-- ============ TEKNİK SEKME ============ -->
@@ -1007,8 +1120,43 @@
       document.querySelectorAll('.panel-view').forEach(v => v.classList.remove('active'));
       btn.classList.add('active');
       document.getElementById('view-' + btn.dataset.tab).classList.add('active');
+      try { history.replaceState(null, '', btn.dataset.tab === 'yillik' ? '#yillik' : location.pathname + location.search); } catch (e) {}
     });
   });
+
+  function sekmeAc(ad) {
+    const b = document.querySelector(`.tab-btn[data-tab="${ad}"]`);
+    if (b && b.style.display !== 'none') b.click();
+  }
+  window.addEventListener('hashchange', () => {
+    if (location.hash === '#yillik') sekmeAc('yillik');
+  });
+  if (location.hash === '#yillik') sekmeAc('yillik');
+
+  // ---------- ORTAK YARDIMCILAR (tarih, kaçış) ----------
+  const AY_UZUN = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+  const AY_KISA = ['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
+  const AY_EN_TR = { January:'Ocak', February:'Şubat', March:'Mart', April:'Nisan', May:'Mayıs', June:'Haziran',
+                     July:'Temmuz', August:'Ağustos', September:'Eylül', October:'Ekim', November:'Kasım', December:'Aralık' };
+  // "08 October" / "19 December 2026" -> "8 Ekim" / "19 Aralık 2026" (zaten Türkçe ise dokunmaz)
+  function trTarih(s) {
+    if (s == null) return s;
+    return String(s).replace(/^0(\d)\b/, '$1')
+      .replace(/January|February|March|April|May|June|July|August|September|October|November|December/g, m => AY_EN_TR[m]);
+  }
+  // "2026-12-14" -> "14–20 Aralık"; ay/yıl sınırını aşarsa "29 Ara – 4 Oca 2027"
+  function haftaTr(iso) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+    if (!m) return iso;
+    const b = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    const e = new Date(b.getTime() + 6 * 86400000);
+    if (b.getUTCMonth() === e.getUTCMonth()) return `${b.getUTCDate()}–${e.getUTCDate()} ${AY_UZUN[e.getUTCMonth()]}`;
+    const yilEk = b.getUTCFullYear() !== e.getUTCFullYear() ? ` ${e.getUTCFullYear()}` : '';
+    return `${b.getUTCDate()} ${AY_KISA[b.getUTCMonth()]} – ${e.getUTCDate()} ${AY_KISA[e.getUTCMonth()]}${yilEk}`;
+  }
+  function esc(t) {
+    return String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+  }
 
   // ---------- VERİ ZAMANI + "VERİLERİ ÇEK" BUTONU ----------
   const YENILE_URL = 'https://poke-telegram-webhook.ediz-kacmaz19.workers.dev/panel-yenile';
@@ -1091,6 +1239,172 @@
       }
     } catch (e) {}
   })();
+
+  // ---------- YILLIK HEDEFLER (veri sözleşmesi: yillikHedefler) ----------
+  const YIL_DURUM_SINIFI = { 'Tamamlandı': 'ok', 'İşleniyor': 'info', 'Bekliyor': 'mute', 'Yapılmadı': 'fail' };
+  const KONTROL_AY_NO = { 'Ocak':1,'Şubat':2,'Mart':3,'Nisan':4,'Mayıs':5,'Haziran':6,'Temmuz':7,'Ağustos':8,'Eylül':9,'Ekim':10,'Kasım':11,'Aralık':12 };
+
+  function yillikBadge(durum) {
+    return `<span class="badge ${YIL_DURUM_SINIFI[durum] || 'mute'}">${esc(durum)}</span>`;
+  }
+  function sayiYaz(v) {
+    return Number(v).toLocaleString('tr-TR', { maximumFractionDigits: 1 });
+  }
+  function degerYaz(v, birim) {
+    if (v == null) return '';
+    const b = birim || '';
+    return b === '%' ? `${sayiYaz(v)}%` : `${sayiYaz(v)}${b ? ' ' + esc(b) : ''}`;
+  }
+  // "118% / 233%" · "1 / 2 ülke" (birim yalnız bir kez)
+  function ilerlemeYaz(mevcut, hedef, birim) {
+    if (birim === '%') return `${sayiYaz(mevcut)}% / ${sayiYaz(hedef)}%`;
+    return `${sayiYaz(mevcut)} / ${sayiYaz(hedef)}${birim ? ' ' + esc(birim) : ''}`;
+  }
+  function trSimdi() {
+    // İstanbul saatine göre şu an (tarayıcı saat diliminden bağımsız)
+    return new Date(Date.now() + (new Date().getTimezoneOffset() + 180) * 60000);
+  }
+  function olayZamani(z) {
+    const d = new Date(z);
+    return isNaN(d) ? esc(z) : zamanGoster(z);
+  }
+
+  function yillikKur(yh) {
+    const sekme = document.querySelector('.tab-btn[data-tab="yillik"]');
+    const serit = document.getElementById('yilSeritKart');
+    if (!yh || !Array.isArray(yh.hedefler)) {
+      sekme.style.display = 'none'; serit.style.display = 'none';
+      if (document.getElementById('view-yillik').classList.contains('active')) sekmeAc('kisisel');
+      return;
+    }
+    sekme.style.display = '';
+
+    // --- Ana sayfa özet şeridi (her zaman güncel yıl) ---
+    if (yh.hedefler.length) {
+      serit.style.display = '';
+      document.getElementById('yilSerit').innerHTML = yh.hedefler.map(h =>
+        `<button class="yil-cip ${YIL_DURUM_SINIFI[h.durum] || 'mute'}" type="button" title="${esc(h.baslik)} · ${esc(h.durum)}">
+           <span class="nokta"></span><span class="metin">${esc(h.baslik)}</span></button>`).join('');
+      document.getElementById('yilSerit').onclick = e => { if (e.target.closest('.yil-cip')) sekmeAc('yillik'); };
+      document.getElementById('yilTumu').onclick = () => sekmeAc('yillik');
+    } else {
+      serit.style.display = 'none';
+    }
+
+    // --- Yıl seçici: yalnız birden fazla yılın verisi varsa ---
+    const yillar = {};
+    yillar[yh.yil] = yh;
+    Object.entries(yh.gecmisYillar || {}).forEach(([y, v]) => { yillar[y] = v; });
+    const yilAnahtarlari = Object.keys(yillar).sort((a, b) => b - a);
+    const alan = document.getElementById('yilSecimAlani');
+    if (yilAnahtarlari.length > 1) {
+      alan.innerHTML = `<select class="yil-sec" id="yilSec">${yilAnahtarlari.map(y =>
+        `<option value="${y}" ${+y === +yh.yil ? 'selected' : ''}>${y}</option>`).join('')}</select>`;
+      document.getElementById('yilSec').onchange = e => yilCiz(yillar[e.target.value], +e.target.value === +yh.yil);
+    } else {
+      alan.innerHTML = `<span class="yil-yil-etiket">${esc(yh.yil)}</span>`;
+    }
+    yilCiz(yh, true);
+  }
+
+  function yilCiz(y, guncelYil) {
+    const trNow = trSimdi();
+    const ozet = y.ozet || {};
+
+    // Yıl sonu bandı: yalnız güncel yılın Aralık ayında ve açık hedef varsa
+    const acik = (ozet.bekliyor || 0) + (ozet.isleniyor || 0);
+    document.getElementById('yilBant').innerHTML = (guncelYil && trNow.getMonth() === 11 && acik > 0)
+      ? `<div class="yil-bant"><span>Açık kalan ${acik} hedef var, yıl sonu değerlendirmesini yap.</span>
+           <a href="https://t.me/poke_please_bot" target="_blank" rel="noopener">Telegram'da aç &rarr;</a></div>` : '';
+
+    // Sayaçlar
+    const sayac = (anahtar, sinif, etiket) =>
+      `<div class="yil-sayac ${sinif}"><div class="num">${ozet[anahtar] || 0}</div><div class="label">${etiket}</div></div>`;
+    document.getElementById('yilSayaclar').innerHTML =
+      sayac('tamamlandi', 'ok', 'Tamamlandı') + sayac('isleniyor', 'info', 'İşleniyor') +
+      sayac('bekliyor', 'mute', 'Bekliyor') + sayac('yapilmadi', 'fail', 'Yapılmadı');
+
+    // Kontrol şeridi
+    const k = y.kontrol || { aylar: [], durum: [] };
+    document.getElementById('kontrolSeridi').innerHTML = k.aylar.map((ay, i) => {
+      const d = k.durum[i] || 'bekliyor';
+      const simdi = guncelYil && KONTROL_AY_NO[ay] === trNow.getMonth() + 1;
+      return `<button class="kontrol-adim ${d} ${simdi ? 'simdi' : ''}" type="button" data-i="${i}">
+        <span class="kontrol-nokta">${d === 'yapildi' ? '✓' : ''}</span><span class="kontrol-ay">${esc(ay.slice(0, 3))}</span></button>`;
+    }).join('');
+    document.getElementById('kontrolSeridi').onclick = e => {
+      const b = e.target.closest('.kontrol-adim');
+      if (!b) return;
+      const i = +b.dataset.i, d = k.durum[i];
+      const metin = d === 'yapildi' ? 'Bu dönemin kontrolü yapıldı.'
+        : d === 'yapilmadi' ? 'Bu dönemde kontrol yapılmadı.'
+        : 'Bu kontrol henüz gelmedi (ay başında Telegram\'dan sorulur).';
+      modalAc(`${k.aylar[i]} kontrolü`, `<p style="font-size:13.5px; line-height:1.6; color:var(--text-secondary); margin:0;">${metin}</p>`);
+    };
+
+    // Hedef kartları
+    const hedefler = y.hedefler || [];
+    document.getElementById('yilKartlar').innerHTML = hedefler.length ? `<div class="section"><div class="yil-grid">${hedefler.map((h, i) => {
+      const sayisal = h.hedef !== undefined && h.hedef !== null;
+      let ilerleme = '';
+      if (sayisal) {
+        const oran = Math.max(0, Math.min(1, h.ilerleme != null ? h.ilerleme : (h.hedef ? (h.mevcut || 0) / h.hedef : 0)));
+        const isaret = (h.tempo && h.hedef) ? Math.max(0, Math.min(1, h.tempo.beklenen / h.hedef)) * 100 : null;
+        const tempoEtiket = h.tempo ? `<span class="tempo-etiket ${h.tempo.etiket === 'Önde' ? 'onde' : h.tempo.etiket === 'Geride' ? 'geride' : 'uyumlu'}"
+            title="Beklenen: ${esc(degerYaz(h.tempo.beklenen, h.birim))}">${esc(h.tempo.etiket)}</span>` : '';
+        ilerleme = `<div class="hk-ilerleme">
+          <div class="hk-bar"><div class="bar-track"><div class="bar-fill" style="width:${(oran * 100).toFixed(1)}%"></div></div>
+            ${isaret != null ? `<span class="hk-isaret" style="left:${isaret.toFixed(1)}%"></span>` : ''}</div>
+          <div class="hk-meta"><span>${ilerlemeYaz(h.mevcut || 0, h.hedef, h.birim)} · %${Math.round(oran * 100)}</span>${tempoEtiket}</div>
+        </div>`;
+      }
+      const son = h.sonNot
+        ? `<span class="metin">${olayZamani(h.sonNot.zaman)} · ${esc(h.sonNot.metin)}</span>`
+        : '<span class="metin">Henüz not yok</span>';
+      return `<div class="hedef-kart" data-i="${i}">
+        <div class="hk-ust"><div class="hk-baslik">${esc(h.baslik)}</div>${yillikBadge(h.durum)}</div>
+        ${h.not ? `<div class="hk-not">${esc(h.not)}</div>` : ''}
+        ${ilerleme}
+        <div class="hk-son">${son}<span class="hk-zc">Zaman çizgisi &rsaquo;</span></div>
+      </div>`;
+    }).join('')}</div></div>` : '<div class="section"><p style="color:var(--text-muted); margin:0;">Bu yıl için hedef yok.</p></div>';
+
+    document.getElementById('yilKartlar').onclick = e => {
+      const kart = e.target.closest('.hedef-kart');
+      if (kart) zamanCizgisiAc(hedefler[+kart.dataset.i]);
+    };
+
+    // Koç değerlendirmesi
+    const koc = (y.koc || []).slice().reverse();
+    document.getElementById('yilKoc').innerHTML = koc.length
+      ? `<div class="koc-etiket">${esc(koc[0].donem)} · ${olayZamani(koc[0].zaman)}</div>
+         <div class="koc-son">${esc(koc[0].metin)}</div>
+         ${koc.length > 1 ? `<details class="koc-eski"><summary>Önceki değerlendirmeler</summary>${koc.slice(1).map(c =>
+           `<div class="koc-son"><div class="koc-etiket">${esc(c.donem)} · ${olayZamani(c.zaman)}</div>${esc(c.metin)}</div>`).join('')}</details>` : ''}`
+      : '<p style="color:var(--text-muted); margin:0; font-size:13.5px;">Henüz değerlendirme yok. Çeyreklik değerlendirmeler Ocak, Nisan, Temmuz ve Ekim aylarında üretilir.</p>';
+  }
+
+  function zamanCizgisiAc(h) {
+    if (!h) return;
+    const sayisal = h.hedef !== undefined && h.hedef !== null;
+    const ozet = `<div class="zc-ozet">${yillikBadge(h.durum)}
+      ${sayisal ? `<span>${ilerlemeYaz(h.mevcut || 0, h.hedef, h.birim)}</span>` : ''}
+      ${h.tempo ? `<span>· ${esc(h.tempo.etiket)}</span>` : ''}</div>`;
+    const TUR = { not: 'Not', durum: 'Durum', kontrol: 'Kontrol', deger: 'Değer' };
+    const olaylar = (h.olaylar || []).slice().reverse();
+    const liste = olaylar.length ? `<div class="zc-liste">${olaylar.map(o => {
+      const an = [];
+      if (o.durumAni) an.push(esc(o.durumAni));
+      if (o.kaynakDegeriAni != null) an.push(degerYaz(o.kaynakDegeriAni, h.birim));
+      if (o.tempoAni) an.push(esc(o.tempoAni));
+      return `<div class="zc-olay t-${esc(o.tur)}">
+        <div class="zc-ust"><span>${olayZamani(o.zaman)}</span><span class="zc-tur">${esc(TUR[o.tur] || o.tur)}</span></div>
+        <div class="zc-metin">${esc(o.metin)}</div>
+        ${an.length ? `<span class="zc-an">O gün: ${an.join(' · ')}</span>` : ''}
+      </div>`;
+    }).join('')}</div>` : '<p style="color:var(--text-muted); margin:0; font-size:13.5px;">Henüz kayıtlı olay yok.</p>';
+    modalAc(h.baslik, ozet + liste);
+  }
 
   async function veriyiYukleVeCiz() {
     let veri;
@@ -1215,7 +1529,7 @@
         }
 
         div.addEventListener('mouseenter', () => {
-          document.getElementById('ttDate').textContent = birim.tarih;
+          document.getElementById('ttDate').textContent = trTarih(birim.tarih);
           document.getElementById('ttSub').textContent = `Tamamlanan rutinler: ${birim.level}/${kutuMaks}`;
           tooltip.classList.add('visible');
         });
@@ -1229,7 +1543,7 @@
           const gövde = birim.rutinler.map(r => `
             <div class="modal-item"><span>${r.isim}</span>${durumBadge(r.durum)}</div>
           `).join('');
-          modalAc(birim.tarih, gövde || `<p style="color:var(--text-muted);">Bu ${birimAdi} için kayıt yok.</p>`);
+          modalAc(trTarih(birim.tarih), gövde || `<p style="color:var(--text-muted);">Bu ${birimAdi} için kayıt yok.</p>`);
         });
 
         hmEl.appendChild(div);
@@ -1247,113 +1561,123 @@
 
     renderRutinGorunumu('gunluk');
 
-    document.querySelectorAll('.rutin-toggle-btn').forEach(btn => {
+    document.querySelectorAll('#rutinToggle .rutin-toggle-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         if (btn.classList.contains('active')) return;
-        document.querySelectorAll('.rutin-toggle-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('#rutinToggle .rutin-toggle-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         renderRutinGorunumu(btn.dataset.mod);
       });
     });
 
-    // ---------- ORTAK SAYFALAMA YARDIMCISI ----------
-    // tbodyId: tablo gövdesi id'si, pagerId: sayfa butonları konteynırı id'si
-    // liste: tüm kayıtlar (orijinal indeksleriyle), sayfaBasi: sayfa başına kayıt
-    // satirYap(öğe, orijinalIdx): bir <tr> string'i döndürür
-    // sonrasi: render bittikten sonra çalışacak fonksiyon (ör. click handler bağlama)
-    function sayfalamaKur(tbodyId, pagerId, liste, sayfaBasi, satirYap, bosMesaj, sonrasi) {
+    // ---------- SAYFALAMA (ortak bileşen) ----------
+    // Çok sayfa olunca: ‹ 1 … 4 5 6 … 12 ›
+    function sayfaNumaralari(toplam, simdi) {
+      if (toplam <= 7) return Array.from({ length: toplam }, (_, i) => i + 1);
+      const set = new Set([1, toplam, simdi - 1, simdi, simdi + 1]);
+      const liste = [...set].filter(n => n >= 1 && n <= toplam).sort((x, y) => x - y);
+      const sonuc = [];
+      liste.forEach((n, i) => { if (i && n - liste[i - 1] > 1) sonuc.push('…'); sonuc.push(n); });
+      return sonuc;
+    }
+
+    function sayfaliTablo(tbodyId, pagerId, sayfaBasi) {
       const tbody = document.getElementById(tbodyId);
       const pager = document.getElementById(pagerId);
-      const toplamSayfa = Math.max(1, Math.ceil(liste.length / sayfaBasi));
-      let sayfa = 1;
+      let liste = [], satirYap = null, bosMesaj = '', sayfa = 1;
 
-      function sayfayiCiz() {
-        if (!liste.length) {
-          tbody.innerHTML = bosMesaj;
-          pager.innerHTML = '';
-          return;
-        }
+      function ciz() {
+        const toplamSayfa = Math.max(1, Math.ceil(liste.length / sayfaBasi));
+        sayfa = Math.min(Math.max(1, sayfa), toplamSayfa);
+        if (!liste.length) { tbody.innerHTML = bosMesaj; pager.innerHTML = ''; return; }
         const basla = (sayfa - 1) * sayfaBasi;
-        const dilim = liste.slice(basla, basla + sayfaBasi);
-        tbody.innerHTML = dilim.map((öğe, i) => satirYap(öğe, basla + i)).join('');
-        if (sonrasi) sonrasi();
-
-        if (toplamSayfa <= 1) {
-          pager.innerHTML = '';
-          return;
-        }
+        tbody.innerHTML = liste.slice(basla, basla + sayfaBasi).map((o, i) => satirYap(o, basla + i)).join('');
+        if (toplamSayfa <= 1) { pager.innerHTML = ''; return; }
         let html = `<button class="pager-btn" data-git="prev" ${sayfa === 1 ? 'disabled' : ''}>&lsaquo;</button>`;
-        for (let s = 1; s <= toplamSayfa; s++) {
-          html += `<button class="pager-btn ${s === sayfa ? 'active' : ''}" data-git="${s}">${s}</button>`;
-        }
+        sayfaNumaralari(toplamSayfa, sayfa).forEach(n => {
+          html += n === '…'
+            ? '<span class="pager-nokta">…</span>'
+            : `<button class="pager-btn ${n === sayfa ? 'active' : ''}" data-git="${n}">${n}</button>`;
+        });
         html += `<button class="pager-btn" data-git="next" ${sayfa === toplamSayfa ? 'disabled' : ''}>&rsaquo;</button>`;
         pager.innerHTML = html;
-        pager.querySelectorAll('.pager-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const git = btn.dataset.git;
-            if (git === 'prev') sayfa = Math.max(1, sayfa - 1);
-            else if (git === 'next') sayfa = Math.min(toplamSayfa, sayfa + 1);
-            else sayfa = parseInt(git, 10);
-            sayfayiCiz();
-          });
-        });
       }
-      sayfayiCiz();
+      pager.addEventListener('click', e => {
+        const btn = e.target.closest('.pager-btn');
+        if (!btn || btn.disabled) return;
+        const git = btn.dataset.git;
+        if (git === 'prev') sayfa -= 1; else if (git === 'next') sayfa += 1; else sayfa = parseInt(git, 10);
+        ciz();
+      });
+      return {
+        yukle(l, sy, bm) { liste = l; satirYap = sy; bosMesaj = bm; sayfa = 1; ciz(); },
+        sayfa: () => sayfa,
+      };
     }
 
     const SAYFA_BASI_KAYIT = 7;
+    const BOS_SATIR = '<tr><td colspan="3" style="color:var(--text-muted);">Henüz kayıt yok.</td></tr>';
+    const DETAY_HUCRE = '<td style="text-align:right; color:var(--navy); font-weight:600;">Detay &rsaquo;</td>';
 
-    // ---------- GÜNLÜK HEDEF GEÇMİŞİ ----------
-    sayfalamaKur('gunlukTablo', 'gunlukPager', veri.gunlukGorevGecmisi, SAYFA_BASI_KAYIT,
-      (g, idx) => {
-        const yapilan = g.gorevler.filter(x => x.durum === 'Yapıldı').length;
-        return `
-          <tr class="log-row" data-gun-idx="${idx}">
-            <td>${g.tarih} <span style="color:var(--text-muted); font-weight:500;">&middot; ${g.gunAdi}</span></td>
-            <td>${yapilan}/${g.gorevler.length} görev tamamlandı</td>
-            <td style="text-align:right; color:var(--navy); font-weight:600;">Detay &rsaquo;</td>
-          </tr>
-        `;
+    // ---------- HEDEF GEÇMİŞİ (tek kart: Günlük | Haftalık) ----------
+    const HEDEF_MODLARI = {
+      gunluk: {
+        kolon: 'Gün',
+        hint: 'Bir güne tıkla, o günkü görevleri gör',
+        liste: veri.gunlukGorevGecmisi || [],
+        satir: (g, idx) => {
+          const yapilan = g.gorevler.filter(x => x.durum === 'Yapıldı').length;
+          return `<tr class="log-row" data-i="${idx}">
+            <td>${trTarih(g.tarih)} <span style="color:var(--text-muted); font-weight:500;">&middot; ${g.gunAdi}</span></td>
+            <td>${yapilan}/${g.gorevler.length} görev tamamlandı</td>${DETAY_HUCRE}</tr>`;
+        },
+        detay: g => modalAc(`${trTarih(g.tarih)} (${g.gunAdi})`, g.gorevler.map(t => `
+          <div class="modal-item"><span>${t.metin}</span>${durumBadge(t.durum)}</div>`).join('')),
       },
-      '<tr><td colspan="3" style="color:var(--text-muted);">Henüz kayıt yok.</td></tr>',
-      () => {
-        document.querySelectorAll('#gunlukTablo tr[data-gun-idx]').forEach(row => {
-          row.addEventListener('click', () => {
-            const g = veri.gunlukGorevGecmisi[row.dataset.gunIdx];
-            const gövde = g.gorevler.map(t => `
-              <div class="modal-item"><span>${t.metin}</span>${durumBadge(t.durum)}</div>
-            `).join('');
-            modalAc(`${g.tarih} (${g.gunAdi})`, gövde);
-          });
-        });
-      }
-    );
+      haftalik: {
+        kolon: 'Hafta',
+        hint: 'Bir haftaya tıkla, o haftaki hedefleri gör',
+        liste: veri.haftalikHedefGecmisi || [],
+        satir: (h, idx) => {
+          const tutturulan = h.hedefler.filter(x => x.durum === 'Yapıldı').length;
+          return `<tr class="log-row" data-i="${idx}">
+            <td>${haftaTr(h.hafta)}</td>
+            <td>${tutturulan}/${h.hedefler.length} hedef tutturuldu</td>${DETAY_HUCRE}</tr>`;
+        },
+        detay: h => modalAc(haftaTr(h.hafta), h.hedefler.map(x => `
+          <div class="modal-item"><span>${x.hedef}</span>${durumBadge(x.durum)}</div>`).join('')),
+      },
+    };
 
-    // ---------- HAFTALIK HEDEF GEÇMİŞİ ----------
-    sayfalamaKur('hedefTablo', 'hedefPager', veri.haftalikHedefGecmisi, SAYFA_BASI_KAYIT,
-      (h, idx) => {
-        const tutturulan = h.hedefler.filter(x => x.durum === 'Yapıldı').length;
-        return `
-          <tr class="log-row" data-hafta-idx="${idx}">
-            <td>${h.hafta}</td>
-            <td>${tutturulan}/${h.hedefler.length} hedef tutturuldu</td>
-            <td style="text-align:right; color:var(--navy); font-weight:600;">Detay &rsaquo;</td>
-          </tr>
-        `;
-      },
-      '<tr><td colspan="3" style="color:var(--text-muted);">Henüz kayıt yok.</td></tr>',
-      () => {
-        document.querySelectorAll('#hedefTablo tr[data-hafta-idx]').forEach(row => {
-          row.addEventListener('click', () => {
-            const h = veri.haftalikHedefGecmisi[row.dataset.haftaIdx];
-            const gövde = h.hedefler.map(x => `
-              <div class="modal-item"><span>${x.hedef}</span>${durumBadge(x.durum)}</div>
-            `).join('');
-            modalAc(h.hafta, gövde);
-          });
-        });
-      }
-    );
+    const hedefTablosu = sayfaliTablo('hedefGecmisTablo', 'hedefGecmisPager', SAYFA_BASI_KAYIT);
+    let hedefModu = 'gunluk';
+
+    function hedefGecmisiGoster(mod) {
+      hedefModu = mod;
+      const m = HEDEF_MODLARI[mod];
+      document.getElementById('hedefKolon').textContent = m.kolon;
+      document.getElementById('hedefHint').textContent = m.hint;
+      hedefTablosu.yukle(m.liste, m.satir, BOS_SATIR);
+    }
+    document.getElementById('hedefGecmisTablo').addEventListener('click', e => {
+      const tr = e.target.closest('tr[data-i]');
+      if (!tr) return;
+      const m = HEDEF_MODLARI[hedefModu];
+      const kayit = m.liste[tr.dataset.i];
+      if (kayit) m.detay(kayit);
+    });
+    document.querySelectorAll('#hedefToggle .rutin-toggle-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (btn.classList.contains('active')) return;
+        document.querySelectorAll('#hedefToggle .rutin-toggle-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        hedefGecmisiGoster(btn.dataset.mod);
+      });
+    });
+    hedefGecmisiGoster('gunluk');
+
+    // ---------- YILLIK HEDEFLER ----------
+    try { yillikKur(veri.yillikHedefler); } catch (e) { console.warn('yıllık hedefler kurulamadı', e); }
 
     // ---------- TEKNİK: GENEL BAKIŞ ----------
     const basarili = veri.workflowGecmisi.filter(w => w.durum === 'ok').length;
