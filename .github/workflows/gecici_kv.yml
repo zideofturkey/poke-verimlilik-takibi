@@ -7,24 +7,8 @@ jobs:
   t:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests
       - env:
-          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
-          CHAT_ID: ${{ secrets.CHAT_ID }}
-        run: |
-          pip install -q requests
-          python3 - <<'PY'
-          import hashlib, hmac, json, os, time, urllib.parse, requests
-          W = "https://poke-telegram-webhook.ediz-kacmaz19.workers.dev"
-          t = os.environ["BOT_TOKEN"]; cid = int(os.environ["CHAT_ID"])
-          d = {"auth_date": str(int(time.time())), "user": json.dumps({"id": cid})}
-          k = hmac.new(b"WebAppData", t.encode(), hashlib.sha256).digest()
-          d["hash"] = hmac.new(k, "\n".join(f"{a}={d[a]}" for a in sorted(d)).encode(), hashlib.sha256).hexdigest()
-          r = requests.post(W + "/app/gonder", json={"tur": "etkinlik", "baslik": "Mini App deneme", "tarih": "2026-12-30",
-                            "saat": "12:00", "initData": urllib.parse.urlencode(d)}, timeout=20)
-          print("form gonderimi:", r.status_code, r.json().get("ok"))
-          time.sleep(90)
-          h = {"X-Telegram-Bot-Api-Secret-Token": hashlib.sha256(f"poke-webhook:{t}".encode()).hexdigest()}
-          u = {"callback_query": {"id": "x", "data": "takvimekle_hayir", "from": {"id": cid},
-                                  "message": {"message_id": 1, "chat": {"id": cid}}}}
-          print("iptal (Worker uzerinden):", requests.post(W + "/", json=u, headers=h, timeout=20).status_code)
-          PY
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: python ozet_yaz.py kur
