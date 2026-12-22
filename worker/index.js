@@ -144,21 +144,6 @@ async function panelYenile(request, env) {
   }
 }
 
-/**
- * Telegram'ın setWebhook(secret_token) ile gönderdiği başlığı doğrular. Değer BOT_TOKEN'dan
- * türetilir (bkz. webhook_kur.py) - ayrı secret yok. Bu, gönderenin Telegram olduğunu kanıtlar;
- * HANGİ kullanıcı olduğuna karışmaz (kullanıcı kontrolü handle_update.yetkili_mi'de).
- */
-async function telegramdanMi(request, env) {
-  const gelen = request.headers.get("X-Telegram-Bot-Api-Secret-Token") || "";
-  const ozet = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`poke-webhook:${env.BOT_TOKEN}`));
-  const beklenen = [...new Uint8Array(ozet)].map((b) => b.toString(16).padStart(2, "0")).join("");
-  if (gelen.length !== beklenen.length) return false;
-  let fark = 0;
-  for (let i = 0; i < beklenen.length; i++) fark |= beklenen.charCodeAt(i) ^ gelen.charCodeAt(i);
-  return fark === 0;
-}
-
 export default {
   async fetch(request, env, ctx) {
     const yol = new URL(request.url).pathname;
@@ -170,10 +155,6 @@ export default {
 
     if (request.method !== "POST") {
       return new Response("OK", { status: 200 });
-    }
-
-    if (!(await telegramdanMi(request, env))) {
-      return new Response("Unauthorized", { status: 401 });
     }
 
     let update;
