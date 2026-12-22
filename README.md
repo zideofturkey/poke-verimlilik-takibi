@@ -261,6 +261,12 @@ aynı platform sorunu). Sabah yazılan görevler panele saatlerce yansımıyordu
 - Panel "Workflow çalıştırmaları": iptal edilen (concurrency'de yenisi geçen) koşular artık listede/oranda görünmüyor; `Çalışıyor` / `Hata` ayrı.
 - Test edildi (gerçek pipeline): liste, durum butonu, doğal dil notu, bekleyen not, kaynak damgası ve tempo, 31 Aralık sorusu ve değerlendirme (sahte tarihle), panel verisi. Test izleri silindi.
 
+## Slash Komutları (23 Aralık 2026)
+
+`komutlar.py` (deterministik, SLM yok) + `komutlari_kur.py` / `komutlari_kur.yml` (elle çalıştırılır, Telegram komut menüsünü `setMyCommands` ile yükler; komut adlarında tire olmaz, alt çizgi).
+`/etkinlik_ekle`, `/takvim`, `/hedefler`, `/yillik_hedef_ekle`, `/yardim`, `/iptal`. Argümansız yazma komutu doğru FORMATI örnekle gösterir ve bir sonraki mesajı girdi sayar (`slash_bekleyen`, 15 dk); yazma işlemleri mevcut onaylı akışlardan geçer (takvim: özet+onay, yıllık hedef: yıl seçimli onay). Yeni komut eklemek: `KOMUTLAR` listesine ekle, `_calistir`'a dal ekle, `komutlari_kur.yml`'yi çalıştır.
+Takvim ekleme tanıma genişletildi: "Calender/Kalender" yazım hatası ve takvim kelimesi olmadan "etkinlik ekle: <tarih/saat> ..." (tarih/saat şart, soru işareti yok).
+
 ## Roadmap Durumu
 
 - Seviye 1 (✅ tamamlandı): mesaj/ton değişimi + en riskli rutin en üste sıralanır
