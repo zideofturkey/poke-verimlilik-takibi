@@ -267,6 +267,10 @@ aynı platform sorunu). Sabah yazılan görevler panele saatlerce yansımıyordu
 `/etkinlik_ekle`, `/takvim`, `/hedefler`, `/yillik_hedef_ekle`, `/yardim`, `/iptal`. Argümansız yazma komutu doğru FORMATI örnekle gösterir ve bir sonraki mesajı girdi sayar (`slash_bekleyen`, 15 dk); yazma işlemleri mevcut onaylı akışlardan geçer (takvim: özet+onay, yıllık hedef: yıl seçimli onay). Yeni komut eklemek: `KOMUTLAR` listesine ekle, `_calistir`'a dal ekle, `komutlari_kur.yml`'yi çalıştır.
 Takvim ekleme tanıma genişletildi: "Calender/Kalender" yazım hatası ve takvim kelimesi olmadan "etkinlik ekle: <tarih/saat> ..." (tarih/saat şart, soru işareti yok).
 
+### Güvenlik ve Mini App (23 Aralık 2026)
+- **Gönderen doğrulaması:** `handle_update.yetkili_mi()` - mesaj/callback'in `from.id` değeri `CHAT_ID` değilse (ya da `from` yoksa) sessizce reddedilir (`[guvenlik]` logu). Öncesinde hiçbir kontrol yoktu; bot kullanıcı adını ya da Worker URL'sini bilen biri komut çalıştırabilirdi. Test: sahte (from'suz) update bota hiçbir şey göndermez; gerçek akış `from.id` enjekte eden geçici workflow ile doğrulandı. Yeni test update'leri `from` taşımalı.
+- **Mini App:** `worker/miniapp.js` (Worker `poke-telegram-webhook`, panel Access'inin DIŞINDA). `GET /app` formları (Etkinlik / Görev / Yıllık hedef) sunar, `POST /app/gonder` Telegram `initData` HMAC imzasını (anahtar `HMAC("WebAppData", BOT_TOKEN)`, 24 saat) doğrular, formdan mevcut slash komutunun METNİNİ üretir ve sentetik `message` olarak `repository_dispatch` ile gönderir; yazma mantığı ve onay adımı Python'da aynen kalır. Form butonu, argümansız `/etkinlik_ekle` ve `/yillik_hedef_ekle` cevaplarında. Sınırlama: yalnız yazma formları (liste okuma yok); başkası forma girip gönderse bile `yetkili_mi` reddeder (ama bir Actions koşusu harcar).
+
 ## Roadmap Durumu
 
 - Seviye 1 (✅ tamamlandı): mesaj/ton değişimi + en riskli rutin en üste sıralanır
