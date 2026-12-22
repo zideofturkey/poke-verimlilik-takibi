@@ -14,19 +14,15 @@ jobs:
       - working-directory: worker
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        run: npx wrangler@4 secret list
-      - env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
         run: |
-          pip install -q requests
+          npx wrangler@4 secret list > /tmp/l.json
           python3 - <<'PY'
-          import hashlib, hmac, json, os, time, urllib.parse, requests
-          t = os.environ["BOT_TOKEN"]
-          print("token bosluk iceriyor:", t != t.strip(), "uzunluk tutarli:", len(t) > 40)
-          d = {"auth_date": str(int(time.time())), "user": json.dumps({"id": 1})}
-          k = hmac.new(b"WebAppData", t.encode(), hashlib.sha256).digest()
-          d["hash"] = hmac.new(k, "\n".join(f"{a}={d[a]}" for a in sorted(d)).encode(), hashlib.sha256).hexdigest()
-          r = requests.post("https://poke-telegram-webhook.ediz-kacmaz19.workers.dev/app/gonder",
-                            json={"tur": "yok", "initData": urllib.parse.urlencode(d)}, timeout=20)
-          print("miniapp imza testi (400 = imza gecti, 401 = token farkli):", r.status_code)
+          import json, os
+          t = open("/tmp/l.json").read()
+          l = json.loads(t[t.index("["):t.rindex("]") + 1])
+          tok = os.environ["BOT_TOKEN"]
+          for i, s in enumerate(l):
+              n = s["name"]
+              print(f"secret#{i}: ad==BOT_TOKEN:{n == 'BOT' + '_TOKEN'} ad==GITHUB_TOKEN:{n == 'GITHUB_TOKEN'} ad_token_degeri:{n == tok} ad_token_benzeri:{':' in n} uzunluk:{len(n)}")
           PY
