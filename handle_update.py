@@ -120,7 +120,24 @@ def _buton_parcala(callback_data):
     return satir_no, imza, sonuc
 
 
+def yetkili_mi(nesne):
+    """Gönderen, bu botun SAHİBİ mi? (mesaj ya da callback_query nesnesi için)
+
+    Önceden hiçbir yerde kontrol yoktu: bot kullanıcı adını bilen herkes
+    (ya da Worker URL'sine sahte JSON POST eden biri) Sheets/Takvim'e yazdıran
+    komutlar gönderebilirdi. Özel sohbette gönderen kimliği = CHAT_ID olur.
+    Katı: 'from' yoksa da REDDEDİLİR (sahte JSON'da alan atlanabilir)."""
+    try:
+        gonderen = (nesne.get("from") or {}).get("id")
+        return gonderen is not None and str(gonderen) == str(os.environ.get("CHAT_ID", ""))
+    except Exception:
+        return False
+
+
 def process_callback(cq):
+    if not yetkili_mi(cq):
+        print("[guvenlik] yetkisiz callback reddedildi")
+        return
     callback_data = cq["data"]
     print(f"[webhook] Buton basıldı: {callback_data}")
     answer_callback(cq["id"])
@@ -1380,6 +1397,9 @@ def _aforizma_ekle_isle(text):
 
 
 def process_message(message):
+    if not yetkili_mi(message):
+        print("[guvenlik] yetkisiz mesaj reddedildi")
+        return
     text = message.get("text", "").strip()
     if not text:
         return
