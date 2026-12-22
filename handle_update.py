@@ -142,6 +142,10 @@ def process_callback(cq):
     print(f"[webhook] Buton basıldı: {callback_data}")
     answer_callback(cq["id"])
 
+    if callback_data == "gk_sd":
+        _suresi_dolan_gorevleri_cevapla()
+        return
+
     if callback_data.startswith("yh_"):
         from yillik import callback_isle
         callback_isle(callback_data)

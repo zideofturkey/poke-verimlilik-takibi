@@ -21,6 +21,7 @@ KOMUTLAR = [
     ("gunluk_gorev_ekle", "Bugüne günlük görev ekle"),
     ("haftalik_hedef_ekle", "Bu haftaya hedef ekle"),
     ("kalanlar", "Bugünkü kalan görev ve rutinleri işaretle"),
+    ("gecmis_kalanlar", "Bugünden önce cevapsız kalanları işaretle"),
     ("haftalik_durum", "Haftalık hedeflerimin durumu"),
     ("hedefler", "Yıllık hedeflerim"),
     ("yillik_hedef_ekle", "Yeni yıllık hedef ekle"),
@@ -93,6 +94,70 @@ def _hedef_islem(arg):
     send_message("✅ Güncellendi\n\n" + "\n".join(cikti))
 
 
+def _numarali_gonder(baslik, kayitlar):
+    """kayitlar: (grup başlığı, metin, evet_callback, hayir_callback). 15'lik mesajlara böler."""
+    for bas in range(0, len(kayitlar), 15):
+        satirlar, butonlar, grup = [], [], None
+        for n, (g, metin, evet, hayir) in enumerate(kayitlar[bas:bas + 15], start=1):
+            if g != grup:
+                grup = g
+                satirlar.append(f"\n📅 {g}:")
+            satirlar.append(f"{n}. {metin}")
+            butonlar.append([{"text": f"{n}️⃣ ✅", "callback_data": evet},
+                             {"text": f"{n}️⃣ ❌", "callback_data": hayir}])
+        send_message((baslik if not bas else "Devamı:") + "\n" + "\n".join(satirlar), buttons=butonlar)
+
+
+def _gecmis_kalanlar():
+    """Bugünden ÖNCESİNDEN hâlâ cevapsız olanlar: günlük görevler, dünkü rutinler (daha eskisi
+    hatırlanmadığı için sorulmaz), geçmiş haftaların hedefleri ve tekrarlayan işleri."""
+    import common
+    bugun = _simdi().date()
+    bugun_s = bugun.strftime("%Y-%m-%d")
+    dun_s = (bugun - datetime.timedelta(days=1)).strftime("%Y-%m-%d")
+    hafta_s = common.hafta_baslangic_str()
+    bir_sey = False
+
+    satirlar = common.get_gorevler_sheet().get_all_values()
+    gorevler, dolan = [], 0
+    for no, s in enumerate(satirlar[1:], start=2):
+        if len(s) < 4 or not s[2].strip():
+            continue
+        if s[3] == "Süresi Doldu":
+            dolan += 1
+        elif s[3] == "Bekliyor" and s[0] and s[0] < bugun_s:
+            gorevler.append((s[0], s[2], f"gorev_{no}_evet", f"gorev_{no}_hayir"))
+    if gorevler:
+        gorevler.sort(key=lambda x: x[0])
+        _numarali_gonder(f"📋 Geçmişten kalan {len(gorevler)} görev:", gorevler)
+        bir_sey = True
+
+    cevaplanan = common.cevaplanan_rutinler(dun_s)
+    rutinler = [(f"Dün ({dun_s})", r["soru"], f"rutin_{r['id']}_{dun_s}_evet", f"rutin_{r['id']}_{dun_s}_hayir")
+                for r in common.get_aktif_rutinler() if r["isim"] not in cevaplanan]
+    if rutinler:
+        _numarali_gonder("🔁 Dünden cevapsız rutinler:", rutinler)
+        bir_sey = True
+
+    for ws, sutun, durum_sutunu, onek, baslik in (
+            (common.get_haftalik_sheet(), 1, 2, "hedef", "🎯 Geçmiş haftalardan bekleyen hedefler:"),
+            (common.get_haftalik_rutin_takip_sheet(), 2, 3, "haftarutin", "♻️ Geçmiş haftalardan bekleyen tekrarlayan işler:")):
+        kalan = []
+        for no, s in enumerate(ws.get_all_values()[1:], start=2):
+            if len(s) > durum_sutunu and s[durum_sutunu] == "Bekliyor" and s[0] and s[0] < hafta_s:
+                kalan.append((f"{s[0]} haftası", s[sutun], f"{onek}_{no}_evet", f"{onek}_{no}_hayir"))
+        if kalan:
+            kalan.sort(key=lambda x: x[0])
+            _numarali_gonder(baslik, kalan)
+            bir_sey = True
+
+    ek = [[{"text": f"⌛ Süresi dolanları göster ({dolan})", "callback_data": "gk_sd"}]] if dolan else None
+    if not bir_sey:
+        send_message("Geçmişten cevapsız kalan bir şey yok. 🎉", buttons=ek)
+    elif ek:
+        send_message("Otomatik 'Süresi Doldu' işaretlenmiş görevlerin de var:", buttons=ek)
+
+
 def _hedef_guncelle_ac():
     import yillik
     yil = _simdi().year
@@ -102,8 +167,8 @@ def _hedef_guncelle_ac():
         return
     veri = [{"i": d["HedefID"], "b": d["Başlık"], "d": d["Durum"], "h": d["hedef"],
              "m": d["mevcut"], "u": d.get("Birim", ""), "k": d.get("Kaynak", "")} for d in hedefler]
-    send_message(f"🛠 {yil} hedeflerini güncelle: durum seç, +1 ilerlet ya da not ekle. Form açılırken "
-                 "güncel liste okunur.", buttons=_form_butonu("yonet", veri, "📱 Hedefleri güncelle"))
+    send_message(f"🛠 {yil} hedeflerini güncelle: durum seç, +1 ilerlet ya da not ekle. Formdaki "
+                 "liste bu mesajın gönderildiği andaki hâlidir (eskiyse komutu yeniden yaz).", buttons=_form_butonu("yonet", veri, "📱 Hedefleri güncelle"))
 
 
 ETKINLIK_ORNEK = (
@@ -196,6 +261,8 @@ def _calistir(komut, arg):
     elif komut == "kalanlar":
         ho = _ho()
         ho._kalan_durumu_interaktif_gonder(ho.bugun_str(), "bugün")
+    elif komut == "gecmis_kalanlar":
+        _gecmis_kalanlar()
     elif komut == "haftalik_durum":
         _ho()._haftalik_hedef_durumu_cevapla()
     elif komut == "hedef_guncelle":
