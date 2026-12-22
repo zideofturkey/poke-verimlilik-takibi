@@ -1,0 +1,25 @@
+name: GECICI kv
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          T: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          def g(p):
+              r = urllib.request.Request("https://api.cloudflare.com/client/v4" + p, headers={"Authorization": "Bearer " + os.environ["T"]})
+              try:
+                  with urllib.request.urlopen(r) as y: return y.status, json.load(y)
+              except urllib.error.HTTPError as e: return e.code, {}
+          s, d = g("/accounts"); acc = d.get("result") or []
+          print("accounts", s, len(acc))
+          if acc:
+              s, d = g(f"/accounts/{acc[0]['id']}/storage/kv/namespaces")
+              print("kv namespaces", s, [n["title"] for n in d.get("result") or []])
+          PY
