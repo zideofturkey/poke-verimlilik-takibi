@@ -7,36 +7,24 @@ jobs:
   t:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "20"
-      - working-directory: worker
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
-        run: |
-          printf '%s' "$BOT_TOKEN" | npx wrangler@4 secret put BOT_TOKEN
-          npx wrangler@4 secret list > /tmp/l.json
-          python3 - <<'PY'
-          import json
-          t = open("/tmp/l.json").read()
-          l = json.loads(t[t.index("["):t.rindex("]") + 1])
-          ad = [s["name"] for s in l]
-          print("kayit sayisi:", len(ad), "| BOT var:", ("BOT" + "_TOKEN") in ad, "| GH var:", "GITHUB_TOKEN" in ad)
-          PY
-      - run: sleep 25
       - env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
         run: |
           pip install -q requests
           python3 - <<'PY'
           import hashlib, hmac, json, os, time, urllib.parse, requests
-          t = os.environ["BOT_TOKEN"]
-          d = {"auth_date": str(int(time.time())), "user": json.dumps({"id": 1})}
+          W = "https://poke-telegram-webhook.ediz-kacmaz19.workers.dev"
+          t = os.environ["BOT_TOKEN"]; cid = int(os.environ["CHAT_ID"])
+          d = {"auth_date": str(int(time.time())), "user": json.dumps({"id": cid})}
           k = hmac.new(b"WebAppData", t.encode(), hashlib.sha256).digest()
           d["hash"] = hmac.new(k, "\n".join(f"{a}={d[a]}" for a in sorted(d)).encode(), hashlib.sha256).hexdigest()
-          r = requests.post("https://poke-telegram-webhook.ediz-kacmaz19.workers.dev/app/gonder",
-                            json={"tur": "yok", "initData": urllib.parse.urlencode(d)}, timeout=20)
-          print("miniapp imza testi (400 = gecti):", r.status_code)
+          r = requests.post(W + "/app/gonder", json={"tur": "etkinlik", "baslik": "Mini App deneme", "tarih": "2026-12-30",
+                            "saat": "12:00", "initData": urllib.parse.urlencode(d)}, timeout=20)
+          print("form gonderimi:", r.status_code, r.json().get("ok"))
+          time.sleep(90)
+          h = {"X-Telegram-Bot-Api-Secret-Token": hashlib.sha256(f"poke-webhook:{t}".encode()).hexdigest()}
+          u = {"callback_query": {"id": "x", "data": "takvimekle_hayir", "from": {"id": cid},
+                                  "message": {"message_id": 1, "chat": {"id": cid}}}}
+          print("iptal (Worker uzerinden):", requests.post(W + "/", json=u, headers=h, timeout=20).status_code)
           PY
