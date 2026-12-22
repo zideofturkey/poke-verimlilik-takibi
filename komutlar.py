@@ -6,18 +6,26 @@ o komutun girdisi sayar ("bekleyen komut", 15 dk). Tüm yazma işlemleri mevcut 
 
 GİZLİLİK: loglara mesaj içeriği yazılmaz.
 """
+import base64
 import datetime
 import json
 import re
+import sys
 
 from common import TR_TZ, get_deger, set_deger, send_message
 
 # setMyCommands ile menüye yüklenir (komutlari_kur.py)
 KOMUTLAR = [
-    ("etkinlik_ekle", "Google Takvim'e etkinlik ekle"),
+    ("etkinlik_ekle", "Google Takvim/Görevler'e etkinlik ya da görev ekle"),
     ("takvim", "Takvimim ve Google görevlerim"),
+    ("gunluk_gorev_ekle", "Bugüne günlük görev ekle"),
+    ("haftalik_hedef_ekle", "Bu haftaya hedef ekle"),
+    ("kalanlar", "Bugünkü kalan görev ve rutinleri işaretle"),
+    ("haftalik_durum", "Haftalık hedeflerimin durumu"),
     ("hedefler", "Yıllık hedeflerim"),
     ("yillik_hedef_ekle", "Yeni yıllık hedef ekle"),
+    ("hedef_guncelle", "Yıllık hedefi tamamla / +1 ilerlet / not ekle"),
+    ("formlar", "Tüm formlar (Mini App)"),
     ("yardim", "Komutlar ve örnek formatlar"),
     ("iptal", "Bekleyen komutu iptal et"),
 ]
@@ -25,9 +33,79 @@ KOMUTLAR = [
 MINIAPP_URL = "https://poke-telegram-webhook.ediz-kacmaz19.workers.dev/app"
 
 
-def _form_butonu(f):
-    """Mini App formunu açan buton (yalnızca özel sohbette çalışır)."""
-    return [[{"text": "📱 Formu aç", "web_app": {"url": f"{MINIAPP_URL}?f={f}"}}]]
+def _form_butonu(f, veri=None, etiket="📱 Formu aç"):
+    """Mini App formunu açan buton (yalnızca özel sohbette çalışır). `veri` (liste/sözlük)
+    forma URL'de base64 ile gider - Worker'da saklanmaz, sayfa statik kalır."""
+    url = f"{MINIAPP_URL}?f={f}"
+    if veri is not None:
+        ham = json.dumps(veri, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+        url += "&d=" + base64.urlsafe_b64encode(ham).decode().rstrip("=")
+    return [[{"text": etiket, "web_app": {"url": url}}]]
+
+
+def _ho():
+    """handle_update modülü (betik olarak çalışıyorsa __main__ - ikinci kopya yüklenmesin)."""
+    m = sys.modules.get("__main__")
+    if m is not None and hasattr(m, "_gunluk_gorev_isle"):
+        return m
+    import handle_update
+    return handle_update
+
+
+def _satirlari_al(arg):
+    return [x.strip() for x in arg.splitlines() if x.strip()][:10]
+
+
+def _hedef_islem(arg):
+    """Form çıktısı: satır başına `<HedefID>|durum|<Durum>` / `|ilerlet|<n>` / `|not|<metin>`.
+    Form seçimi açık bir karardır, ek onay istenmez; sonuç tek özet mesajıdır."""
+    import yillik
+    islemler = {}
+    for satir in arg.splitlines():
+        p = satir.split("|", 2)
+        if len(p) != 3 or not re.match(r"^\d{4}-\d{2}$", p[0].strip()):
+            continue
+        islemler.setdefault(p[0].strip(), []).append((p[1].strip(), p[2].strip()))
+    if not islemler:
+        send_message("İşlem satırı bulunamadı.")
+        return
+    cikti = []
+    for hid, liste in islemler.items():
+        baslik = hid
+        for tur, deger in sorted(liste, key=lambda x: {"ilerlet": 0, "not": 1, "durum": 2}.get(x[0], 3)):
+            try:
+                if tur == "ilerlet":
+                    d = None
+                    for _ in range(min(int(deger), 12)):
+                        d = yillik.ilerlet(hid) or d
+                    if d:
+                        baslik = d["Başlık"]
+                        cikti.append(f"• {baslik}: +{int(deger)} → {d['mevcut']:g}/{d['hedef']:g}")
+                    else:
+                        cikti.append(f"• {hid}: ilerleme yazılamadı (sayısal/manuel değil ya da hedef yok)")
+                elif tur == "not":
+                    d = yillik.not_ekle(hid, deger)
+                    cikti.append(f"• {d['Başlık']}: not eklendi" if d else f"• {hid}: not eklenemedi")
+                elif tur == "durum":
+                    d = yillik.durum_ayarla(hid, deger)
+                    cikti.append(f"• {d['Başlık']}: {deger}" if d else f"• {hid}: durum değişmedi")
+            except Exception as e:  # noqa: BLE001
+                print(f"[komut] hedef_islem hatası: {type(e).__name__}")
+                cikti.append(f"• {hid}: bir işlem yazılamadı")
+    send_message("✅ Güncellendi\n\n" + "\n".join(cikti))
+
+
+def _hedef_guncelle_ac():
+    import yillik
+    yil = _simdi().year
+    hedefler = yillik.hedefleri_oku(yil)
+    if not hedefler:
+        send_message(f"{yil} için yıllık hedef yok.")
+        return
+    veri = [{"i": d["HedefID"], "b": d["Başlık"], "d": d["Durum"], "h": d["hedef"],
+             "m": d["mevcut"], "u": d.get("Birim", ""), "k": d.get("Kaynak", "")} for d in hedefler]
+    send_message(f"🛠 {yil} hedeflerini güncelle: durum seç, +1 ilerlet ya da not ekle. Form açılırken "
+                 "güncel liste okunur.", buttons=_form_butonu("yonet", veri, "📱 Hedefleri güncelle"))
 
 
 ETKINLIK_ORNEK = (
@@ -100,6 +178,35 @@ def _calistir(komut, arg):
         takvim_sorgu_cevapla((arg + " " if arg else "bugün ") + "takvimimde ne var")
     elif komut == "hedefler":
         yillik.liste_goster()
+    elif komut in ("gunluk_gorev_ekle", "haftalik_hedef_ekle"):
+        gunluk = komut == "gunluk_gorev_ekle"
+        satirlar = _satirlari_al(arg)
+        if satirlar:
+            ho = _ho()
+            tirnakli = " ".join('"' + x.replace('"', "'") + '"' for x in satirlar)
+            if gunluk:
+                ho._gunluk_gorev_isle("günlük görevlere ekleme yap: " + tirnakli)
+            else:
+                ho._haftalik_hedef_isle("haftalık görevlerime şunu ekle: " + tirnakli)
+        else:
+            _bekleyen_yaz("gunluk" if gunluk else "haftalik")
+            send_message(("📝 Bugünün görev(ler)ini yaz; her satır ayrı görev olur.\nÖrnek:\nFaturayı öde\nRaporu bitir"
+                          if gunluk else
+                          "📝 Bu haftanın hedef(ler)ini yaz; her satır ayrı hedef olur.\nÖrnek:\n3 kez spor yap\n1 kitap bitir")
+                         + "\n\nForm da açabilirsin. Vazgeçmek için /iptal",
+                         buttons=_form_butonu("gunluk" if gunluk else "haftalik"))
+    elif komut == "kalanlar":
+        ho = _ho()
+        ho._kalan_durumu_interaktif_gonder(ho.bugun_str(), "bugün")
+    elif komut == "haftalik_durum":
+        _ho()._haftalik_hedef_durumu_cevapla()
+    elif komut == "hedef_guncelle":
+        _hedef_guncelle_ac()
+    elif komut == "hedef_islem":
+        _hedef_islem(arg)
+    elif komut == "formlar":
+        send_message("📱 Formlar: etkinlik/görev (Google), günlük görev, haftalık hedef, yıllık hedef ve "
+                     "hedef güncelleme tek yerde.", buttons=_form_butonu("hepsi", None, "📱 Formları aç"))
     elif komut == "yillik_hedef_ekle":
         if arg:
             yillik.hedef_ekle_oner(arg)
@@ -137,4 +244,7 @@ def mesaj_isle(text):
     elif bekleyen["k"] == "hedef":
         print("[komut] bekleyen hedef girdisi işleniyor")
         yillik.hedef_ekle_oner(text)
+    elif bekleyen["k"] in ("gunluk", "haftalik"):
+        print("[komut] bekleyen liste girdisi işleniyor")
+        _calistir("gunluk_gorev_ekle" if bekleyen["k"] == "gunluk" else "haftalik_hedef_ekle", text)
     return True

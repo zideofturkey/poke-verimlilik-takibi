@@ -73,6 +73,24 @@ export function komutMetni(g) {
     while (parcalar.length && !parcalar[parcalar.length - 1]) parcalar.pop();
     return `/yillik_hedef_ekle ${parcalar.join("; ")}`;
   }
+  if (g.tur === "gunluk" || g.tur === "haftalik") {
+    const satirlar = String(g.satirlar || "").split(/\n/).map((x) => temiz(x, 150)).filter(Boolean).slice(0, 10);
+    if (!satirlar.length) return null;
+    return `/${g.tur === "gunluk" ? "gunluk_gorev_ekle" : "haftalik_hedef_ekle"} ${satirlar.join("\n")}`;
+  }
+  if (g.tur === "yonet") {
+    const DURUMLAR = ["Bekliyor", "İşleniyor", "Tamamlandı", "Yapılmadı"];
+    const satirlar = [];
+    for (const o of (Array.isArray(g.islemler) ? g.islemler : []).slice(0, 12)) {
+      if (!/^\d{4}-\d{2}$/.test(String(o.id || ""))) continue;
+      if (DURUMLAR.includes(o.durum)) satirlar.push(`${o.id}|durum|${o.durum}`);
+      const n = parseInt(o.ilerlet, 10);
+      if (n > 0 && n <= 12) satirlar.push(`${o.id}|ilerlet|${n}`);
+      const not = temiz(o.not, 200).replace(/\|/g, "/");
+      if (not) satirlar.push(`${o.id}|not|${not}`);
+    }
+    return satirlar.length ? `/hedef_islem ${satirlar.join("\n")}` : null;
+  }
   return null;
 }
 
@@ -116,6 +134,8 @@ export function miniAppSayfa() {
   });
 }
 
+const GOOGLE_G = '<svg class="gi" viewBox="0 0 24 24" width="16" height="16"><path fill="#4285F4" d="M23.52 12.27c0-.85-.08-1.67-.22-2.45H12v4.64h6.46a5.52 5.52 0 0 1-2.4 3.62v3h3.87c2.27-2.09 3.59-5.17 3.59-8.81z"/><path fill="#34A853" d="M12 24c3.24 0 5.96-1.07 7.95-2.91l-3.87-3c-1.07.72-2.45 1.15-4.08 1.15-3.13 0-5.78-2.11-6.73-4.96H1.27v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.27 14.28A7.2 7.2 0 0 1 4.9 12c0-.79.14-1.56.37-2.28v-3.1H1.27A12 12 0 0 0 0 12c0 1.94.46 3.77 1.27 5.38l4-3.1z"/><path fill="#EA4335" d="M12 4.77c1.76 0 3.35.61 4.6 1.8l3.43-3.43C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.27 6.62l4 3.1C6.22 6.88 8.87 4.77 12 4.77z"/></svg>';
+
 const SAYFA = `<!doctype html><html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Poke</title>
@@ -123,55 +143,90 @@ const SAYFA = `<!doctype html><html lang="tr"><head><meta charset="utf-8">
 <style>
 :root{--bg:var(--tg-theme-bg-color,#fff);--tx:var(--tg-theme-text-color,#111);--hint:var(--tg-theme-hint-color,#777);--sec:var(--tg-theme-secondary-bg-color,#f2f4f7);--btn:var(--tg-theme-button-color,#1f6f78);--btx:var(--tg-theme-button-text-color,#fff)}
 *{box-sizing:border-box}body{margin:0;padding:14px;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,sans-serif}
-.tabs{display:flex;gap:6px;margin-bottom:14px}.tabs button{flex:1;padding:9px 4px;border:0;border-radius:10px;background:var(--sec);color:var(--tx);font:inherit;font-size:14px}
-.tabs button.on{background:var(--btn);color:var(--btx)}
-label{display:block;margin:12px 0 4px;font-size:13px;color:var(--hint)}
-input,textarea{width:100%;padding:11px;border:1px solid transparent;border-radius:10px;background:var(--sec);color:var(--tx);font:inherit}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}.tabs button{flex:1;min-width:90px;padding:9px 6px;border:0;border-radius:10px;background:var(--sec);color:var(--tx);font:inherit;font-size:14px;display:flex;align-items:center;justify-content:center;gap:6px}
+.tabs button.on{background:var(--btn);color:var(--btx)}.gi{flex:none;background:#fff;border-radius:50%;padding:1px}
+h2{font-size:17px;margin:0 0 4px}label{display:block;margin:12px 0 4px;font-size:13px;color:var(--hint)}
+input,textarea,select{width:100%;padding:11px;border:1px solid transparent;border-radius:10px;background:var(--sec);color:var(--tx);font:inherit}
 .row{display:flex;gap:8px}.row>div{flex:1}
 .go{width:100%;margin-top:18px;padding:13px;border:0;border-radius:12px;background:var(--btn);color:var(--btx);font:inherit;font-weight:600}
 .go[disabled]{opacity:.5}.msg{margin-top:12px;font-size:14px;color:var(--hint);min-height:20px}.hata{color:#c0392b}
 .ipucu{font-size:12px;color:var(--hint);margin-top:6px}
+.kart{background:var(--sec);border-radius:12px;padding:12px;margin-bottom:10px}.kart b{display:block}.kart .alt{font-size:13px;color:var(--hint);margin:2px 0 8px}
+.kart .sat{display:flex;gap:8px;align-items:center}.kart select{flex:1}.art{flex:none;width:auto;padding:10px 14px;border:0;border-radius:10px;background:var(--btn);color:var(--btx);font:inherit}
+.kart input.n{margin-top:8px}
 </style></head><body>
-<div class="tabs"><button data-t="etkinlik" class="on">📅 Etkinlik</button><button data-t="gorev">✅ Görev</button><button data-t="hedef">🎯 Yıllık hedef</button></div>
+<div class="tabs" id="tabs"></div>
 <form id="f">
- <div id="blok-takvim">
-  <label>Başlık</label><input id="baslik" maxlength="150" autocomplete="off" required>
+ <div id="b-takvim" hidden>
+  <label>Başlık</label><input id="baslik" maxlength="150" autocomplete="off">
   <div class="row"><div><label>Tarih</label><input id="tarih" type="date"></div><div id="saatkutu"><label>Saat (boşsa tüm gün)</label><input id="saat" type="time"></div></div>
   <label>Not (isteğe bağlı)</label><textarea id="not" rows="2" maxlength="200"></textarea>
+  <div class="ipucu" id="gip">Google Takvim / Google Görevler'e yazılır.</div>
  </div>
- <div id="blok-hedef" hidden>
+ <div id="b-hedef" hidden>
   <label>Hedef</label><input id="hbaslik" maxlength="100" autocomplete="off">
   <label>Açıklama (isteğe bağlı)</label><input id="aciklama" maxlength="150">
   <div class="row"><div><label>Sayısal hedef (ops.)</label><input id="sayi" inputmode="numeric" pattern="[0-9]*" maxlength="6"></div><div><label>Birim</label><input id="birim" maxlength="20" placeholder="kitap, ülke..."></div></div>
-  <div class="ipucu">Sayı girersen +1 ilerlet butonu ve ilerleme çubuğu çalışır.</div>
+  <div class="ipucu">Sayı girersen +1 ilerlet ve ilerleme çubuğu çalışır.</div>
  </div>
+ <div id="b-liste" hidden>
+  <label id="liste-et"></label><textarea id="satirlar" rows="5" maxlength="1500"></textarea>
+  <div class="ipucu">Her satır ayrı bir madde olur (en fazla 10).</div>
+ </div>
+ <div id="b-yonet" hidden><div id="kartlar"></div><div class="ipucu">Sadece değiştirdiklerin kaydedilir.</div></div>
  <button class="go" id="go" type="submit">Gönder</button>
  <div class="msg" id="msg"></div>
 </form>
 <script>
+const GOOGLE_G=__GOOGLE_G__;
 const tg=window.Telegram&&Telegram.WebApp;if(tg){tg.ready();tg.expand();}
-let tur=(new URLSearchParams(location.search).get('f'))||'etkinlik';
+const Q=new URLSearchParams(location.search);
+const TABS={etkinlik:{ad:'Etkinlik',g:1},gorev:{ad:'Görev',g:1},hedef:{ad:'Yıllık hedef'},yonet:{ad:'Hedefleri güncelle'},gunluk:{ad:'Günlük görev'},haftalik:{ad:'Haftalık hedef'}};
+const GRUP={etkinlik:['etkinlik','gorev'],gorev:['etkinlik','gorev'],hedef:['hedef'],yonet:['yonet'],gunluk:['gunluk'],haftalik:['haftalik'],hepsi:Object.keys(TABS)};
+let f=Q.get('f')||'hepsi';if(!GRUP[f])f='hepsi';
+const liste=GRUP[f];let tur=(f==='hepsi')?'etkinlik':(f==='gorev'?'gorev':liste[0]);
 const $=id=>document.getElementById(id);
-function goster(){
- document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tur));
- $('blok-takvim').hidden=tur==='hedef';$('blok-hedef').hidden=tur!=='hedef';
- $('saatkutu').hidden=tur==='gorev';
- $('baslik').required=tur!=='hedef';$('hbaslik').required=tur==='hedef';
- $('tarih').required=tur!=='hedef';
+let veri=[];try{const d=Q.get('d');if(d){const b=atob(d.replace(/-/g,'+').replace(/_/g,'/'));veri=JSON.parse(new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0))));}}catch(e){veri=[];}
+const bekleyen={};
+function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function kartlar(){
+ if(!veri.length){$('kartlar').innerHTML='<div class="ipucu">Hedef bulunamadı. Telegram’da /hedef_guncelle ile yeniden aç.</div>';return;}
+ $('kartlar').innerHTML=veri.map(h=>'<div class="kart" data-id="'+esc(h.i)+'"><b>'+esc(h.b)+'</b><div class="alt">'+esc(h.d)+(h.h!=null?' · '+esc(h.m||0)+' / '+esc(h.h)+' '+esc(h.u||''):'')+'</div>'
+ +'<div class="sat"><select class="dr">'+['Bekliyor','İşleniyor','Tamamlandı','Yapılmadı'].map(x=>'<option'+(x===h.d?' selected':'')+'>'+x+'</option>').join('')+'</select>'
+ +(h.h!=null&&h.k!=='sheet'?'<button type="button" class="art">+1 <span class="c"></span></button>':'')+'</div>'
+ +'<input class="n" maxlength="200" placeholder="Not ekle (isteğe bağlı)"></div>').join('');
+ document.querySelectorAll('.kart .art').forEach(b=>b.onclick=()=>{const id=b.closest('.kart').dataset.id;bekleyen[id]=(bekleyen[id]||0)+1;b.querySelector('.c').textContent='×'+bekleyen[id];});
 }
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tur=b.dataset.t;goster();});
+function goster(){
+ $('tabs').hidden=liste.length<2;
+ $('tabs').innerHTML=liste.map(k=>'<button type="button" data-t="'+k+'" class="'+(k===tur?'on':'')+'">'+(TABS[k].g?GOOGLE_G:'')+TABS[k].ad+'</button>').join('');
+ $('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{tur=b.dataset.t;goster();});
+ $('b-takvim').hidden=!(tur==='etkinlik'||tur==='gorev');$('b-hedef').hidden=tur!=='hedef';
+ $('b-liste').hidden=!(tur==='gunluk'||tur==='haftalik');$('b-yonet').hidden=tur!=='yonet';
+ $('saatkutu').hidden=tur==='gorev';
+ $('liste-et').textContent=tur==='gunluk'?'Bugünün görevleri':'Bu haftanın hedefleri';
+ $('go').hidden=false;$('go').textContent=tur==='yonet'?'Kaydet':'Gönder';
+ if(tur==='yonet')kartlar();
+}
 const d=new Date();$('tarih').value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 goster();
 $('f').onsubmit=async e=>{
- e.preventDefault();const go=$('go'),m=$('msg');go.disabled=true;m.className='msg';m.textContent='Gönderiliyor…';
- const g=tur==='hedef'?{tur,baslik:$('hbaslik').value,aciklama:$('aciklama').value,sayi:$('sayi').value,birim:$('birim').value}
-  :{tur,baslik:$('baslik').value,tarih:$('tarih').value,saat:tur==='gorev'?'':$('saat').value,not:$('not').value};
+ e.preventDefault();const go=$('go'),m=$('msg');m.className='msg';
+ let g={tur};
+ if(tur==='hedef')g={tur,baslik:$('hbaslik').value,aciklama:$('aciklama').value,sayi:$('sayi').value,birim:$('birim').value};
+ else if(tur==='gunluk'||tur==='haftalik')g={tur,satirlar:$('satirlar').value};
+ else if(tur==='yonet'){g={tur,islemler:[...document.querySelectorAll('.kart')].map(k=>{const id=k.dataset.id,h=veri.find(x=>String(x.i)===id)||{};const dr=k.querySelector('.dr').value;return{id,durum:dr!==h.d?dr:'',ilerlet:bekleyen[id]||0,not:k.querySelector('.n').value};}).filter(o=>o.durum||o.ilerlet||o.not.trim())};}
+ else{if(!$('baslik').value.trim()||!$('tarih').value){m.className='msg hata';m.textContent='Başlık ve tarih gerekli.';return;}
+  g={tur,baslik:$('baslik').value,tarih:$('tarih').value,saat:tur==='gorev'?'':$('saat').value,not:$('not').value};}
+ if(tur==='hedef'&&!$('hbaslik').value.trim()){m.className='msg hata';m.textContent='Hedef adı gerekli.';return;}
+ if(tur==='yonet'&&!g.islemler.length){m.className='msg hata';m.textContent='Değişiklik yok.';return;}
+ go.disabled=true;m.textContent='Gönderiliyor…';
  g.initData=tg?tg.initData:'';
  try{
   const r=await fetch('/app/gonder',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(g)});
   const j=await r.json();
-  if(j.ok){m.textContent='Gönderildi ✓ Telegram’da onay sorusu birkaç saniye içinde gelecek.';setTimeout(()=>tg&&tg.close(),1200);}
+  if(j.ok){m.textContent='Gönderildi ✓ Telegram’da sonuç birkaç saniye içinde gelecek.';setTimeout(()=>tg&&tg.close(),1200);}
   else{m.className='msg hata';m.textContent=j.mesaj||'Hata';go.disabled=false;}
  }catch(x){m.className='msg hata';m.textContent='Bağlantı hatası, tekrar dene.';go.disabled=false;}
 };
-</script></body></html>`;
+</script></body></html>`.replace("__GOOGLE_G__", JSON.stringify(GOOGLE_G));
