@@ -7,19 +7,26 @@ jobs:
   t:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - working-directory: worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: npx wrangler@4 secret list
       - env:
-          T: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
         run: |
+          pip install -q requests
           python3 - <<'PY'
-          import json, os, urllib.request
-          def g(p):
-              r = urllib.request.Request("https://api.cloudflare.com/client/v4" + p, headers={"Authorization": "Bearer " + os.environ["T"]})
-              try:
-                  with urllib.request.urlopen(r) as y: return y.status, json.load(y)
-              except urllib.error.HTTPError as e: return e.code, {}
-          s, d = g("/accounts"); acc = d.get("result") or []
-          print("accounts", s, len(acc))
-          if acc:
-              s, d = g(f"/accounts/{acc[0]['id']}/storage/kv/namespaces")
-              print("kv namespaces", s, [n["title"] for n in d.get("result") or []])
+          import hashlib, hmac, json, os, time, urllib.parse, requests
+          t = os.environ["BOT_TOKEN"]
+          print("token bosluk iceriyor:", t != t.strip(), "uzunluk tutarli:", len(t) > 40)
+          d = {"auth_date": str(int(time.time())), "user": json.dumps({"id": 1})}
+          k = hmac.new(b"WebAppData", t.encode(), hashlib.sha256).digest()
+          d["hash"] = hmac.new(k, "\n".join(f"{a}={d[a]}" for a in sorted(d)).encode(), hashlib.sha256).hexdigest()
+          r = requests.post("https://poke-telegram-webhook.ediz-kacmaz19.workers.dev/app/gonder",
+                            json={"tur": "yok", "initData": urllib.parse.urlencode(d)}, timeout=20)
+          print("miniapp imza testi (400 = imza gecti, 401 = token farkli):", r.status_code)
           PY
