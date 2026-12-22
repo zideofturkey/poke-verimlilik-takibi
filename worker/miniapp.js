@@ -124,6 +124,22 @@ export async function miniAppGonder(request, env, ctx) {
   return json({ ok: true });
 }
 
+/** Kullanıcının KENDİ özetini döner: anahtar, imzası doğrulanmış kimlikten türer. */
+export async function miniAppOzet(request, env) {
+  const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
+  if (request.method !== "POST") return json({ ok: false, mesaj: "Sadece POST" }, 405);
+  let g;
+  try {
+    g = await request.json();
+  } catch (e) {
+    return json({ ok: false, mesaj: "Geçersiz istek" }, 400);
+  }
+  const kullanici = await initDataDogrula(g.initData, env.BOT_TOKEN);
+  if (!kullanici) return json({ ok: false, mesaj: "Telegram doğrulaması başarısız" }, 401);
+  const veri = env.OZET ? await env.OZET.get(`ozet:${kullanici.id}`, { type: "json" }) : null;
+  return json({ ok: true, veri });
+}
+
 export function miniAppSayfa() {
   return new Response(SAYFA, {
     headers: {
@@ -170,6 +186,7 @@ input,textarea,select{width:100%;padding:11px;border:1px solid transparent;borde
   <div class="ipucu">Sayı girersen +1 ilerlet ve ilerleme çubuğu çalışır.</div>
  </div>
  <div id="b-liste" hidden>
+  <div class="kart" id="ozet" hidden></div>
   <label id="liste-et"></label><textarea id="satirlar" rows="5" maxlength="1500"></textarea>
   <div class="ipucu">Her satır ayrı bir madde olur (en fazla 10).</div>
  </div>
@@ -186,16 +203,33 @@ const GRUP={etkinlik:['etkinlik','gorev'],gorev:['etkinlik','gorev'],hedef:['hed
 let f=Q.get('f')||'hepsi';if(!GRUP[f])f='hepsi';
 const liste=GRUP[f];let tur=(f==='hepsi')?'etkinlik':(f==='gorev'?'gorev':liste[0]);
 const $=id=>document.getElementById(id);
-let veri=[];try{const d=Q.get('d');if(d){const b=atob(d.replace(/-/g,'+').replace(/_/g,'/'));veri=JSON.parse(new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0))));}}catch(e){veri=[];}
+let veri=[],ozet=null,durum='yukleniyor';
 const bekleyen={};
 function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function kartlar(){
- if(!veri.length){$('kartlar').innerHTML='<div class="ipucu">Hedef bulunamadı. Telegram’da /hedef_guncelle ile yeniden aç.</div>';return;}
+ if(!veri.length){$('kartlar').innerHTML='<div class="ipucu">'+(durum==='yukleniyor'?'Güncel liste okunuyor…':durum==='hata'?'Liste okunamadı. Formu kapatıp tekrar aç.':'Hedef bulunamadı.')+'</div>';return;}
  $('kartlar').innerHTML=veri.map(h=>'<div class="kart" data-id="'+esc(h.i)+'"><b>'+esc(h.b)+'</b><div class="alt">'+esc(h.d)+(h.h!=null?' · '+esc(h.m||0)+' / '+esc(h.h)+' '+esc(h.u||''):'')+'</div>'
  +'<div class="sat"><select class="dr">'+['Bekliyor','İşleniyor','Tamamlandı','Yapılmadı'].map(x=>'<option'+(x===h.d?' selected':'')+'>'+x+'</option>').join('')+'</select>'
  +(h.h!=null&&h.k!=='sheet'?'<button type="button" class="art">+1 <span class="c"></span></button>':'')+'</div>'
  +'<input class="n" maxlength="200" placeholder="Not ekle (isteğe bağlı)"></div>').join('');
  document.querySelectorAll('.kart .art').forEach(b=>b.onclick=()=>{const id=b.closest('.kart').dataset.id;bekleyen[id]=(bekleyen[id]||0)+1;b.querySelector('.c').textContent='×'+bekleyen[id];});
+}
+const ROZET={'Yapıldı':'✅','Yapılmadı':'❌','Bekliyor':'⬜','Süresi Doldu':'⌛'};
+function ozetKutu(){
+ const k=$('ozet');const l=ozet&&(tur==='gunluk'?ozet.gunluk:tur==='haftalik'?ozet.haftalik:null);
+ if(tur!=='gunluk'&&tur!=='haftalik'){k.hidden=true;return;}
+ k.hidden=false;
+ if(!l){k.innerHTML='<div class="alt">'+(durum==='yukleniyor'?'Mevcut liste okunuyor…':'Mevcut liste okunamadı.')+'</div>';return;}
+ k.innerHTML='<b>'+(tur==='gunluk'?'Bugün listede':'Bu hafta listede')+' ('+l.length+')</b><div class="alt">'+(l.length?l.map(x=>(ROZET[x.d]||'•')+' '+esc(x.m)).join('<br>'):'Henüz bir şey yok.')+'<br><small>Son güncelleme '+esc(ozet.z)+'</small></div>';
+}
+async function ozetOku(){
+ try{
+  const r=await fetch('/app/ozet',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:tg?tg.initData:''})});
+  const j=await r.json();
+  if(!j.ok||!j.veri)throw 0;
+  ozet=j.veri;veri=ozet.hedefler||[];durum='hazir';
+ }catch(x){durum='hata';}
+ ozetKutu();if(tur==='yonet')kartlar();
 }
 function goster(){
  $('tabs').hidden=liste.length<2;
@@ -206,10 +240,10 @@ function goster(){
  $('saatkutu').hidden=tur==='gorev';
  $('liste-et').textContent=tur==='gunluk'?'Bugünün görevleri':'Bu haftanın hedefleri';
  $('go').hidden=false;$('go').textContent=tur==='yonet'?'Kaydet':'Gönder';
- if(tur==='yonet')kartlar();
+ ozetKutu();if(tur==='yonet')kartlar();
 }
 const d=new Date();$('tarih').value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-goster();
+goster();ozetOku();
 $('f').onsubmit=async e=>{
  e.preventDefault();const go=$('go'),m=$('msg');m.className='msg';
  let g={tur};

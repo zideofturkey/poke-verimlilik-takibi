@@ -69,7 +69,7 @@
  * içindeki mevcut "zaten cevaplanmış mı" kontrolleri fazladan mesaj
  * gitmesini zaten engelliyor (idempotent), bu yüzden çakışma riski yok.
  */
-import { miniAppGonder, miniAppSayfa } from "./miniapp.js";
+import { miniAppGonder, miniAppOzet, miniAppSayfa } from "./miniapp.js";
 
 const PANEL_ORIGIN = "https://poke-observability.ediz-kacmaz19.workers.dev";
 
@@ -166,6 +166,7 @@ export default {
       return panelYenile(request, env);
     }
     if (yol === "/app") return miniAppSayfa();
+    if (yol === "/app/ozet") return miniAppOzet(request, env);
     if (yol === "/app/gonder") return miniAppGonder(request, env, ctx);
 
     if (request.method !== "POST") {

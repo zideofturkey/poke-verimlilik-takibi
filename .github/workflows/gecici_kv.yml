@@ -7,8 +7,22 @@ jobs:
   t:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - run: pip install -q requests
       - env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        run: python ozet_yaz.py kur
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
+        run: |
+          pip install -q requests
+          python3 - <<'PY'
+          import hashlib, hmac, json, os, time, urllib.parse, requests
+          W = "https://poke-telegram-webhook.ediz-kacmaz19.workers.dev"
+          t = os.environ["BOT_TOKEN"]
+          def imzali(uid):
+              d = {"auth_date": str(int(time.time())), "user": json.dumps({"id": uid})}
+              k = hmac.new(b"WebAppData", t.encode(), hashlib.sha256).digest()
+              d["hash"] = hmac.new(k, "\n".join(f"{a}={d[a]}" for a in sorted(d)).encode(), hashlib.sha256).hexdigest()
+              return urllib.parse.urlencode(d)
+          for ad, i in (("sahip", imzali(int(os.environ["CHAT_ID"]))), ("yabanci", imzali(1)), ("imzasiz", "user=x&hash=y")):
+              r = requests.post(W + "/app/ozet", json={"initData": i}, timeout=20)
+              v = (r.json() or {}).get("veri")
+              print(ad, r.status_code, "veri yok" if not v else f"gunluk={len(v['gunluk'])} haftalik={len(v['haftalik'])} hedef={len(v['hedefler'])} z={v['z']}")
+          PY

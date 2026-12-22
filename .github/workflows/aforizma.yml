@@ -52,6 +52,17 @@ jobs:
           TASKS_CLIENT_SECRET: ${{ secrets.TASKS_CLIENT_SECRET }}
         run: python gonder.py takvim_kontrol
 
+      # Mini App'in "şu an ne var" özeti (Cloudflare KV). Başarısız olursa asıl işi bozmasın.
+      - name: Mini App özetini güncelle
+        if: success()
+        continue-on-error: true
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
+          SHEET_ID: ${{ secrets.SHEET_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: python ozet_yaz.py
+
       - name: service_account.json'ı sil (güvenlik)
         if: always()
         run: rm -f service_account.json
