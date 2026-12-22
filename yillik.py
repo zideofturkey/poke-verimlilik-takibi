@@ -268,11 +268,12 @@ def not_ekle(hedef_id, metin, kanal="telegram"):
     return d
 
 
-def ilerlet(hedef_id, kanal="telegram"):
+def ilerlet(hedef_id, kanal="telegram", adet=1):
+    """Manuel sayısal hedefi `adet` kadar ilerletir (tek okuma + tek yazma + tek olay)."""
     d = _hedef_bul(hedef_id)
     if not d or d["hedef"] is None or d.get("Kaynak") != "manuel":
         return None
-    yeni = min(d["hedef"], (d["mevcut"] or 0) + 1)
+    yeni = min(d["hedef"], (d["mevcut"] or 0) + max(1, int(adet)))
     _guncelle(d, **{"Mevcut Değer": yeni})
     d["mevcut"] = yeni
     _olay_yaz(d, "deger", f"Mevcut değer {yeni:g}/{d['hedef']:g}", kanal)

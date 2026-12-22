@@ -75,12 +75,10 @@ def _hedef_islem(arg):
         for tur, deger in sorted(liste, key=lambda x: {"ilerlet": 0, "not": 1, "durum": 2}.get(x[0], 3)):
             try:
                 if tur == "ilerlet":
-                    d = None
-                    for _ in range(min(int(deger), 12)):
-                        d = yillik.ilerlet(hid) or d
+                    d = yillik.ilerlet(hid, adet=min(int(deger), 12))
                     if d:
                         baslik = d["Başlık"]
-                        cikti.append(f"• {baslik}: +{int(deger)} → {d['mevcut']:g}/{d['hedef']:g}")
+                        cikti.append(f"• {baslik}: ilerleme → {d['mevcut']:g}/{d['hedef']:g}")
                     else:
                         cikti.append(f"• {hid}: ilerleme yazılamadı (sayısal/manuel değil ya da hedef yok)")
                 elif tur == "not":
@@ -90,7 +88,7 @@ def _hedef_islem(arg):
                     d = yillik.durum_ayarla(hid, deger)
                     cikti.append(f"• {d['Başlık']}: {deger}" if d else f"• {hid}: durum değişmedi")
             except Exception as e:  # noqa: BLE001
-                print(f"[komut] hedef_islem hatası: {type(e).__name__}")
+                print(f"[komut] hedef_islem hatası: {type(e).__name__} {getattr(getattr(e, 'response', None), 'status_code', '')}")
                 cikti.append(f"• {hid}: bir işlem yazılamadı")
     send_message("✅ Güncellendi\n\n" + "\n".join(cikti))
 
