@@ -22,6 +22,14 @@ KOMUTLAR = [
     ("iptal", "Bekleyen komutu iptal et"),
 ]
 
+MINIAPP_URL = "https://poke-telegram-webhook.ediz-kacmaz19.workers.dev/app"
+
+
+def _form_butonu(f):
+    """Mini App formunu açan buton (yalnızca özel sohbette çalışır)."""
+    return [[{"text": "📱 Formu aç", "web_app": {"url": f"{MINIAPP_URL}?f={f}"}}]]
+
+
 ETKINLIK_ORNEK = (
     "📅 Etkinliği tek mesajda yaz: tarih + (saat) + ad.\n\n"
     "Örnekler:\n"
@@ -29,7 +37,7 @@ ETKINLIK_ORNEK = (
     "• 25 Aralık 10:30 diş randevusu, not olarak sigorta kartını getir\n"
     "• 3 Ocak Ayşe'nin doğum günü  (saat yoksa tüm gün)\n"
     "• cuma görev: faturayı öde  (saatsiz “görev” → Google Görevler)\n\n"
-    "Eklemeden önce özeti gösterip onay isterim. Vazgeçmek için /iptal"
+    "Eklemeden önce özeti gösterip onay isterim. Formu da kullanabilirsin (aşağıdaki buton). Vazgeçmek için /iptal"
 )
 HEDEF_ORNEK = (
     "🎯 Yeni yıllık hedefi şu formatta yaz:\n"
@@ -87,7 +95,7 @@ def _calistir(komut, arg):
             takvime_ekle_oner("takvime ekle: " + arg)
         else:
             _bekleyen_yaz("etkinlik")
-            send_message(ETKINLIK_ORNEK)
+            send_message(ETKINLIK_ORNEK, buttons=_form_butonu("etkinlik"))
     elif komut == "takvim":
         takvim_sorgu_cevapla((arg + " " if arg else "bugün ") + "takvimimde ne var")
     elif komut == "hedefler":
@@ -97,7 +105,7 @@ def _calistir(komut, arg):
             yillik.hedef_ekle_oner(arg)
         else:
             _bekleyen_yaz("hedef")
-            send_message(HEDEF_ORNEK)
+            send_message(HEDEF_ORNEK, buttons=_form_butonu("hedef"))
     else:
         send_message("Bu komutu tanımıyorum.")
         _yardim()

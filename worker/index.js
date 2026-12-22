@@ -69,6 +69,8 @@
  * içindeki mevcut "zaten cevaplanmış mı" kontrolleri fazladan mesaj
  * gitmesini zaten engelliyor (idempotent), bu yüzden çakışma riski yok.
  */
+import { miniAppGonder, miniAppSayfa } from "./miniapp.js";
+
 const PANEL_ORIGIN = "https://poke-observability.ediz-kacmaz19.workers.dev";
 
 function panelCors(request) {
@@ -144,9 +146,12 @@ async function panelYenile(request, env) {
 
 export default {
   async fetch(request, env, ctx) {
-    if (new URL(request.url).pathname === "/panel-yenile") {
+    const yol = new URL(request.url).pathname;
+    if (yol === "/panel-yenile") {
       return panelYenile(request, env);
     }
+    if (yol === "/app") return miniAppSayfa();
+    if (yol === "/app/gonder") return miniAppGonder(request, env, ctx);
 
     if (request.method !== "POST") {
       return new Response("OK", { status: 200 });
