@@ -448,7 +448,7 @@ def saat_cikar(k):
 
 # ───────────────────────── Sorgular ─────────────────────────
 
-_TAKVIM_KELIMESI = r"\b(takvim\w*|ajanda\w*|calendar)"
+_TAKVIM_KELIMESI = r"\b(takvim\w*|ajanda\w*|calend[ae]r\w*|kalend[ae]r\w*)"
 _ETKINLIK_KELIMESI = r"\b(etkinlik\w*|toplantı\w*|randevu\w*)"
 _EKLE_FIILI = r"\b(ekle\w*|yaz\b|yazar\w*|kaydet\w*|oluştur\w*|koy\b|koyar\w*)"
 _DEGISTIR_FIILI = r"\b(sil\w*|iptal\w*|düzenle\w*|değiştir\w*|kaldır\w*)"
@@ -469,7 +469,15 @@ def takvime_ekle_mi(k):
     # içinde tesadüfen "takvim" geçse bile (ör. "günlük görevlere ekle: takvimi güncelle") takvime yönlenmez.
     if re.search(r"\b(günlük|bugünkü|haftalık)\s+(görev|hedef)|\b(görev|hedef)\w*\s+listem", k):
         return False
-    return bool(re.search(_TAKVIM_KELIMESI, k)) and bool(re.search(_EKLE_FIILI, k)) and not _liste_mi(k)
+    if _liste_mi(k) or not re.search(_EKLE_FIILI, k):
+        return False
+    if re.search(_TAKVIM_KELIMESI, k):
+        return True
+    # "etkinlik ekle: yarın 14:00 toplantı" (takvim kelimesi geçmese de açık bir etkinlik ekleme komutu)
+    bugun = datetime.datetime.now(TR_TZ).date()
+    return bool(re.search(r"\betkinlik\w*\s*[:,]?\s*(ekle\b|ekler\w*|oluştur\b)|\b(ekle|oluştur)\s*[:,]?\s*etkinlik", k)) \
+        and not re.search(_AYRI_KATEGORI, k) and "?" not in k \
+        and (tek_tarih_cikar(k, bugun) is not None or saat_cikar(k) is not None)
 
 
 def takvim_sorgu_mu(k):
@@ -558,7 +566,7 @@ def _baslik_temizle(metin, saat_var):
     if m:
         return m.group(1).strip()
     t = metin
-    t = re.sub(_TAKVIM_KELIMESI + r"\w*", " ", t, flags=re.I)
+    t = re.sub(_TAKVIM_KELIMESI + r"\w*['’]?\w*", " ", t, flags=re.I)
     t = re.sub(_EKLE_FIILI, " ", t, flags=re.I)
     t = re.sub(r"\b(öbür\s*gün|ertesi\s*gün|yarından\s*sonra|yarın|bugün|haftaya|gelecek|önümüzdeki|sonraki)\b", " ", t, flags=re.I)
     t = re.sub(r"\b(\d{1,2})\s+(" + "|".join(AYLAR) + r")\w*(\s+\d{4})?", " ", t, flags=re.I)
