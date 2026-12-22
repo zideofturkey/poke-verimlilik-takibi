@@ -279,6 +279,54 @@ def ilerlet(hedef_id, kanal="telegram"):
     return d
 
 
+def hedef_ekle_oner(metin):
+    """"başlık; açıklama; sayısal hedef" -> özet + onay (hangi yıl için). Yazma yalnızca onayla olur."""
+    parcalar = [x.strip() for x in re.split(r"\s*[;|]\s*", metin.strip()) if x.strip()]
+    if not parcalar or len(parcalar[0]) > 120:
+        send_message("Başlığı anlayamadım (en fazla 120 karakter). Örnek: 12 kitap oku; ayda bir kitap; 12 kitap")
+        return
+    baslik, not_, hedef, birim = parcalar[0], "", None, ""
+    sayi_re = re.compile(r"^(\d+(?:[.,]\d+)?)\s*(\S.*)?$")
+    kalan = parcalar[1:]
+    if len(kalan) == 1 and sayi_re.match(kalan[0]) and len(kalan[0].split()) <= 2:
+        m = sayi_re.match(kalan.pop(0)); hedef, birim = _sayi(m.group(1)), (m.group(2) or "").strip()
+    elif kalan:
+        not_ = kalan.pop(0)
+        if kalan and sayi_re.match(kalan[0]):
+            m = sayi_re.match(kalan[0]); hedef, birim = _sayi(m.group(1)), (m.group(2) or "").strip()
+    v = {"b": baslik, "n": not_[:300], "h": hedef, "u": birim[:20], "z": _simdi().isoformat()}
+    set_deger("yillik_ekle_bekleyen", json.dumps(v))
+    yil = _simdi().year
+    metin_o = f"🎯 Yeni yıllık hedef:\n\n{baslik}" + (f"\n📝 {not_}" if not_ else "") \
+        + (f"\n🔢 Hedef: {hedef:g} {birim}".rstrip() if hedef is not None else "")
+    yillar = [yil] + ([yil + 1] if _simdi().month == 12 else [])
+    butonlar = [[{"text": f"✅ {y} yılına ekle", "callback_data": f"yh_a_{y}"} for y in yillar],
+                [{"text": "❌ Vazgeç", "callback_data": "yh_x"}]]
+    send_message(metin_o + "\n\nHangi yıla ekleyeyim?", butonlar)
+
+
+def hedef_ekle_onayli(yil):
+    ham = get_deger("yillik_ekle_bekleyen")
+    if not ham:
+        send_message("Bekleyen bir hedef görünmüyor (süre dolmuş ya da zaten eklenmiş olabilir).")
+        return
+    try:
+        v = json.loads(ham)
+        if _simdi() - datetime.datetime.fromisoformat(v["z"]) > datetime.timedelta(hours=2):
+            raise ValueError
+    except Exception:  # noqa: BLE001
+        send_message("Bekleyen hedef süresi dolmuş, /yillik_hedef_ekle ile yeniden dene.")
+        return
+    set_deger("yillik_ekle_bekleyen", "")  # çift tıklamada iki kez eklenmesin
+    sira = max([int(_sayi(d.get("Sıra")) or 0) for d in hedefleri_oku(yil, canli=False)] + [0]) + 1
+    simdi = _zaman()
+    guvenli_append_row(_hedef_ws(), [
+        f"{yil}-{sira:02d}", yil, sira, v["b"], v["n"], "Bekliyor",
+        "" if v["h"] is None else v["h"], v["u"], "" if v["h"] is None else 0, "" if v["h"] is None else 0,
+        "manuel", "", "yok", simdi, simdi, ""])
+    send_message(f"🎯 Eklendi ({yil}): {v['b']}")
+
+
 def olaylari_oku(hedef_id=None):
     tum = _olay_ws().get_all_values()
     if not tum:
@@ -407,6 +455,8 @@ def callback_isle(veri):
         d = durum_ayarla(p[2], KOD[p[3]])
         send_message(_donustur_durum_mesaji(d, KOD[p[3]]) if d else "Hedefi bulamadım.")
         _yilsonu_devam_et()
+    elif islem == "a" and len(p) == 3 and p[2].isdigit():
+        hedef_ekle_onayli(int(p[2]))
     elif islem == "x":
         send_message("Tamam, dokunmadım.")
     elif islem == "n" and len(p) == 3:

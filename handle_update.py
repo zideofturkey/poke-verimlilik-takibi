@@ -1385,6 +1385,13 @@ def process_message(message):
         return
 
     metin_kucuk = text.lower()
+    # Slash komutları ve bekleyen komut girdisi (deterministik). Hata diğer akışı bozmasın.
+    try:
+        from komutlar import mesaj_isle as komut_isle
+        if komut_isle(text):
+            return
+    except Exception as e:  # noqa: BLE001
+        print(f"[komut] işlenemedi: {type(e).__name__}")
     # Yıllık hedefler (deterministik; yazma için SLM yok). Hata diğer akışı bozmasın.
     try:
         from yillik import mesaj_isle
