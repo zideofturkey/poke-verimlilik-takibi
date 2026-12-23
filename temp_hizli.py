@@ -1,5 +1,6 @@
 import hashlib, time, requests, common
-from common import get_sheet, get_gorevler_sheet, get_haftalik_sheet, get_haftalik_rutin_takip_sheet, satir_imzasi, bugun_str, hafta_baslangic_str, BOT_TOKEN, CHAT_ID
+from common import get_sheet, get_gorevler_sheet, get_haftalik_sheet, get_haftalik_rutin_takip_sheet, satir_imzasi, hafta_baslangic_str, BOT_TOKEN, CHAT_ID
+bugun_str = lambda: common.datetime.datetime.now(common.TR_TZ).strftime("%Y-%m-%d")
 W = "https://poke-telegram-webhook.ediz-kacmaz19.workers.dev/"
 H = {"X-Telegram-Bot-Api-Secret-Token": hashlib.sha256(f"poke-webhook:{BOT_TOKEN}".encode()).hexdigest()}
 g, h, r, t = get_gorevler_sheet(), get_haftalik_sheet(), get_haftalik_rutin_takip_sheet(), get_sheet()
