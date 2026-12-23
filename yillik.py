@@ -832,11 +832,16 @@ def panel_verisi(yil=None, tohum=True):
     # kontrol şeridi: ayın penceresinde GENEL "kontrol" olayı var mı?
     genel = [x["Zaman"][:10] for x in olaylar if x["HedefID"] == "GENEL" and x["Tür"] == "kontrol"]
     durumlar = []
+    # Takip sisteminin başladığı gün: daha önce kapanmış kontrol pencereleri "kaçırılmış" sayılmaz.
+    olusturma = [str(r.get("Oluşturma", ""))[:10] for r in _hedef_ws().get_all_records()]
+    baslangic = min([z for z in olusturma if z], default="")
     for i, ay in enumerate(KONTROL_AYLARI):
         bas = datetime.date(yil, ay, 1)
         son = datetime.date(yil, KONTROL_AYLARI[i + 1], 1) if i + 1 < len(KONTROL_AYLARI) else datetime.date(yil + 1, 1, 1)
         if any(bas.isoformat() <= z < son.isoformat() for z in genel):
             durumlar.append("yapildi")
+        elif baslangic > datetime.date(yil, ay, 7).isoformat():
+            durumlar.append("yok")  # soru ayın 1-7'sinde sorulur; o sırada sistem yoktu
         elif bugun >= son:
             durumlar.append("yapilmadi")
         else:
