@@ -29,7 +29,17 @@ jobs:
       # Ollama'nın kendisi artık Python içinde (common.py) ihtiyaç anında
       # kuruluyor - burada sadece model önbelleğini hazır tutuyoruz
       # (varsa hızlı restore, yoksa maliyeti Python tarafı üstleniyor).
+      # Model yalnızca serbest yazılan mesajlar ve SLM'li butonlar (yh_, koç) için gerekli.
+      # Aşağıdakilerde atlanır (basış başına ~15 sn kazanç). Yanlışlıkla atlanırsa
+      # common.py modeli kendisi indirir: yavaşlar ama bozulmaz.
       - name: Ollama model önbelleğini yükle (varsa) - sadece model dosyaları
+        if: >-
+          !(startsWith(github.event.client_payload.update.callback_query.data, 'gorev_') ||
+          startsWith(github.event.client_payload.update.callback_query.data, 'rutin_') ||
+          startsWith(github.event.client_payload.update.callback_query.data, 'haftarutin_') ||
+          startsWith(github.event.client_payload.update.callback_query.data, 'hedef_') ||
+          startsWith(github.event.client_payload.update.callback_query.data, 'sil_') ||
+          startsWith(github.event.client_payload.update.message.text, '/'))
         uses: actions/cache@v4
         with:
           path: ~/.ollama/models
