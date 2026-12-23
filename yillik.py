@@ -222,17 +222,26 @@ def _hedef_bul(hedef_id):
     return None
 
 
+def _esit(okunan, yazilan):
+    """Sheets 2.0'ı "2", 117.6'yı "117,6" gösterir: sayılar metin olarak değil değer olarak karşılaştırılır."""
+    if okunan == str(yazilan):
+        return True
+    a, b = _sayi(okunan), _sayi(yazilan)
+    return a is not None and b is not None and abs(a - b) < 1e-9
+
+
 def _guncelle(d, **alanlar):
     """Tek batch isteğiyle yazar ve okuyup doğrular (Sheets update'inin sessiz başarısız olduğu görüldü)."""
     ws = _hedef_ws()
     basl = ws.row_values(1)
-    degisen = dict(alanlar)
+    degisen = {k: int(v) if isinstance(v, float) and v.is_integer() else v for k, v in alanlar.items()}
     degisen["Güncelleme"] = _zaman()
     veri = [{"range": rowcol_to_a1(d["_satir"], basl.index(ad) + 1), "values": [[v]]} for ad, v in degisen.items()]
     for deneme in range(3):
-        ws.batch_update(veri, value_input_option="USER_ENTERED")
+        # gspread 6 verilen sözlüklerin "range" alanını yerinde değiştirir: her denemede KOPYA ver (yoksa 400)
+        ws.batch_update([dict(x) for x in veri], value_input_option="USER_ENTERED")
         satir = ws.row_values(d["_satir"])
-        if all((satir[basl.index(ad)] if basl.index(ad) < len(satir) else "") == str(v) for ad, v in degisen.items()):
+        if all(_esit(satir[basl.index(ad)] if basl.index(ad) < len(satir) else "", v) for ad, v in degisen.items()):
             return
         print(f"[yillik] güncelleme doğrulanamadı (deneme {deneme + 1})")
     raise RuntimeError("yillik güncelleme doğrulanamadı")
@@ -826,7 +835,7 @@ def panel_verisi(yil=None, tohum=True):
             "zaman": x["Zaman"], "tur": x["Tür"], "metin": x["Metin"], "durumAni": x["Durum Anı"],
             **({"kaynakDegeriAni": _sayi(x["Kaynak Değeri Anı"])} if _sayi(x["Kaynak Değeri Anı"]) is not None else {}),
             **({"tempoAni": x["Tempo Anı"]} if x["Tempo Anı"] else {}),
-        } for x in o][-30:]
+        } for x in o][-200:]
         cikti.append(h)
 
     # kontrol şeridi: ayın penceresinde GENEL "kontrol" olayı var mı?
