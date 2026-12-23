@@ -285,6 +285,12 @@ Takvim ekleme tanıma genişletildi: "Calender/Kalender" yazım hatası ve takvi
 
 - **Regresyon (aynı gece):** `komutlar.py`'den tanım bloğu silinmişti; komutlar `NameError` verip SLM'e düşüyor, `/gecmis_kalanlar` görev olarak kaydediliyordu. Geri getirildi. Slash komutu artık SLM'e asla düşmez; `kontrol.yml` her push'ta tanımsız adları yakalar. Test ederken yeşil koşu yetmez: logda `işlenemedi` aranmalı.
 
+### Anlık buton yolu (23 Aralık 2026)
+
+- Görev, rutin (telafi dahil), haftalık hedef ve haftalık rutin butonları `worker/hizli.js` içinde doğrudan Sheets'e yazılır. Hata olursa basış eski GitHub hattına devredilir. Silme, koç, yıllık hedef ve takvim butonları eski hatta.
+- **Davranış iki yerde:** `handle_update.process_callback` ile `hizli.js` (mesaj metinleri, imza, `log_to_sheet`) birlikte değiştirilmeli.
+- Worker secret'ları: `GOOGLE_SERVICE_ACCOUNT_JSON`, `SHEET_ID`, `CHAT_ID` (`worker_secret.yml` ile GitHub Secrets'tan aktarılır; anahtar değişirse tekrar çalıştır).
+
 ## Roadmap Durumu
 
 - Seviye 1 (✅ tamamlandı): mesaj/ton değişimi + en riskli rutin en üste sıralanır

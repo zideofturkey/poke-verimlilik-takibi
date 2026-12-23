@@ -70,6 +70,7 @@
  * gitmesini zaten engelliyor (idempotent), bu yüzden çakışma riski yok.
  */
 import { miniAppGonder, miniAppOzet, miniAppSayfa } from "./miniapp.js";
+import { hizliButon, hizliMi } from "./hizli.js";
 
 const PANEL_ORIGIN = "https://poke-observability.ediz-kacmaz19.workers.dev";
 
@@ -206,7 +207,7 @@ export default {
         }),
       }).catch((err) => console.log("Uyarı gönderilemedi:", err.message));
 
-      const dispatchPromise = fetch(
+      const devret = () => fetch(
         "https://api.github.com/repos/zideofturkey/poke-verimlilik-takibi/dispatches",
         {
           method: "POST",
@@ -230,7 +231,21 @@ export default {
         return iletilemedi();
       });
 
-      ctx.waitUntil(dispatchPromise);
+      // Görev/rutin/hedef butonları doğrudan burada işlenir; olmazsa GitHub'a devredilir.
+      if (update.callback_query && hizliMi(update.callback_query.data)) {
+        ctx.waitUntil(hizliButon(env, update.callback_query).then(async (bitti) => {
+          if (!bitti) return devret();
+          // Panel, webhook.yml'deki gibi hemen tazelensin.
+          const r = await fetch("https://api.github.com/repos/zideofturkey/poke-verimlilik-takibi/actions/workflows/panel_guncelle.yml/dispatches", {
+            method: "POST",
+            headers: { "Authorization": `Bearer ${env.GITHUB_TOKEN}`, "Accept": "application/vnd.github+json", "User-Agent": "poke-webhook-worker" },
+            body: JSON.stringify({ ref: "main" }),
+          });
+          if (!r.ok) console.log("Panel tetikleme hatasi:", r.status);
+        }));
+      } else {
+        ctx.waitUntil(devret());
+      }
     }
 
     return new Response("OK", { status: 200 });
