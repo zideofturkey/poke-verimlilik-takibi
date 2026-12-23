@@ -283,6 +283,8 @@ Takvim ekleme tanıma genişletildi: "Calender/Kalender" yazım hatası ve takvi
 - Kaybolan buton basışlarının ana nedeni Sheets 429 kotasıydı (19 Aralık'taki yeniden deneme ile çözüldü). Artık işlem çökerse (`webhook.yml`) ya da Worker GitHub'a iletemezse Telegram'a uyarı gider.
 - Model gerektirmeyen buton/komutlarda Ollama önbelleği atlanıyor. Kopan bağlantıda yalnızca Sheets okumaları tekrarlanıyor.
 
+- **Regresyon (aynı gece):** `komutlar.py`'den tanım bloğu silinmişti; komutlar `NameError` verip SLM'e düşüyor, `/gecmis_kalanlar` görev olarak kaydediliyordu. Geri getirildi. Slash komutu artık SLM'e asla düşmez; `kontrol.yml` her push'ta tanımsız adları yakalar. Test ederken yeşil koşu yetmez: logda `işlenemedi` aranmalı.
+
 ## Roadmap Durumu
 
 - Seviye 1 (✅ tamamlandı): mesaj/ton değişimi + en riskli rutin en üste sıralanır
