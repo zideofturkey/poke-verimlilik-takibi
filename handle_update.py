@@ -2563,9 +2563,18 @@ def _siniflandir_ve_isle(text, bekleyen):
         send_message(cevap)
 
 
+def _payload_oku():
+    """GÜVENLİK: mesaj içeriği ortam değişkeniyle GEÇİRİLMEZ - Actions, env bloğunu herkese açık
+    loga aynen basar. Olay dosyasından okunur. CLIENT_PAYLOAD yalnız yerel test içindir."""
+    yol = os.environ.get("GITHUB_EVENT_PATH")
+    if yol and not os.environ.get("CLIENT_PAYLOAD"):
+        with open(yol, encoding="utf-8") as f:
+            return json.load(f)["client_payload"]
+    return json.loads(os.environ["CLIENT_PAYLOAD"])
+
+
 def main():
-    payload_raw = os.environ["CLIENT_PAYLOAD"]
-    payload = json.loads(payload_raw)
+    payload = _payload_oku()
     update = payload["update"]
 
     if "update_id" in update:

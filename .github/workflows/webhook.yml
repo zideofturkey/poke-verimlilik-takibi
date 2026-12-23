@@ -53,7 +53,6 @@ jobs:
           SHEET_ID: ${{ secrets.SHEET_ID }}
           TASKS_CLIENT_ID: ${{ secrets.TASKS_CLIENT_ID }}
           TASKS_CLIENT_SECRET: ${{ secrets.TASKS_CLIENT_SECRET }}
-          CLIENT_PAYLOAD: ${{ toJson(github.event.client_payload) }}
         run: python handle_update.py
 
       # İşlem yarıda kalırsa sessiz kalmasın: kullanıcı tekrar basması gerektiğini bilsin.
