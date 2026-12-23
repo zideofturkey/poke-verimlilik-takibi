@@ -158,6 +158,55 @@ def _hedef_guncelle_ac():
                  "güncel listeyi okur.", buttons=_form_butonu("yonet", "📱 Hedefleri güncelle"))
 
 
+ETKINLIK_ORNEK = (
+    "📅 Etkinliği tek mesajda yaz: tarih + (saat) + ad.\n\n"
+    "Örnekler:\n"
+    "• yarın 14:00 müşteri toplantısı\n"
+    "• 25 Aralık 10:30 diş randevusu, not olarak sigorta kartını getir\n"
+    "• 3 Ocak Ayşe'nin doğum günü  (saat yoksa tüm gün)\n"
+    "• cuma görev: faturayı öde  (saatsiz “görev” → Google Görevler)\n\n"
+    "Eklemeden önce özeti gösterip onay isterim. Formu da kullanabilirsin (aşağıdaki buton). Vazgeçmek için /iptal"
+)
+HEDEF_ORNEK = (
+    "🎯 Yeni yıllık hedefi şu formatta yaz:\n"
+    "başlık; açıklama; sayısal hedef\n\n"
+    "Örnekler:\n"
+    "• 12 kitap oku; ayda bir kitap; 12 kitap\n"
+    "• Ehliyet al\n"
+    "• Maraton koş; yarım maraton olur; 1 koşu\n"
+    "(açıklama ve sayısal hedef isteğe bağlı)\n\n"
+    "Vazgeçmek için /iptal"
+)
+
+
+def _simdi():
+    return datetime.datetime.now(TR_TZ)
+
+
+def _bekleyen_yaz(k):
+    set_deger("slash_bekleyen", json.dumps({"k": k, "z": _simdi().isoformat()}))
+
+
+def _bekleyen_oku():
+    ham = get_deger("slash_bekleyen")
+    if not ham:
+        return None
+    try:
+        v = json.loads(ham)
+        if _simdi() - datetime.datetime.fromisoformat(v["z"]) > datetime.timedelta(minutes=15):
+            return None
+        return v
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _yardim():
+    satirlar = [f"/{ad} — {aciklama}" for ad, aciklama in KOMUTLAR]
+    send_message("🧭 Komutlar\n\n" + "\n".join(satirlar)
+                 + "\n\nYazma komutlarını argümansız çağırırsan örnek formatı gösteririm; "
+                   "istersen doğrudan yanına da yazabilirsin: /etkinlik_ekle yarın 14:00 toplantı")
+
+
 def _calistir(komut, arg):
     from takvim import takvime_ekle_oner, takvim_sorgu_cevapla
     import yillik

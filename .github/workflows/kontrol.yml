@@ -1,0 +1,19 @@
+name: Kod kontrolü (tanımsız ad)
+
+# Gerçek olay (23 Aralık 2026): bir düzenleme komutlar.py'den tanım bloğunu sildi;
+# derleme (py_compile) geçti, komutlar çalışırken NameError verdi. Bu kontrol onu yakalar.
+on:
+  push:
+    paths: ["**.py"]
+  workflow_dispatch:
+
+jobs:
+  pyflakes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pyflakes
+      - run: |
+          if python -m pyflakes *.py | grep -E "undefined name|used before|syntax"; then
+            echo "Tanımsız ad / sözdizimi hatası bulundu"; exit 1
+          fi

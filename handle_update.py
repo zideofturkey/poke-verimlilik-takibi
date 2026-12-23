@@ -96,6 +96,7 @@ from common import (
     get_deger,
     set_deger,
     TR_TZ,
+    hata_logla,
 )
 
 
@@ -1416,6 +1417,10 @@ def process_message(message):
             return
     except Exception as e:  # noqa: BLE001
         print(f"[komut] işlenemedi: {type(e).__name__}")
+        # Slash komutu serbest mesaj DEĞİLDİR: hata olursa SLM'e düşürme, söyle ve dur.
+        if text.startswith("/"):
+            send_message("⚠️ Bu komutu çalıştırırken bir hata oldu. Biraz sonra tekrar dener misin?")
+            return
     # Yıllık hedefler (deterministik; yazma için SLM yok). Hata diğer akışı bozmasın.
     try:
         from yillik import mesaj_isle
