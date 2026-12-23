@@ -203,6 +203,8 @@ const GRUP={etkinlik:['etkinlik','gorev'],gorev:['etkinlik','gorev'],hedef:['hed
 let f=Q.get('f')||'hepsi';if(!GRUP[f])f='hepsi';
 const liste=GRUP[f];let tur=(f==='hepsi')?'etkinlik':(f==='gorev'?'gorev':liste[0]);
 const $=id=>document.getElementById(id);
+function coktu(x){const m=$('msg');m.className='msg hata';m.textContent='Form hatası, kaydedilmedi: '+x;m.scrollIntoView({block:'nearest'});$('go').disabled=false;}
+window.onerror=x=>coktu(x);window.onunhandledrejection=e=>coktu(e.reason);
 let veri=[],ozet=null,durum='yukleniyor';
 const bekleyen={};
 function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
@@ -212,7 +214,7 @@ function kartlar(){
  +'<div class="sat"><select class="dr">'+['Bekliyor','İşleniyor','Tamamlandı','Yapılmadı'].map(x=>'<option'+(x===h.d?' selected':'')+'>'+x+'</option>').join('')+'</select>'
  +(h.h!=null&&h.k!=='sheet'?'<button type="button" class="art">+1 <span class="c"></span></button>':'')+'</div>'
  +'<input class="n" maxlength="200" placeholder="Not ekle (isteğe bağlı)"></div>').join('');
- document.querySelectorAll('.kart .art').forEach(b=>b.onclick=()=>{const id=b.closest('.kart').dataset.id;bekleyen[id]=(bekleyen[id]||0)+1;b.querySelector('.c').textContent='×'+bekleyen[id];});
+ document.querySelectorAll('#kartlar .art').forEach(b=>b.onclick=()=>{const id=b.closest('.kart').dataset.id;bekleyen[id]=(bekleyen[id]||0)+1;b.querySelector('.c').textContent='×'+bekleyen[id];});
 }
 const ROZET={'Yapıldı':'✅','Yapılmadı':'❌','Bekliyor':'⬜','Süresi Doldu':'⌛'};
 function ozetKutu(){
@@ -249,12 +251,12 @@ $('f').onsubmit=async e=>{
  let g={tur};
  if(tur==='hedef')g={tur,baslik:$('hbaslik').value,aciklama:$('aciklama').value,sayi:$('sayi').value,birim:$('birim').value};
  else if(tur==='gunluk'||tur==='haftalik')g={tur,satirlar:$('satirlar').value};
- else if(tur==='yonet'){g={tur,islemler:[...document.querySelectorAll('.kart')].map(k=>{const id=k.dataset.id,h=veri.find(x=>String(x.i)===id)||{};const dr=k.querySelector('.dr').value;return{id,durum:dr!==h.d?dr:'',ilerlet:bekleyen[id]||0,not:k.querySelector('.n').value};}).filter(o=>o.durum||o.ilerlet||o.not.trim())};}
+ else if(tur==='yonet'){g={tur,islemler:[...document.querySelectorAll('#kartlar .kart')].map(k=>{const id=k.dataset.id,h=veri.find(x=>String(x.i)===id)||{};const dr=k.querySelector('.dr').value;return{id,durum:dr!==h.d?dr:'',ilerlet:bekleyen[id]||0,not:k.querySelector('.n').value};}).filter(o=>o.durum||o.ilerlet||o.not.trim())};}
  else{if(!$('baslik').value.trim()||!$('tarih').value){m.className='msg hata';m.textContent='Başlık ve tarih gerekli.';return;}
   g={tur,baslik:$('baslik').value,tarih:$('tarih').value,saat:tur==='gorev'?'':$('saat').value,not:$('not').value};}
  if(tur==='hedef'&&!$('hbaslik').value.trim()){m.className='msg hata';m.textContent='Hedef adı gerekli.';return;}
  if(tur==='yonet'&&!g.islemler.length){m.className='msg hata';m.textContent='Değişiklik yok.';return;}
- go.disabled=true;m.textContent='Gönderiliyor…';
+ go.disabled=true;m.textContent='Gönderiliyor…';m.scrollIntoView({block:'nearest'});
  g.initData=tg?tg.initData:'';
  try{
   const r=await fetch('/app/gonder',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(g)});

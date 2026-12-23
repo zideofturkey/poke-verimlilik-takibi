@@ -56,6 +56,12 @@ def _kotaya_dayanikli_request(self, method, endpoint, *args, **kwargs):
         SHEETS_SAYAC["cagri"] += 1
         try:
             return _orijinal_gs_request(self, method, endpoint, *args, **kwargs)
+        except requests.exceptions.ConnectionError:
+            # Kopan bağlantı: yalnızca OKUMA tekrarlanır (yazma işlenmiş olabilir).
+            if method.lower() != "get" or deneme >= 2:
+                raise
+            print("Sheets bağlantısı koptu - okuma tekrar denenecek")
+            time.sleep(3)
         except APIError as e:
             kod = e.response.status_code if e.response is not None else None
             if kod != 429 or deneme == len(_429_BEKLEMELERI):
