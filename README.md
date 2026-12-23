@@ -277,6 +277,12 @@ Takvim ekleme tanıma genişletildi: "Calender/Kalender" yazım hatası ve takvi
 - Canlı özet: `ozet_yaz.py` (webhook/gonder/aforizma sonrası) KV `poke-ozet` içine `ozet:<CHAT_ID>` yazar; `POST /app/ozet` initData doğrulayıp yalnız o kimliğin anahtarını döner. Formlar linkte veri taşımaz. Finans değeri yazılmaz. KV güncellemesi ~1 dk gecikebilir; elle Sheet değişikliği en geç 15 dk'da yansır.
 - `/gecmis_kalanlar`: bugünden önceki bekleyen görevler, yalnız dünkü rutinler, geçmiş haftaların hedef/tekrarlayan işleri; süresi dolanlar ayrı buton (`gk_sd`).
 
+### Form kaydı, sessiz kayıplar ve hız (23 Aralık 2026)
+
+- "Hedefleri güncelle" formunda Kaydet hiç çalışmıyordu: gizli özet kutusu da `.kart` sınıfındaydı, gönderim kodu onda çöküyordu. Formlardaki beklenmeyen JS hataları artık ekranda görünüyor.
+- Kaybolan buton basışlarının ana nedeni Sheets 429 kotasıydı (19 Aralık'taki yeniden deneme ile çözüldü). Artık işlem çökerse (`webhook.yml`) ya da Worker GitHub'a iletemezse Telegram'a uyarı gider.
+- Model gerektirmeyen buton/komutlarda Ollama önbelleği atlanıyor. Kopan bağlantıda yalnızca Sheets okumaları tekrarlanıyor.
+
 ## Roadmap Durumu
 
 - Seviye 1 (✅ tamamlandı): mesaj/ton değişimi + en riskli rutin en üste sıralanır

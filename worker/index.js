@@ -195,6 +195,17 @@ export default {
     }
 
     if (update.callback_query || update.message) {
+      // GitHub'a iletilemezse mesaj kaybolur (Telegram'a 200 döndüğümüz için tekrar
+      // göndermez) - sessiz kalmayıp sahibine haber veriyoruz.
+      const iletilemedi = () => fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/sendMessage`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          chat_id: (update.message || update.callback_query.message).chat.id,
+          text: "⚠️ Son işlemin iletilemedi, kaydedilmedi. Tekrar dener misin?",
+        }),
+      }).catch((err) => console.log("Uyarı gönderilemedi:", err.message));
+
       const dispatchPromise = fetch(
         "https://api.github.com/repos/zideofturkey/poke-verimlilik-takibi/dispatches",
         {
@@ -212,9 +223,11 @@ export default {
       ).then(async (githubResp) => {
         if (!githubResp.ok) {
           console.log("GitHub dispatch hatasi:", await githubResp.text());
+          await iletilemedi();
         }
       }).catch((err) => {
         console.log("GitHub dispatch fetch hatasi:", err.message);
+        return iletilemedi();
       });
 
       ctx.waitUntil(dispatchPromise);
