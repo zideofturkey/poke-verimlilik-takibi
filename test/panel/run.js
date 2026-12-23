@@ -151,7 +151,7 @@ const T=ms=>new Promise(r=>setTimeout(r,ms));
  ok('Not + durum tek kayıtta, durum üstte, not altta',g.length===1&&m.join('|')==='Bekliyor → Yapılmadı|Beni kursa almadılar'&&g[0].querySelector('.zc-tur').textContent==='Durum + Not');
  click(w,d.getElementById('modalClose')); click(w,d.querySelector('.kontrol-adim'));
  ok('Sistem öncesi ay: ayrı durum ve açıklama',d.querySelector('.kontrol-adim.yok')&&d.getElementById('modalBody').textContent.includes('henüz yoktu'));
- ok('Bant ikonu bayraklı Poke ve dosya repoda',fs.existsSync(require('path').join(__dirname,'../../panel/assets/poke-bayrak.png'))&&true); ok('Bant img',d.querySelector('.yil-bant img.ikon').getAttribute('src')==='assets/poke-bayrak.png');
+ ok('Bant ikonu bayraklı Poke ve dosya repoda',fs.existsSync(require('path').join(__dirname,'../../panel/assets/poke-bayrak.png'))&&true); ok('Bant img',d.querySelector('.yil-bant img.ikon').getAttribute('src').split('?')[0]==='assets/poke-bayrak.png');
  const bos=mk(); Object.assign(bos.yillikHedefler,{yil:2027,yillar:[2026],hedefler:[],gecmisYillar:{2026:mk().yillikHedefler}});
  ({w,d,errs}=await ac(bos));
  ok('2027 boşken bölüm görünür ve Tümü çalışır',d.getElementById('yilSeritKart').style.display!=='none'&&d.getElementById('yilSatirlar').textContent.includes('henüz hedef yok')&&!d.querySelector('.yr-halka'));
