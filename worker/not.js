@@ -132,9 +132,11 @@ button.on,button.ana{background:var(--btn);color:var(--btx)}button[disabled]{opa
 .cips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.cips button{font-size:13px;padding:7px 10px}
 textarea{width:100%;padding:10px;border:0;border-radius:10px;background:var(--bg);color:var(--tx);font:inherit}
 .sat{display:flex;gap:8px;margin-top:8px}.sat .ana{flex:1}.msg{font-size:14px;color:var(--hint);min-height:20px;margin-top:6px}.hata{color:#c0392b}
-.tumu{width:100%}
+.tumu{width:100%}.filtre{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.filtre button{font-size:14px;padding:7px 12px}.filtre span{font-size:13px;color:var(--hint)}
 </style></head><body>
 <div class="tabs" id="tabs"></div>
+<div class="filtre" id="filtre" hidden><button id="fAc" data-is="filtre" aria-expanded="false">Filtrele</button><span id="sayi"></span></div>
+<div class="cips" id="fCips" hidden></div>
 <div id="liste"></div>
 <div class="msg" id="msg">Yükleniyor…</div>
 <script>
@@ -147,11 +149,27 @@ window.onerror=x=>mesaj('Form hatası: '+x,true);window.onunhandledrejection=e=>
 async function iste(yol,ek){const r=await fetch(yol,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({initData:tg?tg.initData:''},ek))});return r.json();}
 function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function trh(k){const p=k.tarih.split('-');return p[2]+'.'+p[1]+(k.tur==='gorev'?'':' haftası');}
+// Yapılanlar/Yapılmayanlar: ikisi de seçili ya da ikisi de boşsa durum elemesi yok. Notsuz hepsine ek koşul.
+const FILTRELER={yapilan:'Yapılanlar',yapilmayan:'Yapılmayanlar',notsuz:'Notsuz'};
+const secilen=new Set();let filtreAcik=false;
+const notlu=k=>!!(k.sebep||k.not);
+function uyar(k){
+  if(secilen.has('notsuz')&&notlu(k))return false;
+  if(secilen.has('yapilan')===secilen.has('yapilmayan'))return true;
+  return (k.durum==='Yapıldı')===secilen.has('yapilan');
+}
 function ciz(){
   const tek=ref&&veri.find(k=>k.r===ref);
   $('tabs').hidden=!!tek;
   $('tabs').innerHTML=Object.keys(TURLER).map(t=>'<button data-tab="'+t+'" class="'+(t===tur?'on':'')+'">'+TURLER[t]+'</button>').join('');
-  const l=tek?[tek]:veri.filter(k=>k.tur===tur);
+  const hepsi=veri.filter(k=>k.tur===tur);
+  // Düzenlenmekte olan kart filtre değişse de kaybolmaz.
+  const l=tek?[tek]:hepsi.filter(k=>k.r===acik||uyar(k));
+  $('filtre').hidden=!!tek;$('fCips').hidden=!!tek||!filtreAcik;
+  $('fAc').textContent='Filtrele'+(secilen.size?' ('+secilen.size+')':'');
+  $('fAc').className=secilen.size?'on':'';$('fAc').setAttribute('aria-expanded',filtreAcik);
+  $('fCips').innerHTML=Object.entries(FILTRELER).map(([a,ad])=>'<button data-filtre="'+a+'" class="'+(secilen.has(a)?'on':'')+'">'+ad+'</button>').join('');
+  $('sayi').textContent=secilen.size?l.length+' / '+hepsi.length+' kayıt':hepsi.length+' kayıt';
   $('liste').innerHTML=(l.map(k=>{
     const not=[k.sebep,k.not].filter(Boolean).join(' · ');
     let h='<div class="kart" data-r="'+k.r+'"><b>'+esc(k.ad)+'</b><div class="alt">'+esc(trh(k)+' · '+k.durum)+'</div>';
@@ -163,13 +181,15 @@ function ciz(){
       h+=(not?'<div class="nt">'+esc(not)+'</div>':'')+'<button data-is="ac">'+(not?'Notu düzenle':'Not ekle')+'</button>';
     }
     return h+'</div>';
-  }).join('')||'<div class="alt">Son 14 günde kayıt yok.</div>')+(tek?'<button class="tumu" data-is="tumu">Tüm kayıtları göster</button>':'');
+  }).join('')||'<div class="alt">'+(hepsi.length?'Filtreye uyan kayıt yok.':'Son 14 günde kayıt yok.')+'</div>')+(tek?'<button class="tumu" data-is="tumu">Tüm kayıtları göster</button>':'');
 }
 function ac(k){acik=k.r;secili=k.sebep;}
 document.addEventListener('click',async e=>{
   const b=e.target.closest('button');if(!b)return;
   const kart=b.closest('.kart'),k=kart&&veri.find(x=>x.r===kart.dataset.r);
   if(b.dataset.tab){tur=b.dataset.tab;acik=null;mesaj('');ciz();return;}
+  if(b.dataset.is==='filtre'){filtreAcik=!filtreAcik;ciz();return;}
+  if(b.dataset.filtre){const f=b.dataset.filtre;secilen.has(f)?secilen.delete(f):secilen.add(f);acik=null;mesaj('');ciz();return;}
   if(b.dataset.sebep){secili=secili===b.dataset.sebep?'':b.dataset.sebep;kart.querySelectorAll('[data-sebep]').forEach(x=>x.className=x.dataset.sebep===secili?'on':'');return;}
   if(b.dataset.is==='tumu'){ref=null;acik=null;mesaj('');ciz();return;}
   if(b.dataset.is==='ac'){ac(k);mesaj('');ciz();return;}

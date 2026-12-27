@@ -300,6 +300,7 @@ Takvim ekleme tanıma genişletildi: "Calender/Kalender" yazım hatası ve takvi
 
 - **Kapsam:** günlük görev, haftalık hedef, haftalık rutin (olumlu/olumsuz/cevapsız). Günlük rutinlerde yok; yıllık hedeflerin kendi notu var.
 - **Giriş yolları:** onay mesajının altındaki `Not ekle` butonu (hem anlık buton yolu hem yazıyla işaretleme) ve `/notlar` (son 14 gün, sekmeli form). Düzenleme ve silme aynı formda.
+- **Filtreler:** `/notlar` formunda `Filtrele` butonu: Yapılanlar, Yapılmayanlar (ikisi birden = hepsi), Notsuz (diğerleriyle birlikte uygulanır). Sekmeler arasında korunur.
 - **Veri:** `Notlar` sekmesi `[Tur, Tarih, Ad, Sebep, Not, Guncelleme]`, anahtar `(Tur, Tarih, Ad)`. Temizlik/arşiv işleri bu sekmeye dokunmaz; görev satırı silinse de not kalır.
 - **Kod:** `worker/not.js` (form + okuma/yazma, yalnız `CHAT_ID`), `worker/notref.js` ↔ `common.not_ref` (**AYNI kalmalı**). Bağlantıda görev adı değil yalnız özet taşınır.
 - **Panel:** detay pencerelerinde `Notu gör` + `Notlar` kartı.
