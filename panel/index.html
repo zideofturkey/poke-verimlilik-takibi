@@ -956,6 +956,20 @@
       <div class="pager" id="hedefGecmisPager"></div>
     </div>
 
+    <div class="section" id="notKart" style="display:none;">
+      <div class="section-head">
+        <h2>Notlar</h2>
+        <span class="empty-hint">Görev, haftalık hedef ve haftalık rutin notların &middot; tıkla: notu gör</span>
+      </div>
+      <div class="table-scroll">
+      <table class="log-table">
+        <thead><tr><th>Tarih</th><th>Kayıt</th><th></th></tr></thead>
+        <tbody id="notTablo"></tbody>
+      </table>
+      </div>
+      <div class="pager" id="notPager"></div>
+    </div>
+
     <div class="section" id="yilSeritKart" style="display:none;">
       <div class="section-head">
         <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
@@ -1167,6 +1181,18 @@
   }
   document.getElementById('modalClose').addEventListener('click', () => modalOverlay.classList.remove('open'));
   modalOverlay.addEventListener('click', e => { if (e.target === modalOverlay) modalOverlay.classList.remove('open'); });
+
+  // ---------- NOTLAR ----------
+  const NOT_TUR = { gorev: 'Günlük görev', hedef: 'Haftalık hedef', haftarutin: 'Haftalık rutin' };
+  const notMetni = n => [n.sebep, n.metin].filter(Boolean).join(' · ');
+  const notHtml = n => `<div style="white-space:pre-wrap; overflow-wrap:anywhere;">${esc(notMetni(n))}</div>`;
+  let notHaritasi = new Map();
+  const notAnahtari = (tur, tarih, ad) => JSON.stringify([tur, tarih, ad]);
+  // Detay satırı: not varsa "Notu gör" bağlantısı; tıklanınca altında açılır.
+  function notluSatir(tur, tarih, ad, durum) {
+    const n = notHaritasi.get(notAnahtari(tur, tarih, ad));
+    return `<div class="modal-item"><span>${esc(ad)}${n ? ` <details style="margin-top:4px;"><summary style="cursor:pointer; color:var(--navy); font-size:12px; font-weight:600;">Notu gör</summary>${notHtml(n)}</details>` : ''}</span>${durumBadge(durum)}</div>`;
+  }
 
   function durumBadge(durum) {
     if (durum === 'Yapıldı') return `<span class="badge ok">Yapıldı</span>`;
@@ -1779,9 +1805,9 @@
         div.addEventListener('mouseleave', () => tooltip.classList.remove('visible'));
 
         div.addEventListener('click', () => {
-          const gövde = birim.rutinler.map(r => `
-            <div class="modal-item"><span>${r.isim}</span>${durumBadge(r.durum)}</div>
-          `).join('');
+          const gövde = birim.rutinler.map(r => gunlukMu
+            ? `<div class="modal-item"><span>${r.isim}</span>${durumBadge(r.durum)}</div>`
+            : notluSatir('haftarutin', birim.tarih_iso, r.isim, r.durum)).join('');
           modalAc(trTarih(birim.tarih), gövde || `<p style="color:var(--text-muted);">Bu ${birimAdi} için kayıt yok.</p>`);
         });
 
@@ -1870,8 +1896,7 @@
             <td>${trTarih(g.tarih)} <span style="color:var(--text-muted); font-weight:500;">&middot; ${g.gunAdi}</span></td>
             <td>${yapilan}/${g.gorevler.length} görev tamamlandı</td>${DETAY_HUCRE}</tr>`;
         },
-        detay: g => modalAc(`${trTarih(g.tarih)} (${g.gunAdi})`, g.gorevler.map(t => `
-          <div class="modal-item"><span>${t.metin}</span>${durumBadge(t.durum)}</div>`).join('')),
+        detay: g => modalAc(`${trTarih(g.tarih)} (${g.gunAdi})`, g.gorevler.map(t => notluSatir('gorev', g.tarih_iso, t.metin, t.durum)).join('')),
       },
       haftalik: {
         kolon: 'Hafta',
@@ -1883,10 +1908,22 @@
             <td>${haftaTr(h.hafta)}</td>
             <td>${tutturulan}/${h.hedefler.length} hedef tutturuldu</td>${DETAY_HUCRE}</tr>`;
         },
-        detay: h => modalAc(haftaTr(h.hafta), h.hedefler.map(x => `
-          <div class="modal-item"><span>${x.hedef}</span>${durumBadge(x.durum)}</div>`).join('')),
+        detay: h => modalAc(haftaTr(h.hafta), h.hedefler.map(x => notluSatir('hedef', h.hafta, x.hedef, x.durum)).join('')),
       },
     };
+
+    const notlar = [...(veri.notlar || [])].sort((a, b) => b.tarih.localeCompare(a.tarih));
+    notHaritasi = new Map(notlar.map(n => [notAnahtari(n.tur, n.tarih, n.ad), n]));
+    document.getElementById('notKart').style.display = notlar.length ? '' : 'none';
+    sayfaliTablo('notTablo', 'notPager', SAYFA_BASI_KAYIT).yukle(notlar, (n, i) => `<tr class="log-row" data-i="${i}">
+      <td>${n.tur === 'gorev' ? new Date(n.tarih + 'T12:00:00').toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' }) : haftaTr(n.tarih)}</td>
+      <td>${esc(n.ad)} <span style="color:var(--text-muted); font-weight:500;">&middot; ${NOT_TUR[n.tur] || ''}</span></td>
+      <td style="text-align:right; color:var(--navy); font-weight:600;">Notu gör &rsaquo;</td></tr>`, BOS_SATIR);
+    document.getElementById('notTablo').addEventListener('click', e => {
+      const tr = e.target.closest('tr[data-i]');
+      const n = tr && notlar[tr.dataset.i];
+      if (n) modalAc(n.ad, notHtml(n));
+    });
 
     const hedefTablosu = sayfaliTablo('hedefGecmisTablo', 'hedefGecmisPager', SAYFA_BASI_KAYIT);
     let hedefModu = 'gunluk';

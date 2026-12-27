@@ -20,6 +20,7 @@ KOMUTLAR = [
     ("gunluk_gorev_ekle", "Bugüne günlük görev ekle"),
     ("haftalik_hedef_ekle", "Bu haftaya hedef ekle"),
     ("kalanlar", "Bugünkü kalan görev ve rutinleri işaretle"),
+    ("notlar", "Son 14 günün görev/hedef/haftalık rutinlerine not ekle"),
     ("gecmis_kalanlar", "Bugünden önce cevapsız kalanları işaretle"),
     ("haftalik_durum", "Haftalık hedeflerimin durumu"),
     ("hedefler", "Yıllık hedeflerim"),
@@ -256,6 +257,10 @@ def _calistir(komut, arg):
         _hedef_guncelle_ac()
     elif komut == "hedef_islem":
         _hedef_islem(arg)
+    elif komut == "notlar":
+        from common import NOT_URL
+        send_message("Son 14 günün işaretlenen ve cevapsız kalan kayıtları, sekmeler halinde.",
+                     buttons=[[{"text": "Notları aç", "web_app": {"url": NOT_URL}}]])
     elif komut == "formlar":
         send_message("📱 Formlar: etkinlik/görev (Google), günlük görev, haftalık hedef, yıllık hedef ve "
                      "hedef güncelleme tek yerde.", buttons=_form_butonu("hepsi", "📱 Formları aç"))

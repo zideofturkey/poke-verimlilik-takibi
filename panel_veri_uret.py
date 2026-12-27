@@ -402,6 +402,7 @@ def gunluk_gorev_gecmisi(kac_gun=30):
         d = datetime.datetime.strptime(tarih, "%Y-%m-%d")
         sonuc.append({
             "tarih": _tr_tarih(d),
+            "tarih_iso": tarih,  # notlar ISO tarihle eşleşiyor
             "gunAdi": ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"][d.weekday()],
             "gorevler": gruplu[tarih],
         })
@@ -438,7 +439,7 @@ def haftalik_hedef_gecmisi(kac_hafta=12):
     for i, r in enumerate(rows):
         hafta = r.get("HaftaBaslangic")
         if not hafta:
-            print(f"UYARI: haftalik_hedef_gecmisi - {i}. satırda HaftaBaslangic eksik/boş: {r}")
+            print(f"UYARI: haftalik_hedef_gecmisi - {i}. satırda HaftaBaslangic eksik/boş")
             continue
         gruplu.setdefault(hafta, []).append(
             {"hedef": r.get("HedefMetni", ""), "durum": r.get("Durum", "")}
@@ -627,6 +628,13 @@ def takvim_verisi():
             return None
 
 
+def not_listesi():
+    """Notlar sekmesi (worker/not.js yazar) - hiç temizlenmez. Panel Access arkasında."""
+    ws = get_sheet().spreadsheet.worksheet("Notlar")
+    return [{"tur": s[0], "tarih": s[1], "ad": s[2], "sebep": s[3], "metin": s[4]}
+            for s in (r + [""] * 5 for r in ws.get_all_values()[1:]) if s[0] and (s[3] or s[4])]
+
+
 def main():
     # ARŞİVLEME - veri üretiminden ÖNCE çalışmalı: canlı (kısa ömürlü)
     # sekmelerdeki güncel satırları kalıcı arşivlere yazıyoruz, sonra
@@ -667,6 +675,7 @@ def main():
         "haftalikRutinOranlari": haftalik_rutin_oranlari,
         "gunlukGorevGecmisi": gunluk_gorev_gecmisi(),
         "haftalikHedefGecmisi": haftalik_hedef_gecmisi(),
+        "notlar": not_listesi(),
         "workflowGecmisi": workflow_liste,
         "workflowTurOzet": workflow_tur_ozet,
         "kocKararlari": koc_kararlari(),

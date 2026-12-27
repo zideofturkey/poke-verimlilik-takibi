@@ -8,6 +8,8 @@
  * aynı günün aynı kaydı üzerine yazılır). Silme butonları bilerek burada YOK.
  * Loglara içerik yazılmaz.
  */
+import { notButonu } from "./notref.js";
+
 const DESEN = /^(?:(gorev|hedef|haftarutin)_\d+(?:_[0-9a-f]{5})?_(evet|hayir)|rutin_.+_(evet|hayir|telafi))$/;
 
 const ESKI_BUTON =
@@ -52,7 +54,7 @@ async function erisimJetonu(env) {
   return jeton.deger;
 }
 
-async function sheets(env, yol, yontem = "GET", govde) {
+export async function sheets(env, yol, yontem = "GET", govde) {
   const r = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${env.SHEET_ID.trim()}/values/${yol}`, {
     method: yontem,
     headers: { Authorization: `Bearer ${await erisimJetonu(env)}`, "Content-Type": "application/json" },
@@ -62,8 +64,8 @@ async function sheets(env, yol, yontem = "GET", govde) {
   return r.json();
 }
 
-const oku = async (env, sekme) => (await sheets(env, sekme)).values || [];
-const yaz = (env, aralik, satir) => sheets(env, `${aralik}?valueInputOption=RAW`, "PUT", { values: [satir] });
+export const oku = async (env, sekme) => (await sheets(env, sekme)).values || [];
+export const yaz = (env, aralik, satir) => sheets(env, `${aralik}?valueInputOption=RAW`, "PUT", { values: [satir] });
 
 async function imzaHesapla(kaynak, satir) {
   const ham = KAYNAK[kaynak].imza.map((i) => String(satir[i] || "").trim().toLowerCase()).join("|");
@@ -82,7 +84,7 @@ async function satirCoz(tum, kaynak, no, imza) {
 }
 
 // Türkiye sabit UTC+3
-const trZaman = () => new Date(Date.now() + 3 * 3600 * 1000).toISOString();
+export const trZaman = () => new Date(Date.now() + 3 * 3600 * 1000).toISOString();
 
 /** common.log_to_sheet: aynı gün + aynı ad varsa üzerine yaz, yoksa ekle. */
 async function takipYaz(env, ad, durum, detay = "", tarih) {
@@ -153,7 +155,7 @@ async function satirIsle(env, veri) {
   } else {
     mesaj = evet ? `✅ '${metin}' bu hafta için tamamlandı. Tebrikler!` : `Sorun değil, '${metin}' için hafta bitmeden hâlâ vaktin var 👍`;
   }
-  return { mesaj, ozet: [k.ozet, metin, durum] };
+  return { mesaj, ozet: [k.ozet, metin, durum], not: [kaynak, satir[0], metin] };
 }
 
 /** true: basış burada tamamen işlendi. false: eski yola devret. */
@@ -173,7 +175,10 @@ export async function hizliButon(env, cq) {
     await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/sendMessage`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ chat_id: env.CHAT_ID.trim(), text: sonuc.mesaj }),
+      body: JSON.stringify({
+        chat_id: env.CHAT_ID.trim(), text: sonuc.mesaj,
+        ...(sonuc.not ? { reply_markup: { inline_keyboard: [[await notButonu(...sonuc.not)]] } } : {}),
+      }),
     });
     if (sonuc.ozet) await ozetGuncelle(env, ...sonuc.ozet);
   } catch (e) {

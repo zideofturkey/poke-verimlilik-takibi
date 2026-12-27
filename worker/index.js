@@ -71,6 +71,7 @@
  */
 import { miniAppGonder, miniAppOzet, miniAppSayfa } from "./miniapp.js";
 import { hizliButon, hizliMi } from "./hizli.js";
+import { notListe, notKaydet, notSayfa } from "./not.js";
 
 const PANEL_ORIGIN = "https://poke-observability.ediz-kacmaz19.workers.dev";
 
@@ -167,6 +168,9 @@ export default {
       return panelYenile(request, env);
     }
     if (yol === "/app") return miniAppSayfa();
+    if (yol === "/app/not") return notSayfa();
+    if (yol === "/app/not/liste") return notListe(request, env);
+    if (yol === "/app/not/kaydet") return notKaydet(request, env, ctx);
     if (yol === "/app/ozet") return miniAppOzet(request, env);
     if (yol === "/app/gonder") return miniAppGonder(request, env, ctx);
 

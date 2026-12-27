@@ -1001,11 +1001,11 @@ def log_to_sheet(gorev, durum, detay="", tarih=None):
     for i, row in enumerate(rows[1:], start=2):
         if len(row) >= 3 and row[0] == bugun and row[2] == gorev:
             ws.update(values=[[bugun, saat, gorev, durum, detay]], range_name=f"A{i}:E{i}")
-            print(f"Sheets'te güncellendi (üzerine yazıldı): {gorev} | {durum} | {detay}")
+            print(f"Sheets'te güncellendi (üzerine yazıldı): {durum}")  # loglar herkese açık: içerik yok
             return
 
     ws.append_row([bugun, saat, gorev, durum, detay])
-    print(f"Sheets'e yazıldı: {gorev} | {durum} | {detay}")
+    print(f"Sheets'e yazıldı: {durum}")
 
 
 def satir_imzasi(*parcalar):
@@ -1114,6 +1114,20 @@ def send_message(text, buttons=None):
             print(f"Buton imzası eklenemedi ({e}), olduğu gibi gönderiliyor.")
         payload["reply_markup"] = {"inline_keyboard": buttons}
     requests.post(f"{BASE_URL}/sendMessage", json=payload)
+
+
+NOT_URL = "https://poke-telegram-webhook.ediz-kacmaz19.workers.dev/app/not"
+
+
+def not_ref(tur, tarih, ad):
+    """worker/notref.js notRef ile AYNI olmalı (tur: gorev|hedef|haftarutin)."""
+    ham = "|".join(str(p or "").strip().lower() for p in (tur, tarih, ad))
+    return hashlib.md5(ham.encode("utf-8")).hexdigest()[:10]
+
+
+def not_butonu(tur, tarih, ad, etiket="Not ekle"):
+    """Onay mesajının altındaki not formu butonu (bağlantıda görev adı taşınmaz)."""
+    return {"text": etiket, "web_app": {"url": f"{NOT_URL}?r={not_ref(tur, tarih, ad)}"}}
 
 
 def answer_callback(callback_query_id):

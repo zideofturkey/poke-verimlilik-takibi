@@ -296,6 +296,15 @@ Takvim ekleme tanıma genişletildi: "Calender/Kalender" yazım hatası ve takvi
 - **Davranış iki yerde:** `handle_update.process_callback` ile `hizli.js` (mesaj metinleri, imza, `log_to_sheet`) birlikte değiştirilmeli.
 - Worker secret'ları: `GOOGLE_SERVICE_ACCOUNT_JSON`, `SHEET_ID`, `CHAT_ID` (`worker_secret.yml` ile GitHub Secrets'tan aktarılır; anahtar değişirse tekrar çalıştır).
 
+### İşaretlenen kayıtlara not (27 Aralık 2026)
+
+- **Kapsam:** günlük görev, haftalık hedef, haftalık rutin (olumlu/olumsuz/cevapsız). Günlük rutinlerde yok; yıllık hedeflerin kendi notu var.
+- **Giriş yolları:** onay mesajının altındaki `Not ekle` butonu (hem anlık buton yolu hem yazıyla işaretleme) ve `/notlar` (son 14 gün, sekmeli form). Düzenleme ve silme aynı formda.
+- **Veri:** `Notlar` sekmesi `[Tur, Tarih, Ad, Sebep, Not, Guncelleme]`, anahtar `(Tur, Tarih, Ad)`. Temizlik/arşiv işleri bu sekmeye dokunmaz; görev satırı silinse de not kalır.
+- **Kod:** `worker/not.js` (form + okuma/yazma, yalnız `CHAT_ID`), `worker/notref.js` ↔ `common.not_ref` (**AYNI kalmalı**). Bağlantıda görev adı değil yalnız özet taşınır.
+- **Panel:** detay pencerelerinde `Notu gör` + `Notlar` kartı.
+- **Gizlilik:** repo public olduğu için Actions logları da public; görev adı/not metni loglara yazdırılmaz.
+
 ## Roadmap Durumu
 
 - Seviye 1 (✅ tamamlandı): mesaj/ton değişimi + en riskli rutin en üste sıralanır

@@ -69,7 +69,7 @@ def log_to_sheet(gorev, durum, detay=""):
             detay,
         ]
     )
-    print(f"Sheets'e yazıldı: {gorev} | {durum} | {detay}")
+    print(f"Sheets'e yazıldı: {durum}")
 
 
 # --- Telegram yardımcı fonksiyonlar ---

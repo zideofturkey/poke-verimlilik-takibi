@@ -97,6 +97,7 @@ from common import (
     set_deger,
     TR_TZ,
     hata_logla,
+    not_butonu,
 )
 
 
@@ -410,9 +411,10 @@ def process_callback(cq):
         ws.update_cell(satir_no, 4, durum)
         log_to_sheet(gorev_metni, durum, tarih=gorev_tarihi)
         if sonuc == "evet":
-            send_message(f"✅ '{gorev_metni}' kaydedildi. Tebrikler!")
+            mesaj = f"✅ '{gorev_metni}' kaydedildi. Tebrikler!"
         else:
-            send_message(f"Sorun değil, '{gorev_metni}' için yarın devam edelim 👍")
+            mesaj = f"Sorun değil, '{gorev_metni}' için yarın devam edelim 👍"
+        send_message(mesaj, buttons=[[not_butonu("gorev", gorev_tarihi, gorev_metni)]])
 
     elif callback_data.startswith("hedef_"):
         # format: hedef_<satır>_<imza>_evet/hayir ya da eski hedef_<satır>_evet/hayir
@@ -425,9 +427,10 @@ def process_callback(cq):
         durum = "Yapıldı" if sonuc == "evet" else "Yapılmadı"
         ws.update_cell(satir_no, 3, durum)
         if sonuc == "evet":
-            send_message(f"✅ '{hedef_metni}' tamamlandı olarak kaydedildi. Tebrikler!")
+            mesaj = f"✅ '{hedef_metni}' tamamlandı olarak kaydedildi. Tebrikler!"
         else:
-            send_message(f"Not aldım, '{hedef_metni}' yapılamamış — gelecek haftaya bakarsın 💪")
+            mesaj = f"Not aldım, '{hedef_metni}' yapılamamış — gelecek haftaya bakarsın 💪"
+        send_message(mesaj, buttons=[[not_butonu("hedef", satir[0], hedef_metni)]])
 
     elif callback_data.startswith("haftarutin_"):
         # format: haftarutin_<satır>_<imza>_evet/hayir ya da eski haftarutin_<satır>_evet/hayir
@@ -440,9 +443,10 @@ def process_callback(cq):
         durum = "Yapıldı" if sonuc == "evet" else "Yapılmadı"
         ws.update_cell(satir_no, 4, durum)
         if sonuc == "evet":
-            send_message(f"✅ '{rutin_isim}' bu hafta için tamamlandı. Tebrikler!")
+            mesaj = f"✅ '{rutin_isim}' bu hafta için tamamlandı. Tebrikler!"
         else:
-            send_message(f"Sorun değil, '{rutin_isim}' için hafta bitmeden hâlâ vaktin var 👍")
+            mesaj = f"Sorun değil, '{rutin_isim}' için hafta bitmeden hâlâ vaktin var 👍"
+        send_message(mesaj, buttons=[[not_butonu("haftarutin", satir[0], rutin_isim)]])
 
     elif callback_data.startswith("sil_"):
         # format: sil_gorev_<satır>_<imza> / sil_hedef_<satır>_<imza>.
@@ -1542,7 +1546,8 @@ def _gecmis_gorev_tamamla_isle(text):
     satir_no, satir = eslesme
     ws = get_gorevler_sheet()
     ws.update_cell(satir_no, 4, "Yapıldı")
-    send_message(f"✅ '{satir['GorevMetni']}' ({satir['Tarih']}) görevini yaptın olarak işaretledim, düzelttim!")
+    send_message(f"✅ '{satir['GorevMetni']}' ({satir['Tarih']}) görevini yaptın olarak işaretledim, düzelttim!",
+                 buttons=[[not_butonu("gorev", satir["Tarih"], satir["GorevMetni"])]])
 
 
 def _en_iyi_hedef_eslesmesini_bul(arama_metni, hafta=None):
@@ -2460,7 +2465,11 @@ def _siniflandir_ve_isle(text, bekleyen):
                         guvenli_append_row(ws_takip, [hafta, rutin_id, isim, "Yapıldı"])
 
             liste = ", ".join(f"'{i}'" for i in gunluk_eslesen + haftalik_eslesen)
-            send_message(f"✅ {liste} tamamlandı olarak kaydedildi. Tebrikler!")
+            # Haftalık rutinlere not eklenebilir (günlük rutinlere bilerek yok).
+            butonlar = [[not_butonu("haftarutin", hafta_baslangic_str(), isim,
+                                    "Not ekle" if len(haftalik_eslesen) == 1 else f"Not ekle: {isim}")]
+                        for isim in haftalik_eslesen]
+            send_message(f"✅ {liste} tamamlandı olarak kaydedildi. Tebrikler!", buttons=butonlar or None)
         else:
             send_message(
                 "Hangi rutinden bahsettiğini tam anlayamadım — akşam kontrolünde "
