@@ -14,4 +14,4 @@ jobs:
           CHAT_ID: ${{ secrets.CHAT_ID }}
           SHEET_ID: ${{ secrets.SHEET_ID }}
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
-        run: python temp_not_e2e.py
+        run: echo "$GOOGLE_SERVICE_ACCOUNT_JSON" > service_account.json && python temp_not_e2e.py
