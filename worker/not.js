@@ -6,7 +6,7 @@
  * Loglara içerik yazılmaz.
  */
 import { initDataDogrula } from "./miniapp.js";
-import { sheets, oku, yaz, trZaman } from "./hizli.js";
+import { sheets, okuCok, yaz, trZaman } from "./hizli.js";
 import { notRef } from "./notref.js";
 
 export const SEBEPLER = ["Zaman yetmedi", "Unuttum", "Enerjim yoktu", "Plan değişti"];
@@ -18,6 +18,11 @@ const KAYNAK = {
   haftarutin: { sekme: "HaftalikRutinTakip", ad: 2, durum: 3 },
 };
 
+// Kota dolduysa (429) form bunu bilip kendisi yeniden dener.
+const hataYaniti = (e, mesaj) => (/ 429$/.test(e.message)
+  ? json({ ok: false, mesgul: true, mesaj: "Google Sheets şu an yoğun, bir dakika sonra tekrar dene" }, 429)
+  : json({ ok: false, mesaj }, 502));
+
 const json = (o, s = 200) =>
   new Response(JSON.stringify(o), { status: s, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
 
@@ -27,10 +32,13 @@ const anahtar = (tur, tarih, ad) => JSON.stringify([tur, tarih, ad]);
 
 /** Son 14 günün işaretlenen/cevapsız kayıtları (+ istenen ref, yaşı ne olursa olsun). */
 export async function kayitlar(env, istenen) {
+  return (await oku_hepsi(env, istenen)).liste;
+}
+
+async function oku_hepsi(env, istenen) {
   const bugun = trZaman().slice(0, 10);
   const sinir = gunEkle(bugun, -13);
-  const [notSatirlari, ...tablolar] = await Promise.all(
-    ["Notlar", ...Object.values(KAYNAK).map((k) => k.sekme)].map((s) => oku(env, s)));
+  const [notSatirlari, ...tablolar] = await okuCok(env, ["Notlar", ...Object.values(KAYNAK).map((k) => k.sekme)]);
   const notlar = new Map(notSatirlari.slice(1).map((s) => [anahtar(s[0], s[1], s[2]), s]));
   const liste = [];
   const gorulen = new Set();
@@ -51,12 +59,11 @@ export async function kayitlar(env, istenen) {
       liste.push({ r, tur, tarih, ad, durum: durum === "Bekliyor" ? "Cevapsız" : durum, sebep: n?.[3] || "", not: n?.[4] || "" });
     }
   }
-  return liste.sort((x, y) => y.tarih.localeCompare(x.tarih));
+  return { liste: liste.sort((x, y) => y.tarih.localeCompare(x.tarih)), notSatirlari };
 }
 
 /** Aynı anahtar varsa üzerine yazar; sebep ve not boşsa siler. */
-export async function notYaz(env, kayit, sebep, metin) {
-  const tum = await oku(env, "Notlar");
+async function notYaz(env, tum, kayit, sebep, metin) {
   const i = tum.findIndex((s, n) => n > 0 && s[0] === kayit.tur && s[1] === kayit.tarih && s[2] === kayit.ad);
   const bos = !sebep && !metin;
   const satir = bos ? ["", "", "", "", "", ""]
@@ -84,7 +91,7 @@ export async function notListe(request, env) {
     return json({ ok: true, liste: await kayitlar(env, g.r), sebepler: SEBEPLER });
   } catch (e) {
     console.log("Not listesi hatası:", e.message);
-    return json({ ok: false, mesaj: "Liste okunamadı, biraz sonra tekrar dene" }, 502);
+    return hataYaniti(e, "Liste okunamadı, biraz sonra tekrar dene");
   }
 }
 
@@ -94,12 +101,13 @@ export async function notKaydet(request, env, ctx) {
   const sebep = SEBEPLER.includes(g.sebep) ? g.sebep : "";
   const metin = String(g.not || "").trim().slice(0, 500);
   try {
-    const kayit = (await kayitlar(env, g.r)).find((x) => x.r === g.r);
+    const { liste, notSatirlari } = await oku_hepsi(env, g.r);
+    const kayit = liste.find((x) => x.r === g.r);
     if (!kayit) return json({ ok: false, mesaj: "Bu kayıt artık bulunamıyor" }, 404);
-    await notYaz(env, kayit, sebep, metin);
+    await notYaz(env, notSatirlari, kayit, sebep, metin);
   } catch (e) {
     console.log("Not kaydı hatası:", e.message);
-    return json({ ok: false, mesaj: "Kaydedilemedi, tekrar dene" }, 502);
+    return hataYaniti(e, "Kaydedilemedi, tekrar dene");
   }
   // Panel hemen tazelensin.
   ctx.waitUntil(fetch("https://api.github.com/repos/zideofturkey/poke-verimlilik-takibi/actions/workflows/panel_guncelle.yml/dispatches", {
@@ -146,7 +154,16 @@ let ref=new URLSearchParams(location.search).get('r'),veri=[],sebepler=[],tur='g
 const $=id=>document.getElementById(id);
 function mesaj(t,hata){const m=$('msg');m.textContent=t;m.className='msg'+(hata?' hata':'');}
 window.onerror=x=>mesaj('Form hatası: '+x,true);window.onunhandledrejection=e=>mesaj('Bağlantı hatası, tekrar dene',true);
-async function iste(yol,ek){const r=await fetch(yol,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({initData:tg?tg.initData:''},ek))});return r.json();}
+const bekle=ms=>new Promise(c=>setTimeout(c,ms));
+// Kota dakikalık sıfırlanır: toplamda bir dakikayı aşacak kadar bekleyip dene.
+async function iste(yol,ek){
+  for(const sn of [5,10,20,30]){
+    const c=await tekIstek(yol,ek);if(!c.mesgul)return c;
+    mesaj('Google Sheets yoğun, kendiliğinden tekrar denenecek. Formu kapatma.');await bekle(sn*(window.HIZ||1000));
+  }
+  return tekIstek(yol,ek);
+}
+async function tekIstek(yol,ek){const r=await fetch(yol,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({initData:tg?tg.initData:''},ek))});return r.json();}
 function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function trh(k){const p=k.tarih.split('-');return p[2]+'.'+p[1]+(k.tur==='gorev'?'':' haftası');}
 // Yapılanlar/Yapılmayanlar: ikisi de seçili ya da ikisi de boşsa durum elemesi yok. Notsuz hepsine ek koşul.

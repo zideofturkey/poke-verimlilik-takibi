@@ -79,6 +79,33 @@ def _kotaya_dayanikli_request(self, method, endpoint, *args, **kwargs):
 
 gspread.http_client.HTTPClient.request = _kotaya_dayanikli_request
 
+
+def okuma_onbellegi_ac():
+    """Bu süreçte aynı okuma isteği Sheets'e bir kez gider (28 Aralık 2026).
+
+    Panel üretimi aynı sekmeleri ve sekme listesini tekrar tekrar okuyup dakikalık
+    60'lık kotanın 55'ini yiyordu; o sırada not kaydı ve butonlar 429 alıyordu.
+    Yazma olunca değer okumaları, yapı değişikliğinde (batchUpdate) her şey düşer.
+    Yalnızca kısa ömürlü, tek işlik süreçlerde kullan.
+    """
+    onbellek = {}
+    asil = gspread.http_client.HTTPClient.request
+
+    def istek(self, method, endpoint, *args, **kwargs):
+        if method.lower() == "get":
+            anahtar = (endpoint, repr(args), repr(sorted(kwargs.items())))
+            if anahtar not in onbellek:
+                onbellek[anahtar] = asil(self, method, endpoint, *args, **kwargs)
+            return onbellek[anahtar]
+        try:
+            return asil(self, method, endpoint, *args, **kwargs)
+        finally:
+            for a in list(onbellek):
+                if "/values" in a[0] or ("/values" not in endpoint and endpoint.endswith(":batchUpdate")):
+                    del onbellek[a]
+
+    gspread.http_client.HTTPClient.request = istek
+
 load_dotenv()  # Yerelde .env varsa oradan okur; Actions'ta zaten env var olarak gelir
 
 BOT_TOKEN = os.environ["BOT_TOKEN"]

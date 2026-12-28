@@ -12,6 +12,7 @@ import os
 import datetime
 import requests
 from common import (
+    okuma_onbellegi_ac,
     get_sheet,
     get_gorevler_sheet,
     get_haftalik_sheet,
@@ -697,4 +698,5 @@ def main():
 
 
 if __name__ == "__main__":
+    okuma_onbellegi_ac()
     main()

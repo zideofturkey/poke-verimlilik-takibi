@@ -55,7 +55,7 @@ async function erisimJetonu(env) {
 }
 
 export async function sheets(env, yol, yontem = "GET", govde) {
-  const r = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${env.SHEET_ID.trim()}/values/${yol}`, {
+  const r = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${env.SHEET_ID.trim()}/values${yol.startsWith(":") ? "" : "/"}${yol}`, {
     method: yontem,
     headers: { Authorization: `Bearer ${await erisimJetonu(env)}`, "Content-Type": "application/json" },
     body: govde ? JSON.stringify(govde) : undefined,
@@ -65,6 +65,9 @@ export async function sheets(env, yol, yontem = "GET", govde) {
 }
 
 export const oku = async (env, sekme) => (await sheets(env, sekme)).values || [];
+// Birden çok sekme, kotadan TEK okuma.
+export const okuCok = async (env, sekmeler) =>
+  (await sheets(env, `:batchGet?${sekmeler.map((s) => `ranges=${s}`).join("&")}`)).valueRanges.map((v) => v.values || []);
 export const yaz = (env, aralik, satir) => sheets(env, `${aralik}?valueInputOption=RAW`, "PUT", { values: [satir] });
 
 async function imzaHesapla(kaynak, satir) {
