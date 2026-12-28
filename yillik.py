@@ -803,6 +803,23 @@ def yillik_kontrol():
             fn(simdi)
         except Exception as e:  # noqa: BLE001 - yıllık hedef hatası diğer bildirimleri bozmasın
             print(f"[yillik] {fn.__name__} başarısız: {type(e).__name__}")
+            _hata_bildir(fn.__name__, simdi)
+
+
+def _hata_bildir(ad, simdi):
+    """Sessiz kalmasın: günde bir kez Telegram'a uyarı (akış 15 dk sonra yeniden dener)."""
+    anahtar, bugun = f"yillik_hata_{ad}", f"{simdi:%Y-%m-%d}"
+    try:
+        if get_deger(anahtar) == bugun:
+            return
+    except Exception:  # noqa: BLE001 - Sheets okunamıyorsa yine de uyar
+        pass
+    try:
+        send_message("⚠️ Yıllık hedef kontrolü hata verdi, 15 dakika sonra yeniden denenecek. "
+                     "Mesaj gelmezse Claude'a haber ver.")
+        set_deger(anahtar, bugun)
+    except Exception as e:  # noqa: BLE001
+        print(f"[yillik] hata uyarısı tamamlanamadı: {type(e).__name__}")
 
 
 # ───────────────────────── Panel verisi ─────────────────────────

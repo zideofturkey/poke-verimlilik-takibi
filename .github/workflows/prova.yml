@@ -1,0 +1,24 @@
+# Elle çalıştırılır. Mesajlar yalnız TEST botuna gider (common.TEST_MODU), Sheet'e yazılmaz.
+name: Prova - test botu
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  prova:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install requests gspread google-auth python-dotenv
+      - env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          TEST_BOT_TOKEN: ${{ secrets.TEST_BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
+          SHEET_ID: ${{ secrets.SHEET_ID }}
+          SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+        run: |
+          echo "$SERVICE_ACCOUNT_JSON" > service_account.json
+          python prova_yilsonu.py

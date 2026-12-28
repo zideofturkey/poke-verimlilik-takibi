@@ -108,7 +108,15 @@ def okuma_onbellegi_ac():
 
 load_dotenv()  # Yerelde .env varsa oradan okur; Actions'ta zaten env var olarak gelir
 
-BOT_TOKEN = os.environ["BOT_TOKEN"]
+# Test modu (28 Aralık 2026): POKE_TEST=1 iken her mesaj AYRI test botuna gider.
+# Test token'ı yoksa süreç durur - asıl sohbete asla düşülmez.
+TEST_MODU = os.environ.get("POKE_TEST") == "1"
+if TEST_MODU:
+    BOT_TOKEN = os.environ.get("TEST_BOT_TOKEN", "").strip()
+    if not BOT_TOKEN or BOT_TOKEN == os.environ.get("BOT_TOKEN", "").strip():
+        raise SystemExit("TEST_BOT_TOKEN eksik ya da asıl botun token'ı ile aynı")
+else:
+    BOT_TOKEN = os.environ["BOT_TOKEN"]
 CHAT_ID = os.environ["CHAT_ID"]
 SHEET_ID = os.environ["SHEET_ID"]
 CREDENTIALS_FILE = os.environ.get("CREDENTIALS_FILE", "service_account.json")
@@ -1133,7 +1141,7 @@ def callback_satirini_coz(kaynak, satir_no, imza):
 
 
 def send_message(text, buttons=None):
-    payload = {"chat_id": CHAT_ID, "text": text}
+    payload = {"chat_id": CHAT_ID, "text": f"PROVA · {text}" if TEST_MODU else text}
     if buttons:
         try:
             buttons = butonlara_imza_ekle(buttons)
