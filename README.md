@@ -304,6 +304,7 @@ Takvim ekleme tanıma genişletildi: "Calender/Kalender" yazım hatası ve takvi
 - **Veri:** `Notlar` sekmesi `[Tur, Tarih, Ad, Sebep, Not, Guncelleme]`, anahtar `(Tur, Tarih, Ad)`. Temizlik/arşiv işleri bu sekmeye dokunmaz; görev satırı silinse de not kalır.
 - **Kod:** `worker/not.js` (form + okuma/yazma, yalnız `CHAT_ID`), `worker/notref.js` ↔ `common.not_ref` (**AYNI kalmalı**). Bağlantıda görev adı değil yalnız özet taşınır.
 - **Panel:** detay pencerelerinde `Notu gör` + `Notlar` kartı.
+- **Kota (28 Aralık):** dakikalık 60 okuma kotası tüm süreçlerce paylaşılıyor. Panel üretimi `okuma_onbellegi_ac()` ile ~55 yerine ~18 istek yapıyor; not formu tek `batchGet` kullanıyor ve 429da kendisi yeniden deniyor. Yeni Sheets okuyan kodda `okuCok` tercih edilmeli.
 - **Gizlilik:** repo public olduğu için Actions logları da public; görev adı/not metni loglara yazdırılmaz.
 
 ## Roadmap Durumu
