@@ -159,16 +159,12 @@ const T=ms=>new Promise(r=>setTimeout(r,ms));
  ok('Oradan 2026 seçilebiliyor',d.querySelectorAll('.hedef-kart').length===5&&errs.length===0);
  }
  // --- Notlar
- ({w,d,errs}=await ac(mk()));
- ok('Not yokken Notlar kartı gizli',d.getElementById('notKart').style.display==='none'&&errs.length===0);
  const nv=mk(); nv.notlar=[{tur:'hedef',tarih:'2026-12-14',ad:'Hedef <A>',sebep:'Unuttum',metin:'<b>x</b>'},{tur:'gorev',tarih:'2026-12-19',ad:'Görev B',sebep:'',metin:'not'}];
  nv.gunlukGorevGecmisi[0].tarih_iso='2026-12-19'; nv.gunlukGorevGecmisi[0].gorevler=[{metin:'Görev B',durum:'Yapılmadı'},{metin:'Notsuz',durum:'Yapıldı'}];
  ({w,d,errs}=await ac(nv));
- const ns=[...d.querySelectorAll('#notTablo tr[data-i]')];
- ok('Notlar kartı: yeniden eskiye, Türkçe tarih',ns.length===2&&ns[0].textContent.includes('19 Aralık')&&ns[1].textContent.includes('14–20 Aralık')&&errs.length===0);
- click(w,ns[1]); const mb=d.getElementById('modalBody');
- ok('Not açılır, HTML kaçışlı',mb.textContent==='Unuttum · <b>x</b>'&&!mb.querySelector('b'));
- click(w,d.getElementById('modalClose')); click(w,d.querySelector('#hedefGecmisTablo tr[data-i]'));
+ ok('Ayrı not listesi yok, sayfa hatasız',!d.getElementById('notKart')&&errs.length===0);
+ const mb=d.getElementById('modalBody');
+ click(w,d.querySelector('#hedefGecmisTablo tr[data-i]'));
  ok('Gün detayında yalnız notlu görevde "Notu gör"',d.querySelectorAll('#modalBody summary').length===1&&d.querySelector('#modalBody summary').textContent==='Notu gör');
  console.log('\n'+(fails?fails+' TEST BAŞARISIZ':'TÜM TESTLER GEÇTİ'));process.exit(fails?1:0);
 })();

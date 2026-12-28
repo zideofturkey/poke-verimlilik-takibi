@@ -967,20 +967,6 @@
       <div id="yilSatirlar"></div>
     </div>
 
-    <div class="section" id="notKart" style="display:none;">
-      <div class="section-head">
-        <h2>Notlar</h2>
-        <span class="empty-hint">Görev, haftalık hedef ve haftalık rutin notların &middot; tıkla: notu gör</span>
-      </div>
-      <div class="table-scroll">
-      <table class="log-table">
-        <thead><tr><th>Tarih</th><th>Kayıt</th><th></th></tr></thead>
-        <tbody id="notTablo"></tbody>
-      </table>
-      </div>
-      <div class="pager" id="notPager"></div>
-    </div>
-
   </div>
 
   <!-- ============ YILLIK SEKME ============ -->
@@ -1183,7 +1169,6 @@
   modalOverlay.addEventListener('click', e => { if (e.target === modalOverlay) modalOverlay.classList.remove('open'); });
 
   // ---------- NOTLAR ----------
-  const NOT_TUR = { gorev: 'Günlük görev', hedef: 'Haftalık hedef', haftarutin: 'Haftalık rutin' };
   const notMetni = n => [n.sebep, n.metin].filter(Boolean).join(' · ');
   const notHtml = n => `<div style="white-space:pre-wrap; overflow-wrap:anywhere;">${esc(notMetni(n))}</div>`;
   let notHaritasi = new Map();
@@ -1912,18 +1897,7 @@
       },
     };
 
-    const notlar = [...(veri.notlar || [])].sort((a, b) => b.tarih.localeCompare(a.tarih));
-    notHaritasi = new Map(notlar.map(n => [notAnahtari(n.tur, n.tarih, n.ad), n]));
-    document.getElementById('notKart').style.display = notlar.length ? '' : 'none';
-    sayfaliTablo('notTablo', 'notPager', SAYFA_BASI_KAYIT).yukle(notlar, (n, i) => `<tr class="log-row" data-i="${i}">
-      <td>${n.tur === 'gorev' ? new Date(n.tarih + 'T12:00:00').toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' }) : haftaTr(n.tarih)}</td>
-      <td>${esc(n.ad)} <span style="color:var(--text-muted); font-weight:500;">&middot; ${NOT_TUR[n.tur] || ''}</span></td>
-      <td style="text-align:right; color:var(--navy); font-weight:600;">Notu gör &rsaquo;</td></tr>`, BOS_SATIR);
-    document.getElementById('notTablo').addEventListener('click', e => {
-      const tr = e.target.closest('tr[data-i]');
-      const n = tr && notlar[tr.dataset.i];
-      if (n) modalAc(n.ad, notHtml(n));
-    });
+    notHaritasi = new Map((veri.notlar || []).map(n => [notAnahtari(n.tur, n.tarih, n.ad), n]));
 
     const hedefTablosu = sayfaliTablo('hedefGecmisTablo', 'hedefGecmisPager', SAYFA_BASI_KAYIT);
     let hedefModu = 'gunluk';
