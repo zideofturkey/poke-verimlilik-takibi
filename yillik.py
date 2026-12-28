@@ -22,7 +22,7 @@ import gspread
 from gspread.utils import rowcol_to_a1
 
 from common import (TR_TZ, SLM_MODEL, get_deger, set_deger, get_sheet, guvenli_append_row,
-                    slm_sorgula)
+                    slm_sorgula, SLM_MODEL_KALITELI)
 from common import send_message as _send
 
 PORTFOY_SHEET_ID = "1zpFAXXxdpuxzEsTETY4ofhqZOmBPEHmCzkGbLQ9OTt0"  # kimlik bilgisi değil; erişim servis hesabı iznine bağlı
@@ -749,10 +749,16 @@ def degerlendirme_metni(yil):
             "Hedef adlarını kendi cümlende çevirmeden aynen yaz.\n\n"
             f"OLGULAR ({yil}):\n{olgu}\n\nGÖZLEM:"
         )
-        yorum = slm_sorgula(prompt, sicaklik=0.2, zaman_asimi=300, model=SLM_MODEL).strip()
-        if not yorum or _YASAK_OVGU.search(yorum) or not _sayilar_tutarli(yorum, f"{olgu} {ozet} {ayrintilar} {yil} {yil + 1}"):
-            print("[yillik] SLM gözlemi filtreden geçmedi: kullanılmıyor")
-            yorum = ""
+        izinli = f"{olgu} {ozet} {ayrintilar} {yil} {yil + 1}"
+        # Filtre aynı; reddedilirse bir kez de büyük modelle denenir. Loga yalnız NEDEN yazılır.
+        for model in (SLM_MODEL, SLM_MODEL_KALITELI):
+            aday = slm_sorgula(prompt, sicaklik=0.2, zaman_asimi=300, model=model).strip()
+            neden = ("boş" if not aday else "övgü sözcüğü" if _YASAK_OVGU.search(aday)
+                     else "olgularda olmayan sayı" if not _sayilar_tutarli(aday, izinli) else "")
+            if not neden:
+                yorum = aday
+                break
+            print(f"[yillik] SLM gözlemi reddedildi ({model}): {neden}")
     except Exception as e:  # noqa: BLE001
         print(f"[yillik] SLM yorumu üretilemedi: {type(e).__name__}")
     metin = ozet + "\n\n" + ayrintilar
