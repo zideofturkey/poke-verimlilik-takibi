@@ -96,7 +96,7 @@ const T=ms=>new Promise(r=>setTimeout(r,ms));
  ok('Metinler: "118% / 233% · %51"',kartlar[1].textContent.includes('118% / 233%')&&kartlar[1].textContent.includes('%51'));
  ok('"1 / 2 ülke"',kartlar[0].textContent.includes('1 / 2 ülke'));
  ok('XSS: son nottaki <script> kaçırıldı',!kartlar[0].querySelector('script') && kartlar[0].textContent.includes('<script>'));
- ok('Rozetler: İşleniyor=info, Bekliyor=mute, Tamamlandı=ok',kartlar[0].querySelector('.badge.info')&&kartlar[1].querySelector('.badge.mute')&&kartlar[3].querySelector('.badge.ok'));
+ ok('Rozetler: İşleniyor=info, Bekliyor=mute, Tamamlandı=ok',kartlar[0].querySelector('.yd.info')&&kartlar[1].querySelector('.yd.mute')&&kartlar[3].querySelector('.yd.ok'));
  ok('Tek yılda da açılır menü var (2026)',d.getElementById('yilSec')&&[...d.querySelectorAll('#yilSec option')].map(o=>o.value).join()==='2026');
  ok('Yıl sonu bandı (Aralık + açık hedef), yeni stil, eski uyarı metni yok',(new Date(Date.now()+(new Date().getTimezoneOffset()+180)*6e4).getMonth()===11)===!!d.querySelector('.yil-bant') && !d.getElementById('yilBant').textContent.includes('yıl sonu değerlendirmesini yap.'));
  click(w,kartlar[0]);

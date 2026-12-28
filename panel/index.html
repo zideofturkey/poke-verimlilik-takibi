@@ -35,6 +35,9 @@
     --fail: #C0392B;
     --fail-bg: #FBE4E1;
     --radius: 14px;
+    /* yıllık hedef durumları: dolgu (halka/çubuk) ve simge rengi */
+    --yd-ok: var(--navy); --yd-info: var(--teal); --yd-mute: #DFEBEF; --yd-fail: #E6BBA9;
+    --yd-info-ink: #2F9FB4; --yd-mute-ink: #9BB0BF; --yd-fail-ink: #B25B42;
     --gradient: linear-gradient(160deg, var(--teal) 0%, var(--blue-mid) 45%, var(--navy) 78%, var(--navy-deep) 100%);
   }
 
@@ -349,11 +352,10 @@
   .kontrol-seridi::before { content:""; position:absolute; left:28px; right:28px; top:17px; height:2px; background:var(--border); }
   .kontrol-adim { position:relative; display:flex; flex-direction:column; align-items:center; gap:6px; background:none; border:none; cursor:pointer; padding:0; font-family:'Inter',sans-serif; }
   .kontrol-nokta { width:26px; height:26px; border-radius:50%; background:var(--white); border:2px solid #C5D4DB; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; color:var(--white); position:relative; z-index:1; }
-  .kontrol-adim.yapildi .kontrol-nokta { background:var(--ok); border-color:var(--ok); }
-  .kontrol-adim.yapilmadi .kontrol-nokta { border-color:var(--fail); }
+  .kontrol-adim.yapildi .kontrol-nokta { background:var(--navy); border-color:var(--navy); }
+  .kontrol-adim.yapilmadi .kontrol-nokta { border-color:var(--yd-fail); }
   .kontrol-adim.yok .kontrol-nokta { border-style:dashed; }
   .kontrol-adim.simdi .kontrol-nokta { box-shadow: 0 0 0 4px rgba(89,176,211,0.28); border-color: var(--navy); }
-  .kontrol-adim.simdi.yapildi .kontrol-nokta { border-color: var(--ok); }
   .kontrol-ay { font-size:11.5px; font-weight:600; color:var(--text-muted); }
   .kontrol-adim.simdi .kontrol-ay { color: var(--navy); }
 
@@ -362,7 +364,7 @@
   .hedef-kart:hover { box-shadow: 0 8px 22px rgba(27,58,92,0.09); transform: translateY(-1px); }
   .hk-ust { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
   .hk-baslik { font-family:'Poppins',sans-serif; font-weight:600; font-size:14.5px; color:var(--text-primary); line-height:1.35; min-width:0; overflow-wrap:anywhere; }
-  .hk-ust .badge { flex-shrink:0; }
+  .hk-ust .yd { flex-shrink:0; }
   .hk-not { font-size:12.5px; color:var(--text-secondary); margin-top:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .hk-ilerleme { margin-top:12px; }
   .hk-bar { position:relative; }
@@ -370,10 +372,11 @@
   .hk-bar .bar-fill { min-width:0; }
   .hk-isaret { position:absolute; top:-4px; width:2px; height:16px; background:var(--navy-deep); border-radius:2px; opacity:.7; transform:translateX(-1px); }
   .hk-meta { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:7px; font-size:12px; color:var(--text-secondary); font-weight:600; flex-wrap:wrap; }
-  .tempo-etiket { font-size:11px; font-weight:600; padding:2px 8px; border-radius:999px; white-space:nowrap; }
-  .tempo-etiket.onde { background:var(--ok-bg); color:var(--ok); }
-  .tempo-etiket.uyumlu { background:#E3F0F8; color:#2F7FA8; }
-  .tempo-etiket.geride { background:var(--warn-bg); color:var(--warn); }
+  .tempo-etiket { display:inline-flex; align-items:center; gap:4px; font-size:11.5px; font-weight:600; color:var(--text-secondary); white-space:nowrap; }
+  .tempo-etiket::before { font-size:13px; line-height:1; }
+  .tempo-etiket.onde::before { content:"↗"; color:var(--navy); }
+  .tempo-etiket.uyumlu::before { content:"→"; color:var(--yd-info-ink); }
+  .tempo-etiket.geride::before { content:"↘"; color:var(--yd-fail-ink); }
   .hk-son { margin-top:10px; font-size:12px; color:var(--text-muted); display:flex; justify-content:space-between; gap:10px; align-items:center; }
   .hk-son span.metin { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
   .hk-zc { color:var(--navy); font-weight:600; white-space:nowrap; flex-shrink:0; }
@@ -384,7 +387,7 @@
   .zc-olay { position:relative; padding:0 0 14px; }
   .zc-olay::before { content:""; position:absolute; left:-18px; top:5px; width:10px; height:10px; border-radius:50%; background:var(--white); border:2px solid var(--blue-mid); }
   .zc-olay.t-durum::before { border-color: var(--navy); }
-  .zc-olay.t-kontrol::before { border-color: var(--ok); }
+  .zc-olay.t-kontrol::before { border-color: var(--blue-mid); background: var(--blue-mid); }
   .zc-olay.t-deger::before { border-color: var(--teal); }
   .zc-ust { font-size:11.5px; color:var(--text-muted); font-weight:600; display:flex; gap:8px; align-items:center; }
   .zc-tur { text-transform:uppercase; letter-spacing:.04em; font-size:10.5px; color:var(--text-secondary); }
@@ -405,15 +408,18 @@
   .yil-ozet-bar { display:flex; gap:3px; height:8px; }
   .yil-ozet-bar .seg { border-radius:999px; min-width:8px; }
   .yil-ozet-bar .seg.bos { flex:1; background:#EAF3F4; }
-  .seg.ok, .d.ok { background: var(--ok); }
-  .seg.info, .d.info { background: #59B0D3; }
-  .seg.mute, .d.mute { background: #C5D4DB; }
-  .seg.fail, .d.fail { background: var(--fail); }
+  .seg.ok { background: var(--yd-ok); }
+  .seg.info { background: var(--yd-info); }
+  .seg.mute { background: var(--yd-mute); }
+  .seg.fail { background: var(--yd-fail); }
   .yil-ozet-leg { display:flex; flex-wrap:wrap; gap:6px 18px; margin-top:10px; font-size:12.5px; color:var(--text-secondary); }
   .yil-ozet-leg span { display:inline-flex; align-items:center; gap:6px; font-weight:500; }
   .yil-ozet-leg b { color:var(--text-primary); font-weight:700; }
   .yil-ozet-leg .sifir { opacity:.5; }
-  .yil-ozet-leg .d { width:8px; height:8px; border-radius:50%; }
+  /* durum simgeleri: çerçevesiz */
+  .ds { width:13px; height:13px; flex:none; fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
+  .ds.ok { color:var(--yd-ok); } .ds.info { color:var(--yd-info-ink); } .ds.mute { color:var(--yd-mute-ink); } .ds.fail { color:var(--yd-fail-ink); }
+  .yd { display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:600; color:var(--text-secondary); white-space:nowrap; }
 
   /* ---- Yıllık: yıl sonu bandı (Poke renkleri) ---- */
   .yil-bant {
@@ -432,31 +438,29 @@
   .yr { display:flex; gap:40px; align-items:center; }
   .yr-sol { flex:none; width:190px; display:flex; flex-direction:column; align-items:center; gap:10px; }
   .yr-halka circle.dilim { cursor:pointer; transition: opacity .15s ease, stroke-width .15s ease; }
-  .yr-halka .dilim.ok { stroke:var(--ok); } .yr-halka .dilim.info { stroke:#59B0D3; }
-  .yr-halka .dilim.mute { stroke:#C5D4DB; } .yr-halka .dilim.fail { stroke:var(--fail); }
+  .yr-halka .dilim.ok { stroke:var(--yd-ok); } .yr-halka .dilim.info { stroke:var(--yd-info); }
+  .yr-halka .dilim.mute { stroke:var(--yd-mute); } .yr-halka .dilim.fail { stroke:var(--yd-fail); }
   .yr-buyuk { font-family:'Poppins',sans-serif; font-weight:700; font-size:30px; fill:var(--navy-deep); }
   .yr-kucuk { font-family:'Inter',sans-serif; font-size:11px; fill:var(--text-muted); }
   .yr-leg { display:flex; flex-wrap:wrap; justify-content:center; gap:4px; }
   .yr-leg button { display:inline-flex; align-items:center; gap:5px; border:1px solid transparent; background:none; border-radius:999px; padding:2px 8px; cursor:pointer; font-family:'Inter',sans-serif; font-size:11.5px; font-weight:600; color:var(--text-secondary); }
   .yr-leg button.secili { border-color:var(--border); background:var(--bg); }
-  .yr-leg .d { width:8px; height:8px; border-radius:50%; }
   .yr-liste { flex:1; min-width:0; border-left:1px solid var(--border); padding-left:24px; }
   .yr-satir { display:flex; align-items:center; gap:12px; padding:8px 10px; border-radius:10px; cursor:pointer; transition: opacity .15s ease, background .15s ease; }
   .yr-satir:hover { background:#F6FBFB; }
   .yr-baslik { font-family:'Poppins',sans-serif; font-weight:600; font-size:13.5px; color:var(--text-primary); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
   .yr-deger { margin-left:auto; flex:none; font-size:12.5px; font-weight:600; color:var(--text-muted); }
-  .yr-ikon { width:20px; height:20px; border-radius:50%; flex:none; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; color:var(--white); box-sizing:border-box; }
-  .yr-ikon.ok { background:var(--ok); } .yr-ikon.fail { background:var(--fail); }
-  .yr-ikon.mute { border:2px solid #A9BAC6; }
-  .yr-ikon.info { border:2px solid #59B0D3; background:radial-gradient(circle, #59B0D3 0 4.5px, transparent 5px); }
+  .yr-ikon { width:18px; height:18px; flex:none; display:flex; align-items:center; justify-content:center; }
+  .yr-ikon .ds { width:16px; height:16px; }
   /* durum seçimi: seçilen grup parlar, diğerleri geri çekilir */
   [data-secili] [data-durum] { opacity:.28; }
   [data-secili="ok"] [data-durum="ok"], [data-secili="info"] [data-durum="info"],
   [data-secili="mute"] [data-durum="mute"], [data-secili="fail"] [data-durum="fail"] { opacity:1; }
-  [data-secili="ok"] .yr-satir[data-durum="ok"] { background:var(--ok-bg); }
-  [data-secili="info"] .yr-satir[data-durum="info"] { background:#E3F2F8; }
-  [data-secili="mute"] .yr-satir[data-durum="mute"] { background:#EEF4F6; }
-  [data-secili="fail"] .yr-satir[data-durum="fail"] { background:var(--fail-bg); }
+  [data-secili] .yr-satir[data-durum] { transition: opacity .15s ease, background .15s ease; }
+  [data-secili="ok"] .yr-satir[data-durum="ok"],
+  [data-secili="info"] .yr-satir[data-durum="info"],
+  [data-secili="mute"] .yr-satir[data-durum="mute"],
+  [data-secili="fail"] .yr-satir[data-durum="fail"] { background:#EEF6F8; }
   .yil-ozet-bar .seg, .yil-ozet-leg [data-filtre] { cursor:pointer; }
   .hm-tooltip.ipucu { white-space:pre-line; width:max-content; max-width:min(280px, 80vw); line-height:1.5; z-index:200; }
   .kd-hedef { font-family:'Poppins',sans-serif; font-weight:600; font-size:13px; color:var(--navy-deep); margin:14px 0 6px; }
@@ -1351,8 +1355,13 @@
   const YIL_DURUM_SINIFI = { 'Tamamlandı': 'ok', 'İşleniyor': 'info', 'Bekliyor': 'mute', 'Yapılmadı': 'fail' };
   const KONTROL_AY_NO = { 'Ocak':1,'Şubat':2,'Mart':3,'Nisan':4,'Mayıs':5,'Haziran':6,'Temmuz':7,'Ağustos':8,'Eylül':9,'Ekim':10,'Kasım':11,'Aralık':12 };
 
+  const DURUM_CIZIMI = { ok: 'M2.5 8.5l3.8 3.8L13.5 4.5', info: 'M3 13v-3M8 13V6.5M13 13V3', mute: 'M3.5 8h9', fail: 'M4 4l8 8M12 4l-8 8' };
+  function durumSimge(sinif) {
+    return `<svg class="ds ${sinif}" viewBox="0 0 16 16" aria-hidden="true"><path d="${DURUM_CIZIMI[sinif]}"/></svg>`;
+  }
   function yillikBadge(durum) {
-    return `<span class="badge ${YIL_DURUM_SINIFI[durum] || 'mute'}">${esc(durum)}</span>`;
+    const sinif = YIL_DURUM_SINIFI[durum] || 'mute';
+    return `<span class="yd ${sinif}">${durumSimge(sinif)}${esc(durum)}</span>`;
   }
   function sayiYaz(v) {
     return Number(v).toLocaleString('tr-TR', { maximumFractionDigits: 1 });
@@ -1444,7 +1453,7 @@
     return `<svg class="yr-halka" width="150" height="150" viewBox="0 0 150 150" role="img" aria-label="${toplam} hedeften ${tamam} tanesi tamamlandı">${dilimler}
         <text class="yr-buyuk" x="75" y="78" text-anchor="middle">${tamam}/${toplam}</text>
         <text class="yr-kucuk" x="75" y="97" text-anchor="middle">tamamlandı</text></svg>
-      <div class="yr-leg">${DURUMLAR.filter(d => say[d[1]]).map(d => `<button type="button" data-filtre="${d[1]}"><i class="d ${d[1]}"></i>${say[d[1]]} ${d[2]}</button>`).join('')}</div>`;
+      <div class="yr-leg">${DURUMLAR.filter(d => say[d[1]]).map(d => `<button type="button" data-filtre="${d[1]}">${durumSimge(d[1])}${say[d[1]]} ${d[2]}</button>`).join('')}</div>`;
   }
 
   function yillikKur(yh) {
@@ -1467,7 +1476,7 @@
         const sinif = YIL_DURUM_SINIFI[h.durum] || 'mute';
         const sayisal = h.hedef !== undefined && h.hedef !== null;
         return `<div class="yr-satir" data-i="${i}" data-durum="${sinif}">
-          <span class="yr-ikon ${sinif}" data-ipucu="${esc(durumIpucu(h))}" aria-label="${esc(h.durum)}">${sinif === 'ok' ? '✓' : sinif === 'fail' ? '✕' : ''}</span>
+          <span class="yr-ikon ${sinif}" data-ipucu="${esc(durumIpucu(h))}" aria-label="${esc(h.durum)}">${durumSimge(sinif)}</span>
           <span class="yr-baslik" data-ipucu="${esc(baslikIpucu(h))}">${esc(h.baslik)}</span>
           ${sayisal ? `<span class="yr-deger" data-ipucu="${esc(degerIpucu(h))}">${ilerlemeYaz(h.mevcut || 0, h.hedef, h.birim)}</span>` : ''}
         </div>`;
@@ -1530,7 +1539,7 @@
       `<div class="yil-ozet-bar">${toplamHedef
         ? DURUMLAR.filter(d => ozet[d[0]]).map(d => `<span class="seg ${d[1]}" style="flex:${ozet[d[0]]}" data-filtre="${d[1]}" data-ipucu="${d[2]}: ${ozet[d[0]]} hedef"></span>`).join('')
         : '<span class="seg bos"></span>'}</div>
-       <div class="yil-ozet-leg">${DURUMLAR.map(d => `<span class="${ozet[d[0]] ? '' : 'sifir'}"${ozet[d[0]] ? ` data-filtre="${d[1]}"` : ''} data-ipucu="${d[2]}: ${DURUM_ANLAMI[d[2]]}"><i class="d ${d[1]}"></i><b>${ozet[d[0]] || 0}</b> ${d[2]}</span>`).join('')}</div>`;
+       <div class="yil-ozet-leg">${DURUMLAR.map(d => `<span class="${ozet[d[0]] ? '' : 'sifir'}"${ozet[d[0]] ? ` data-filtre="${d[1]}"` : ''} data-ipucu="${d[2]}: ${DURUM_ANLAMI[d[2]]}">${durumSimge(d[1])}<b>${ozet[d[0]] || 0}</b> ${d[2]}</span>`).join('')}</div>`;
 
     // Kontrol şeridi: her nokta iki aylık dönemi özetler (Şub = Ocak–Şubat, …, Ara = Kasım–Aralık)
     const k = y.kontrol || { aylar: [], durum: [] };
