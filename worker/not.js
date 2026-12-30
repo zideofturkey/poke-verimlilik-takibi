@@ -56,7 +56,7 @@ async function oku_hepsi(env, istenen) {
       if (!pencerede && r !== istenen) continue;
       gorulen.add(a);
       const n = notlar.get(a);
-      liste.push({ r, tur, tarih, ad, durum: durum === "Bekliyor" ? "Cevapsız" : durum, sebep: n?.[3] || "", not: n?.[4] || "" });
+      liste.push({ r, tur, tarih, ad, durum: durum === "Bekliyor" ? "Cevapsız" : durum, sebep: durum === "Yapıldı" ? "" : n?.[3] || "", not: n?.[4] || "" });
     }
   }
   return { liste: liste.sort((x, y) => y.tarih.localeCompare(x.tarih)), notSatirlari };
@@ -98,12 +98,13 @@ export async function notListe(request, env) {
 export async function notKaydet(request, env, ctx) {
   const g = await govde(request, env);
   if (!g) return json({ ok: false, mesaj: "Telegram doğrulaması başarısız" }, 401);
-  const sebep = SEBEPLER.includes(g.sebep) ? g.sebep : "";
+  let sebep = SEBEPLER.includes(g.sebep) ? g.sebep : "";
   const metin = String(g.not || "").trim().slice(0, 500);
   try {
     const { liste, notSatirlari } = await oku_hepsi(env, g.r);
     const kayit = liste.find((x) => x.r === g.r);
     if (!kayit) return json({ ok: false, mesaj: "Bu kayıt artık bulunamıyor" }, 404);
+    if (kayit.durum === "Yapıldı") sebep = ""; // sebepler yalnız yapılmayanlar için
     await notYaz(env, notSatirlari, kayit, sebep, metin);
   } catch (e) {
     console.log("Not kaydı hatası:", e.message);
@@ -191,8 +192,9 @@ function ciz(){
     const not=[k.sebep,k.not].filter(Boolean).join(' · ');
     let h='<div class="kart" data-r="'+k.r+'"><b>'+esc(k.ad)+'</b><div class="alt">'+esc(trh(k)+' · '+k.durum)+'</div>';
     if(k.r===acik){
-      h+='<div class="cips">'+sebepler.map(s=>'<button data-sebep="'+esc(s)+'" class="'+(s===secili?'on':'')+'">'+esc(s)+'</button>').join('')+'</div>'
-        +'<textarea rows="3" maxlength="500" placeholder="Not (isteğe bağlı)">'+esc(k.not)+'</textarea>'
+      // Hazır sebepler yapılmayanı açıklar; "Yapıldı" kaydında yalnız not alanı var.
+      if(k.durum!=='Yapıldı')h+='<div class="cips">'+sebepler.map(s=>'<button data-sebep="'+esc(s)+'" class="'+(s===secili?'on':'')+'">'+esc(s)+'</button>').join('')+'</div>';
+      h+='<textarea rows="3" maxlength="500" placeholder="Not (isteğe bağlı)">'+esc(k.not)+'</textarea>'
         +'<div class="sat"><button class="ana" data-is="kaydet">Kaydet</button>'+(not?'<button data-is="sil">Notu sil</button>':'')+'</div>';
     }else{
       h+=(not?'<div class="nt">'+esc(not)+'</div>':'')+'<button data-is="ac">'+(not?'Notu düzenle':'Not ekle')+'</button>';
@@ -212,7 +214,7 @@ document.addEventListener('click',async e=>{
   if(b.dataset.is==='ac'){ac(k);mesaj('');ciz();return;}
   const sil=b.dataset.is==='sil';
   const sebep=sil?'':secili,not=sil?'':kart.querySelector('textarea').value.trim();
-  if(!sil&&!sebep&&!not&&!k.sebep&&!k.not){mesaj('Bir sebep seç ya da not yaz',true);return;}
+  if(!sil&&!sebep&&!not&&!k.sebep&&!k.not){mesaj(k.durum==='Yapıldı'?'Önce bir not yaz':'Bir sebep seç ya da not yaz',true);return;}
   b.disabled=true;mesaj('Kaydediliyor…');
   let c;try{c=await iste('/app/not/kaydet',{r:k.r,sebep,not});}catch(x){c={mesaj:'Bağlantı hatası, tekrar dene'};}
   if(!c.ok){mesaj(c.mesaj||'Kaydedilemedi',true);b.disabled=false;return;}

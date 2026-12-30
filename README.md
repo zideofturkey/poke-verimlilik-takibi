@@ -300,6 +300,7 @@ Takvim ekleme tanıma genişletildi: "Calender/Kalender" yazım hatası ve takvi
 
 ### İşaretlenen kayıtlara not (27 Aralık 2026)
 
+- Hazır sebep düğmeleri yalnız yapılmayan / süresi dolan / cevapsız kayıtlarda çıkar; `Yapıldı` kaydında sadece not alanı vardır (30 Aralık 2026).
 - **Kapsam:** günlük görev, haftalık hedef, haftalık rutin (olumlu/olumsuz/cevapsız). Günlük rutinlerde yok; yıllık hedeflerin kendi notu var.
 - **Giriş yolları:** onay mesajının altındaki `Not ekle` butonu (hem anlık buton yolu hem yazıyla işaretleme) ve `/notlar` (son 14 gün, sekmeli form). Düzenleme ve silme aynı formda.
 - **Filtreler:** `/notlar` formunda `Filtrele` butonu: Yapılanlar, Yapılmayanlar (ikisi birden = hepsi), Notsuz (diğerleriyle birlikte uygulanır). Sekmeler arasında korunur.
