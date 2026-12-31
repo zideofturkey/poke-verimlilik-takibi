@@ -376,7 +376,7 @@ def liste_goster(yil=None):
     metin = f"📅 {yil} yıllık hedefleri\n\n" + "\n".join(_ozet_satiri(d) for d in hedefler) + "\n\nBir hedefe dokun:"
     butonlar = [[{"text": f"{ROZET[d['Durum']]} {_kisa(d['Başlık'])}", "callback_data": f"yh_g_{d['HedefID']}"}]
                 for d in hedefler]
-    # Birden çok hedefi tek seferde değiştirmek için form (eski /hedef_guncelle).
+    # Birden çok hedefi tek seferde değiştirmek için form.
     from komutlar import _form_butonu
     send_message(metin, butonlar + _form_butonu("yonet", "📱 Toplu güncelle"))
 

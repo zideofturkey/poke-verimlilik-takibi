@@ -221,7 +221,7 @@ def _calistir(komut, arg):
             send_message(ETKINLIK_ORNEK, buttons=_form_butonu("etkinlik"))
     elif komut == "takvim":
         takvim_sorgu_cevapla((arg + " " if arg else "bugün ") + "takvimimde ne var")
-    elif komut in ("yillik_hedefler", "hedefler", "hedef_guncelle"):  # son ikisi eski adlar
+    elif komut == "yillik_hedefler":
         yillik.liste_goster()
     elif komut in ("gunluk_gorev_ekle", "haftalik_hedef_ekle"):
         gunluk = komut == "gunluk_gorev_ekle"
