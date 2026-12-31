@@ -23,9 +23,8 @@ KOMUTLAR = [
     ("notlar", "Son 14 günün görev/hedef/haftalık rutinlerine not ekle"),
     ("gecmis_kalanlar", "Bugünden önce cevapsız kalanları işaretle"),
     ("haftalik_durum", "Haftalık hedeflerimin durumu"),
-    ("hedefler", "Yıllık hedeflerim"),
+    ("yillik_hedefler", "Yıllık hedeflerim: gör ve güncelle"),
     ("yillik_hedef_ekle", "Yeni yıllık hedef ekle"),
-    ("hedef_guncelle", "Yıllık hedefi tamamla / +1 ilerlet / not ekle"),
     ("formlar", "Tüm formlar (Mini App)"),
     ("yardim", "Komutlar ve örnek formatlar"),
     ("iptal", "Bekleyen komutu iptal et"),
@@ -154,11 +153,6 @@ def _gecmis_kalanlar():
         send_message("Otomatik 'Süresi Doldu' işaretlenmiş görevlerin de var:", buttons=ek)
 
 
-def _hedef_guncelle_ac():
-    send_message("🛠 Yıllık hedeflerini güncelle: durum seç, +1 ilerlet ya da not ekle. Form her açılışta "
-                 "güncel listeyi okur.", buttons=_form_butonu("yonet", "📱 Hedefleri güncelle"))
-
-
 ETKINLIK_ORNEK = (
     "📅 Etkinliği tek mesajda yaz: tarih + (saat) + ad.\n\n"
     "Örnekler:\n"
@@ -227,7 +221,7 @@ def _calistir(komut, arg):
             send_message(ETKINLIK_ORNEK, buttons=_form_butonu("etkinlik"))
     elif komut == "takvim":
         takvim_sorgu_cevapla((arg + " " if arg else "bugün ") + "takvimimde ne var")
-    elif komut == "hedefler":
+    elif komut in ("yillik_hedefler", "hedefler", "hedef_guncelle"):  # son ikisi eski adlar
         yillik.liste_goster()
     elif komut in ("gunluk_gorev_ekle", "haftalik_hedef_ekle"):
         gunluk = komut == "gunluk_gorev_ekle"
@@ -253,8 +247,6 @@ def _calistir(komut, arg):
         _gecmis_kalanlar()
     elif komut == "haftalik_durum":
         _ho()._haftalik_hedef_durumu_cevapla()
-    elif komut == "hedef_guncelle":
-        _hedef_guncelle_ac()
     elif komut == "hedef_islem":
         _hedef_islem(arg)
     elif komut == "notlar":
