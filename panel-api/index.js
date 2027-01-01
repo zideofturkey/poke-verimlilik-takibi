@@ -6,13 +6,13 @@
  * Access'siz olan poke-telegram-webhook worker'ına taşınmamalı.
  */
 const ANAHTAR = "panel_soz";
-export const FONTLAR = ["Poppins", "Inter", "Playfair Display", "Lora", "Cormorant Garamond",
-  "Bebas Neue", "Oswald", "Caveat", "Dancing Script", "Pacifico", "Space Mono"];
-
 const json = (obj, status = 200) => new Response(JSON.stringify(obj), {
   status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
 });
 const sayi = (v, alt, ust, vars) => (Number.isFinite(v) ? Math.min(ust, Math.max(alt, v)) : vars);
+
+const renk = (v, vars) => (/^#[0-9a-fA-F]{6}$/.test(v) ? v : vars);
+const secim = (v, liste) => (liste.includes(v) ? v : liste[0]);
 
 /** Yalnız bilinen alanları, sınırları içinde tutar. */
 export function temizle(veri) {
@@ -20,17 +20,21 @@ export function temizle(veri) {
   return {
     katmanlar: veri.katmanlar.slice(0, 20).map((k) => ({
       metin: String(k?.metin ?? "").slice(0, 400),
-      x: sayi(k?.x, -40, 140, 50),
-      y: sayi(k?.y, -40, 140, 50),
+      x: sayi(k?.x, -40, 140, 50), y: sayi(k?.y, -40, 140, 50),
       boyut: sayi(k?.boyut, 8, 400, 44),
-      aci: sayi(k?.aci, -180, 180, 0),
-      opaklik: sayi(k?.opaklik, 0.02, 1, 1),
-      aralik: sayi(k?.aralik, -0.1, 0.6, 0),
-      satir: sayi(k?.satir, 0.7, 2.4, 1.2),
-      renk: /^#[0-9a-fA-F]{6}$/.test(k?.renk) ? k.renk : "#ffffff",
-      font: FONTLAR.includes(k?.font) ? k.font : "Poppins",
-      hizala: ["left", "center", "right"].includes(k?.hizala) ? k.hizala : "center",
-      kalin: !!k?.kalin, italik: !!k?.italik, golge: !!k?.golge, kontur: !!k?.kontur,
+      sx: sayi(k?.sx, 0.1, 8, 1), sy: sayi(k?.sy, 0.1, 8, 1),
+      aci: sayi(k?.aci, -180, 180, 0), egim: sayi(k?.egim, -60, 60, 0),
+      aynaX: !!k?.aynaX, aynaY: !!k?.aynaY,
+      // font adı CSS'e tırnak içinde girer: tırnak/noktalama kabul edilmez
+      font: /^[\p{L}\p{N} _()-]{1,40}$/u.test(k?.font) ? k.font : "Poppins",
+      kalinlik: sayi(k?.kalinlik, 100, 900, 700), ek: sayi(k?.ek, 0, 10, 0),
+      italik: !!k?.italik, alti: !!k?.alti, ustu: !!k?.ustu, buyuk: !!k?.buyuk,
+      aralik: sayi(k?.aralik, -0.15, 0.8, 0), satir: sayi(k?.satir, 0.6, 2.6, 1.2),
+      hizala: secim(k?.hizala, ["center", "left", "right"]),
+      renk: renk(k?.renk, "#ffffff"), opaklik: sayi(k?.opaklik, 0.02, 1, 1),
+      karisim: secim(k?.karisim, ["normal", "overlay", "soft-light", "screen", "multiply", "difference"]),
+      konturG: sayi(k?.konturG, 0, 10, 0), konturRenk: renk(k?.konturRenk, "#1B3A5C"),
+      golgeB: sayi(k?.golgeB, 0, 60, 0), golgeU: sayi(k?.golgeU, 0, 30, 0), golgeRenk: renk(k?.golgeRenk, "#0A1E32"),
     })).filter((k) => k.metin.trim()),
   };
 }
