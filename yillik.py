@@ -152,7 +152,21 @@ def hedefleri_oku(yil=None, canli=True):
                 v = _kaynak_degeri(d, yil)
                 if v is not None:
                     d["mevcut"] = v
+                    _kaynak_sakla(ws, basl, d, v)
     return sonuc
+
+
+def _kaynak_sakla(ws, basl, d, v):
+    """Son okunan kaynak değerini Sheet'e yazar: yıl dönünce kaynak yeni yıla geçer ve eski yılın
+    hedefi yalnız bu saklanan değeri gösterebilir. Değişmediyse yazmaz; hata okumayı bozmaz."""
+    eski = _sayi(d.get("Mevcut Değer"))
+    if eski is not None and abs(eski - v) < 0.005:
+        return
+    try:
+        ws.batch_update([{"range": rowcol_to_a1(d["_satir"], basl.index("Mevcut Değer") + 1),
+                          "values": [[v]]}], value_input_option="USER_ENTERED")
+    except Exception as e:  # noqa: BLE001
+        print(f"[yillik] kaynak değeri saklanamadı: {type(e).__name__}")
 
 
 def _kaynak_degeri(d, yil):
