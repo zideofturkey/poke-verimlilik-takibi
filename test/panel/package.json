@@ -1,1 +1,1 @@
-{ "name": "poke-panel-test", "private": true, "scripts": { "test": "node run.js" }, "devDependencies": { "jsdom": "^24.0.0" } }
+{ "name": "poke-panel-test", "private": true, "scripts": { "test": "node run.js && node soz.mjs" }, "devDependencies": { "jsdom": "^24.0.0" } }

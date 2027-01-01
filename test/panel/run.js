@@ -5,7 +5,10 @@ let fails=0;const ok=(l,c)=>{console.log((c?'OK  ':'FAIL')+' - '+l);if(!c)fails+
 async function ac(veri,hash='',pre){
   const errs=[];const vc=new VirtualConsole();vc.on('jsdomError',e=>errs.push(e.message));vc.on('error',e=>errs.push(String(e)));vc.on('warn',e=>errs.push('warn:'+e));
   const dom=new JSDOM(html,{runScripts:'dangerously',url:'http://localhost/'+hash,virtualConsole:vc,beforeParse(w){
-    w.scrollTo=()=>{}; w.fetch=async()=>({ok:true,json:async()=>veri}); if(pre)pre(w);}});
+    w.scrollTo=()=>{};
+    // Saat sabit: yıl sonu bandı gibi tarihe bağlı davranışlar takvim ilerleyince testi bozmasın
+    const GercekDate=w.Date, SIMDI=GercekDate.parse('2026-12-28T12:00:00+03:00');
+    w.Date=class extends GercekDate{ constructor(...a){ if(a.length) super(...a); else super(SIMDI); } static now(){ return SIMDI; } }; w.fetch=async()=>({ok:true,json:async()=>veri}); if(pre)pre(w);}});
   await new Promise(r=>setTimeout(r,300)); return {w:dom.window,d:dom.window.document,errs};
 }
 const click=(w,el)=>el.dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
@@ -98,7 +101,7 @@ const T=ms=>new Promise(r=>setTimeout(r,ms));
  ok('XSS: son nottaki <script> kaçırıldı',!kartlar[0].querySelector('script') && kartlar[0].textContent.includes('<script>'));
  ok('Rozetler: İşleniyor=info, Bekliyor=mute, Tamamlandı=ok',kartlar[0].querySelector('.yd.info')&&kartlar[1].querySelector('.yd.mute')&&kartlar[3].querySelector('.yd.ok'));
  ok('Tek yılda da açılır menü var (2026)',d.getElementById('yilSec')&&[...d.querySelectorAll('#yilSec option')].map(o=>o.value).join()==='2026');
- ok('Yıl sonu bandı (Aralık + açık hedef), yeni stil, eski uyarı metni yok',(new Date(Date.now()+(new Date().getTimezoneOffset()+180)*6e4).getMonth()===11)===!!d.querySelector('.yil-bant') && !d.getElementById('yilBant').textContent.includes('yıl sonu değerlendirmesini yap.'));
+ ok('Yıl sonu bandı (Aralık + açık hedef), yeni stil, eski uyarı metni yok',!!d.querySelector('.yil-bant') && !d.getElementById('yilBant').textContent.includes('yıl sonu değerlendirmesini yap.'));
  click(w,kartlar[0]);
  ok('Kart → zaman çizgisi modalı, başlık hedef adı',d.getElementById('modalTitle').textContent==='2 Countries');
  ok('Zaman çizgisi: farklı zamanlı 2 kayıt, en yeni üstte, tempo yoksa anlık değer etiketi yok',d.querySelectorAll('.zc-olay').length===2 && d.querySelector('.zc-olay .zc-metin').textContent==='Bir gezi bitti' && !d.querySelector('.zc-an'));

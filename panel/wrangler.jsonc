@@ -1,7 +1,15 @@
 {
   "name": "poke-observability",
   "compatibility_date": "2026-07-01",
+  "main": "../panel-api/index.js",
+  // Önizleme adresleri Access korumasının dışında kalabilir - kapalı.
+  "preview_urls": false,
+  "workers_dev": true,
   "assets": {
-    "directory": "./"
-  }
+    "directory": "./",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  // Mini App özetiyle aynı KV; anahtar: panel_soz
+  "kv_namespaces": [{ "binding": "OZET", "id": "26f3882778274ac1b7668321e86f0c67" }]
 }

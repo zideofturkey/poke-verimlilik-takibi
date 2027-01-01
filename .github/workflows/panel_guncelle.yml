@@ -11,6 +11,7 @@ on:
     branches: [main]
     paths:
       - "panel/**"
+      - "panel-api/**"
 
 permissions:
   contents: read

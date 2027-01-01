@@ -2,7 +2,7 @@ name: panel-test
 on:
   push:
     branches: [main]
-    paths: ['panel/**', 'test/panel/**', '.github/workflows/panel_test.yml']
+    paths: ['panel/**', 'panel-api/**', 'test/panel/**', '.github/workflows/panel_test.yml']
   workflow_dispatch: {}
 permissions:
   contents: read
