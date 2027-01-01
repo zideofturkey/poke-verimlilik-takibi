@@ -6,7 +6,8 @@
  * açmış kişiye açık. Ek olarak Access başlığı olmayan istek reddedilir. Bu uç ASLA
  * Access'siz olan poke-telegram-webhook worker'ına taşınmamalı.
  */
-const ANAHTAR = "panel_soz";
+// Masaüstü ve telefon düzenleri ayrı anahtarlarda: birini kaydetmek diğerine dokunmaz
+const ANAHTARLAR = { masaustu: "panel_soz", telefon: "panel_soz_telefon" };
 const json = (obj, status = 200) => new Response(JSON.stringify(obj), {
   status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
 });
@@ -19,7 +20,6 @@ const secim = (v, liste) => (liste.includes(v) ? v : liste[0]);
 export function temizle(veri) {
   if (!veri || !Array.isArray(veri.katmanlar)) return null;
   return {
-    dik: veri.dik !== false,
     katmanlar: veri.katmanlar.slice(0, 20).map((k) => ({
       metin: String(k?.metin ?? "").slice(0, 400),
       x: sayi(k?.x, -40, 140, 50), y: sayi(k?.y, -40, 140, 50),
@@ -81,7 +81,8 @@ export default {
     if (font) return fontUcu(request, env, url);
 
     if (request.method === "GET") {
-      return json((await env.OZET.get(ANAHTAR, "json")) || { katmanlar: [] });
+      const [m, t] = await Promise.all([env.OZET.get(ANAHTARLAR.masaustu, "json"), env.OZET.get(ANAHTARLAR.telefon, "json")]);
+      return json({ katmanlar: m?.katmanlar || [], telefon: t?.katmanlar || [] });
     }
     if (request.method === "PUT") {
       if (request.headers.get("Origin") !== url.origin) return json({ hata: "Yetkisiz origin" }, 403);
@@ -91,7 +92,7 @@ export default {
       try { veri = temizle(JSON.parse(ham)); } catch (e) { veri = null; }
       if (!veri) return json({ hata: "Geçersiz veri" }, 400);
       veri.guncelleme = new Date().toISOString();
-      await env.OZET.put(ANAHTAR, JSON.stringify(veri));
+      await env.OZET.put(url.searchParams.get("ekran") === "telefon" ? ANAHTARLAR.telefon : ANAHTARLAR.masaustu, JSON.stringify(veri));
       return json(veri);
     }
     return json({ hata: "Desteklenmiyor" }, 405);

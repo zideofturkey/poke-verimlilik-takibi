@@ -33,4 +33,10 @@ ok('Font yükleme yabancı origin 403', (await fiste('/api/font?aile=A', 'PUT', 
 ok('Font olmayan dosya ve tehlikeli aile adı reddediliyor', (await fiste('/api/font?aile=A', 'PUT', 'merhaba dünya dünya')).status === 400 && (await fiste("/api/font?aile=A'%7D", 'PUT', ttf)).status === 400 && depo.size === 0);
 const y = await (await fiste('/api/font?aile=Nohemi&agirlik=300&italik=false', 'PUT', ttf)).json();
 ok('Font saklanıyor, listeleniyor ve geri veriliyor', (await (await fiste('/api/font')).json()).fontlar[0].aile === 'Nohemi' && new Uint8Array(await (await fiste('/api/font/' + y.id)).arrayBuffer())[12] === 7);
+const koy = (ekran, metin) => worker.fetch(new Request('https://p.test/api/soz?ekran=' + ekran, { method: 'PUT', body: JSON.stringify({ katmanlar: [{ metin }] }), headers: { 'Cf-Access-Jwt-Assertion': 't', Origin: 'https://p.test' } }), env);
+await koy('masaustu', 'büyük ekran'); await koy('telefon', 'cep');
+const iki = await (await iste('GET')).json();
+await koy('telefon', 'cep 2');
+const iki2 = await (await iste('GET')).json();
+ok('Masaüstü ve telefon düzenleri birbirinden bağımsız', iki.katmanlar[0].metin === 'büyük ekran' && iki.telefon[0].metin === 'cep' && iki2.katmanlar[0].metin === 'büyük ekran' && iki2.telefon[0].metin === 'cep 2');
 process.exit(fails ? 1 : 0);

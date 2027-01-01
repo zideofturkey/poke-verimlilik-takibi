@@ -72,7 +72,11 @@
     }));
   }
 
-  let katmanlar = [], dik = true, donuk = false, secili = -1, duzen = false, yedek = [], yedekDik = true, gecmis = [], sonKayit = '', onizFont = null;
+  // Masaüstü ve telefonun kompozisyonu tamamen ayrı: biri diğerini etkilemez
+  const dar = window.matchMedia ? window.matchMedia('(max-width:640px)') : { matches: false };
+  const hepsi = { masaustu: [], telefon: [] };
+  let ekran = dar.matches ? 'telefon' : 'masaustu';
+  let katmanlar = [], secili = -1, duzen = false, yedek = [], gecmis = [], sonKayit = '', onizFont = null;
 
   const tuval = document.createElement('div'); tuval.className = 'soz-tuval';
   hero.prepend(tuval);
@@ -81,19 +85,11 @@
   firca.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 11.5 18.4 2.6a2.1 2.1 0 0 1 3 3L12.500 14.500"/><path d="M9.5 11.5c-2.5-.3-4.4 1.4-4.6 3.9-.1 2-1 3-2.4 3.6 1.300 1.500 3.200 2 5 2 3.400 0 5.600-2.600 5-6.500z"/></svg>';
   hero.appendChild(firca);
 
-  const olcek = () => sinirla((tuval.clientWidth || 1200) / 1200, 0.2, 3);
-  // Dar ve dik ekranda tuval 90° döner: masaüstünde enine yayılan yazı telefonda boyuna yayılır
-  function yerlestir() {
-    const W = hero.clientWidth, H = hero.clientHeight;
-    donuk = dik && H > W && !!(window.matchMedia && window.matchMedia('(max-width:640px)').matches);
-    Object.assign(tuval.style, donuk
-      ? { left: W + 'px', top: '0', right: 'auto', bottom: 'auto', width: H + 'px', height: W + 'px', transformOrigin: '0 0', transform: 'rotate(90deg)' }
-      : { left: '', top: '', right: '', bottom: '', width: '', height: '', transformOrigin: '', transform: '' });
-  }
-  // ekran koordinatı -> tuvalin kendi (dönmemiş) koordinatı
+  // boyut, o ekranın tipik genişliğine göredir (telefonda 390px, masaüstünde 1200px)
+  const olcek = () => sinirla((tuval.clientWidth || 1200) / (ekran === 'telefon' ? 390 : 1200), 0.2, 3);
   function yerel(e) {
     const r = tuval.getBoundingClientRect();
-    return donuk ? { x: e.clientY - r.top, y: r.right - e.clientX } : { x: e.clientX - r.left, y: e.clientY - r.top };
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
   }
 
   // ---------- çizim ----------
@@ -117,7 +113,6 @@
     });
   }
   function ciz() {
-    yerlestir();
     tuval.textContent = '';
     katmanlar.forEach((k, i) => {
       const el = document.createElement('div');
@@ -141,7 +136,7 @@
       t.className = 'soz-tutamac ' + tur; t.dataset.tur = tur; t.dataset.hx = hx; t.dataset.hy = hy;
       t.title = tur === 'don' ? 'Döndür' : hx && hy ? 'Orantılı boyutlandır (Shift: serbest)' : hx ? 'Enine genişlet' : 'Dikine uzat';
       const aci = (Math.atan2(hy, hx) * 180 / Math.PI + k.aci + 360) % 180;
-      if (tur !== 'don') t.style.cursor = ['ew', 'nwse', 'ns', 'nesw'][Math.round((aci + (donuk ? 90 : 0)) / 45) % 4] + '-resize';
+      if (tur !== 'don') t.style.cursor = ['ew', 'nwse', 'ns', 'nesw'][Math.round((aci) / 45) % 4] + '-resize';
       // tutamaç görünür alanda kalsın: yazı dışarı taşsa da yakalanabilir
       t.style.left = sinirla(cx + dx * Math.cos(r) - dy * Math.sin(r), 7, Math.max(7, W - 7)) + 'px';
       t.style.top = sinirla(cy + dx * Math.sin(r) + dy * Math.cos(r), 7, Math.max(7, H - 7)) + 'px';
@@ -153,13 +148,19 @@
 
   // ---------- veri ----------
   function onbellegeYaz(v) { try { localStorage.setItem(ONBELLEK, JSON.stringify(v)); } catch (e) {} }
+  function veriAl(v) {
+    hepsi.masaustu = (v.katmanlar || []).map(normalle);
+    hepsi.telefon = (v.telefon || []).map(normalle);
+    katmanlar = hepsi[ekran];
+  }
+  const onbellekVerisi = () => ({ katmanlar: hepsi.masaustu, telefon: hepsi.telefon });
   async function yukle() {
-    try { const v = JSON.parse(localStorage.getItem(ONBELLEK)); if (v && Array.isArray(v.katmanlar)) { katmanlar = v.katmanlar.map(normalle); dik = v.dik !== false; ciz(); } } catch (e) {}
+    try { const v = JSON.parse(localStorage.getItem(ONBELLEK)); if (v && Array.isArray(v.katmanlar)) { veriAl(v); ciz(); } } catch (e) {}
     try {
       const r = await fetch(UC, { cache: 'no-store' });
       if (!r.ok) return;
       const v = await r.json();
-      if (!duzen && v && Array.isArray(v.katmanlar)) { katmanlar = v.katmanlar.map(normalle); dik = v.dik !== false; onbellegeYaz(v); ciz(); }
+      if (!duzen && v && Array.isArray(v.katmanlar)) { veriAl(v); onbellegeYaz(v); ciz(); }
     } catch (e) { /* çevrimdışı: önbellekteki kalır */ }
   }
 
@@ -170,6 +171,7 @@
   const ac_ = (ad, icerik, baslik) => `<button type="button" class="d" data-ac="${ad}" title="${baslik}">${icerik}</button>`;
   const renkSec = (ad, etiket) => `<div class="soz-grup"><span class="soz-et">${etiket}</span>${RENKLER.map(c => `<button type="button" class="soz-renk" data-hedef="${ad}" data-renk="${c}" style="background:${c}" title="${c}"></button>`).join('')}<input type="color" data-alan="${ad}" title="Özel renk"></div>`;
   arac.innerHTML = `
+    <div class="soz-ekranust"><span class="soz-ekran"></span><button type="button" class="d" data-is="aktar"></button></div>
     <div class="soz-katlar"></div>
     <textarea data-alan="metin" maxlength="400" placeholder="Günün sözünü yaz (Enter: yeni satır)"></textarea>
     <div class="soz-sekmeler" role="tablist">${[['yazi', 'Karakter'], ['renk', 'Renk'], ['efekt', 'Efekt'], ['donustur', 'Dönüştür']].map(([a, e], i) => `<button type="button" role="tab" data-sekme="${a}" class="${i ? '' : 'acik'}">${e}</button>`).join('')}</div>
@@ -200,7 +202,7 @@
     </div>
     <div data-panel="donustur" hidden>
       <div class="soz-izgara">${ayar('sx', 'Genişlik ×', 0.1, 8, 0.01)}${ayar('sy', 'Yükseklik ×', 0.1, 8, 0.01)}${ayar('aci', 'Açı °', -180, 180, 1)}${ayar('egim', 'Eğim °', -60, 60, 1)}${ayar('x', 'Yatay %', -40, 140, 0.1)}${ayar('y', 'Dikey %', -40, 140, 0.1)}</div>
-      <div class="soz-sira"><div class="soz-grup">${ac_('aynaX', '⇋ Yatay çevir', 'Yatay ayna')}${ac_('aynaY', '⇅ Dikey çevir', 'Dikey ayna')}<button type="button" class="d" data-is="ortala">Ortala</button><button type="button" class="d" data-is="sifirla">Dönüşümü sıfırla</button><button type="button" class="d" data-is="dik" title="Telefonda tüm kompozisyon 90° döner">Telefonda 90° döndür</button></div></div>
+      <div class="soz-sira"><div class="soz-grup">${ac_('aynaX', '⇋ Yatay çevir', 'Yatay ayna')}${ac_('aynaY', '⇅ Dikey çevir', 'Dikey ayna')}<button type="button" class="d" data-is="ortala">Ortala</button><button type="button" class="d" data-is="sifirla">Dönüşümü sıfırla</button></div></div>
     </div>
     <div class="soz-sira"><div class="soz-grup">
       <button type="button" class="d" data-is="ekle">+ Yazı</button>
@@ -235,7 +237,10 @@
     tum('[data-hizala]').forEach(b => { b.disabled = !k; b.classList.toggle('acik', !!(k && k.hizala === b.dataset.hizala)); });
     tum('.soz-renk, [data-is="fontlar"], [data-is="cogalt"], [data-is="one"], [data-is="arkaya"], [data-is="ortala"], [data-is="sifirla"], [data-is="sil"]').forEach(b => { b.disabled = !k; });
     q('[data-is="geri"]').disabled = !gecmis.length;
-    q('[data-is="dik"]').classList.toggle('acik', dik);
+    q('.soz-ekran').textContent = ekran === 'telefon' ? 'Telefon düzeni (yalnız telefonda görünür)' : 'Masaüstü düzeni (yalnız masaüstünde görünür)';
+    const diger = q('[data-is="aktar"]');
+    diger.textContent = ekran === 'telefon' ? 'Masaüstünden kopyala' : 'Telefondan kopyala';
+    diger.disabled = !hepsi[ekran === 'telefon' ? 'masaustu' : 'telefon'].length;
     const btn = q('.soz-fontbtn span'); btn.textContent = k ? k.font : 'Font'; btn.style.fontFamily = k ? aile(k.font) : '';
     const y = k && YEREL.get(k.font), w = k && WEB.get(k.font);
     q('.soz-not').textContent = !k ? '' : panelAdlari(k.font).length ? 'Panele yüklü: her cihazda aynı görünür.' + (y && !y[3] ? ' Bazı Türkçe harfleri yok.' : '')
@@ -295,23 +300,23 @@
   }
 
   function ac() {
-    duzen = true; yedek = kopya(katmanlar); yedekDik = dik; gecmis = []; sonKayit = '';
+    duzen = true; yedek = kopya(katmanlar); gecmis = []; sonKayit = '';
     hero.classList.add('soz-duzen'); arac.hidden = false; durum.textContent = 'Köşe: orantılı · Kenar: en/boy · Üst yuvarlak: döndür';
     if (!katmanlar.length) katmanlar.push(kopya(VARSAYILAN));
     secili = katmanlar.length - 1; yenile();
     const t = q('textarea'); t.focus({ preventScroll: true }); t.select();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
-  function kapat() { fontKapat(); duzen = false; secili = -1; hero.classList.remove('soz-duzen'); arac.hidden = true; ciz(); }
+  function kapat() { fontKapat(); hepsi[ekran] = katmanlar; duzen = false; secili = -1; hero.classList.remove('soz-duzen'); arac.hidden = true; ekranSec(); ciz(); }
 
   async function kaydet() {
-    const veri = { katmanlar: katmanlar.filter(k => k.metin.trim()), dik };
+    const veri = { katmanlar: katmanlar.filter(k => k.metin.trim()) };
     const b = q('[data-is="kaydet"]'); b.disabled = true; durum.textContent = 'Kaydediliyor…';
     try {
-      const r = await fetch(UC, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(veri) });
+      const r = await fetch(`${UC}?ekran=${ekran}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(veri) });
       if (!r.ok) throw new Error(r.status);
       const v = await r.json();
-      katmanlar = v.katmanlar.map(normalle); onbellegeYaz(v); kapat();
+      katmanlar = v.katmanlar.map(normalle); hepsi[ekran] = katmanlar; onbellegeYaz(onbellekVerisi()); kapat();
     } catch (e) {
       durum.textContent = 'Kaydedilemedi (bağlantı ya da oturum). Yazın duruyor, tekrar dene.';
     } finally { b.disabled = false; }
@@ -326,7 +331,15 @@
     sifirla() { hatirla(); Object.assign(katmanlar[secili], { sx: 1, sy: 1, aci: 0, egim: 0, aynaX: false, aynaY: false }); },
     sil() { hatirla(); katmanlar.splice(secili, 1); secili = katmanlar.length - 1; },
     geri() { if (!gecmis.length) return; katmanlar = gecmis.pop(); sonKayit = ''; secili = sinirla(secili, katmanlar.length ? 0 : -1, katmanlar.length - 1); },
-    dik() { dik = !dik; },
+    // diğer ekranın yazısını başlangıç noktası olarak alır; boyut ekrana göre uyarlanır
+    aktar() {
+      const kaynak = hepsi[ekran === 'telefon' ? 'masaustu' : 'telefon'];
+      if (!kaynak.length) return;
+      hatirla();
+      const carpan = ekran === 'telefon' ? 0.6 : 1 / 0.6;
+      katmanlar = kopya(kaynak).map(k => Object.assign(k, { boyut: Math.round(sinirla(k.boyut * carpan, 8, 400)) }));
+      secili = katmanlar.length - 1;
+    },
     kucult() { fontKapat(); const b = q('[data-is="kucult"]'); b.textContent = arac.classList.toggle('kucuk') ? 'Paneli aç' : 'Paneli küçült'; },
     yukle() { dosya.click(); },
     fontlar() { if (!fontKutu.hidden) return fontKapat(); fontKutu.hidden = false; ara.value = ''; fontlariDoldur(); ara.focus({ preventScroll: true }); },
@@ -343,7 +356,7 @@
     else if (d.ac) degistir(d.ac, !katmanlar[secili][d.ac]);
     else if (d.hizala) degistir('hizala', d.hizala);
     else if (d.is === 'kaydet') kaydet();
-    else if (d.is === 'vazgec') { katmanlar = yedek; dik = yedekDik; kapat(); }
+    else if (d.is === 'vazgec') { katmanlar = yedek; kapat(); }
     else if (isler[d.is]) { isler[d.is](); yenile(); }
   });
   arac.addEventListener('input', e => {
@@ -414,7 +427,7 @@
   document.addEventListener('keydown', e => {
     if (!duzen) return;
     const yaziyor = /^(TEXTAREA|INPUT|SELECT)$/.test(document.activeElement && document.activeElement.tagName);
-    if (e.key === 'Escape') { if (!fontKutu.hidden) return fontKapat(); katmanlar = yedek; dik = yedekDik; kapat(); return; }
+    if (e.key === 'Escape') { if (!fontKutu.hidden) return fontKapat(); katmanlar = yedek; kapat(); return; }
     if (yaziyor) return;
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); isler.geri(); yenile(); return; }
     const k = katmanlar[secili]; if (!k) return;
@@ -422,8 +435,7 @@
     if (yon) {
       e.preventDefault(); hatirla('ok' + secili);
       const adim = e.shiftKey ? 5 : 0.5;
-      const [ox, oy] = donuk ? [yon[1], -yon[0]] : yon;
-      k.x = sinirla(k.x + ox * adim, -40, 140); k.y = sinirla(k.y + oy * adim, -40, 140); yenile();
+      k.x = sinirla(k.x + yon[0] * adim, -40, 140); k.y = sinirla(k.y + yon[1] * adim, -40, 140); yenile();
     } else if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); isler.sil(); yenile(); }
   });
 
@@ -445,7 +457,13 @@
   });
   hero.addEventListener('pointerleave', () => vurgula(null));
 
-  window.addEventListener('resize', ciz);
+  // Pencere dar/geniş sınırını geçerse o ekranın düzeni gösterilir (düzenleme sırasında değişmez)
+  function ekranSec() {
+    const yeni = dar.matches ? 'telefon' : 'masaustu';
+    if (duzen || yeni === ekran) return;
+    hepsi[ekran] = katmanlar; ekran = yeni; katmanlar = hepsi[ekran]; ciz();
+  }
+  window.addEventListener('resize', () => { ekranSec(); ciz(); });
   // Hero yüksekliği veri gelince değişir; font geç yüklenince tutamaçlar kayar
   if (window.ResizeObserver) new ResizeObserver(() => ciz()).observe(hero);
   if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', () => tutamaclar());

@@ -25,6 +25,7 @@
 .soz-arac { position:fixed; left:50%; bottom:16px; transform:translateX(-50%); width:min(760px, calc(100vw - 20px)); max-height:56vh; overflow:auto; z-index:150;
   background:#fff; border:1px solid #DCE9EC; border-radius:16px; box-shadow:0 18px 48px rgba(27,58,92,.25); padding:14px; font-family:'Inter',sans-serif; color:#14273B; }
 .soz-arac[hidden] { display:none; }
+.soz-ekranust { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px; font-size:12px; font-weight:700; color:#30537E; }
 .soz-arac.kucuk > :not(.soz-alt) { display:none !important; }
 .soz-arac.kucuk { width:auto; white-space:nowrap; }
 .soz-arac.kucuk .soz-durum { display:none; }
