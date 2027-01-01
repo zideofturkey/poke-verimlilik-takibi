@@ -265,25 +265,42 @@
   }
   function fontKapat() { fontKutu.hidden = true; if (onizFont) { onizFont = null; ciz(); } }
   ara.addEventListener('input', fontlariDoldur);
-  dosya.addEventListener('change', async () => {
-    const liste = [...dosya.files], atlanan = [];
-    let tamam = 0;
+  const bekle = ms => new Promise(r => setTimeout(r, ms));
+  const kimlik = async buf => [...new Uint8Array(await crypto.subtle.digest('SHA-256', buf))].slice(0, 16).map(x => x.toString(16).padStart(2, '0')).join('');
+  let yukleniyor = false;
+  window.addEventListener('beforeunload', e => { if (yukleniyor) { e.preventDefault(); e.returnValue = ''; } });
+  // Sunucuda olanı atlar, hata alanı 3 kez dener, olmayanı sebebiyle söyler: tekrar seçmek hep güvenli
+  async function fontYukle(liste) {
+    const atlanan = [], mevcut = new Set();
+    let yeni = 0, vardi = 0;
+    yukleniyor = true;
+    try { (await (await fetch('/api/font', { cache: 'no-store' })).json()).fontlar.forEach(f => mevcut.add(f.id)); } catch (e) { /* liste yoksa hepsi gönderilir */ }
     for (const [i, d] of liste.entries()) {
-      durum.textContent = `Yükleniyor ${i + 1}/${liste.length}…`;
+      durum.textContent = `Yükleniyor ${i + 1}/${liste.length}… (sayfayı kapatma)`;
+      let sebep = '';
       try {
-        const buf = await d.arrayBuffer(), bilgi = d.size <= 8e6 && window.sozFontOku(buf);
-        if (!bilgi) throw new Error('okunamadı');
-        const r = await fetch('/api/font?' + new URLSearchParams(bilgi), { method: 'PUT', body: buf });
-        if (!r.ok) throw new Error(r.status);
-        yuzEkle(await r.json()); tamam++;
-      } catch (e) { atlanan.push(d.name); }
+        if (d.size > 8e6) sebep = '8 MB üstü';
+        else {
+          const buf = await d.arrayBuffer(), bilgi = window.sozFontOku(buf);
+          if (!bilgi) sebep = 'font okunamadı';
+          else if (mevcut.has(await kimlik(buf))) { vardi++; continue; }
+          else for (let deneme = 0; deneme < 3; deneme++) {
+            try {
+              const r = await fetch('/api/font?' + new URLSearchParams(bilgi), { method: 'PUT', body: buf });
+              if (!r.ok) throw new Error('sunucu ' + r.status);
+              yuzEkle(await r.json()); yeni++; sebep = '';
+              break;
+            } catch (e) { sebep = e.message; await bekle(1000 * (deneme + 1)); }
+          }
+        }
+      } catch (e) { sebep = 'dosya açılamadı'; }
+      if (sebep) atlanan.push(`${d.name} (${sebep})`);
     }
-    dosya.value = '';
-    durum.textContent = `${tamam} font dosyası yüklendi.` + (atlanan.length ? ` Atlanan (${atlanan.length}): ${atlanan.slice(0, 3).join(', ')}${atlanan.length > 3 ? '…' : ''}` : '');
+    yukleniyor = false;
+    durum.textContent = `${yeni} yeni yüklendi, ${vardi} zaten vardı.` + (atlanan.length ? ` Olmayan ${atlanan.length}: ${atlanan.join(', ')}` : '');
     yenile(); if (!fontKutu.hidden) fontlariDoldur();
-  });
-  fontListe.addEventListener('pointerover', e => { const b = e.target.closest('[data-font]'); if (b && e.pointerType === 'mouse') { onizFont = b.dataset.font; ciz(); } });
-  fontListe.addEventListener('pointerleave', () => { if (onizFont) { onizFont = null; ciz(); } });
+  }
+  dosya.addEventListener('change', async () => { const liste = [...dosya.files]; dosya.value = ''; if (!yukleniyor) await fontYukle(liste); });
 
   // Değişiklikten ÖNCE çağrılır; aynı kaydırgaç hareketi tek adım sayılır
   function hatirla(etiket) {

@@ -42,7 +42,7 @@ export function temizle(veri) {
 }
 
 const FONT_IMZA = [0x00010000, 0x4f54544f, 0x74727565];
-const FONT_EN_BUYUK = 8_000_000, FONT_EN_COK = 300;
+const FONT_EN_BUYUK = 8_000_000;
 
 async function fontListesi(env) {
   const { keys } = await env.OZET.list({ prefix: "font:" });
@@ -66,7 +66,6 @@ async function fontUcu(request, env, url) {
   if (!/^[\p{L}\p{N} _()-]{1,40}$/u.test(aile) || !/^\d{1,4}( \d{1,4})?$/.test(agirlik)) return json({ hata: "Geçersiz bilgi" }, 400);
   const ozet = await crypto.subtle.digest("SHA-256", buf);
   const yeniId = [...new Uint8Array(ozet)].slice(0, 16).map((b) => b.toString(16).padStart(2, "0")).join("");
-  if ((await fontListesi(env)).length >= FONT_EN_COK) return json({ hata: "Font sınırı doldu" }, 409);
   const meta = { aile, agirlik, italik: q.get("italik") === "true" };
   await env.OZET.put("font:" + yeniId, buf, { metadata: meta });
   return json({ id: yeniId, ...meta });
