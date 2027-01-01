@@ -1,6 +1,9 @@
 /* Günün sözü: hero arka planındaki serbest yazı tuvali */
 .soz-tuval { position:absolute; inset:0; overflow:hidden; pointer-events:none; }
-.soz-katman { position:absolute; white-space:pre; transform-origin:center; width:max-content; user-select:none; -webkit-user-select:none; }
+.soz-katman { position:absolute; white-space:pre; transform-origin:center; width:max-content; user-select:none; -webkit-user-select:none; transition:opacity .5s ease; }
+.hero:not(.soz-duzen) .soz-katman.uzerinde { opacity:1 !important; }
+.hero-stat { transition:background-color .5s ease, border-color .5s ease; }
+@media (hover:hover) { .hero:not(.soz-duzen) .hero-stat:hover { background:rgba(255,255,255,.32); border-color:rgba(255,255,255,.45); } }
 .soz-firca { position:absolute; top:10px; left:12px; z-index:5; width:32px; height:32px; border-radius:10px; border:1px solid rgba(255,255,255,.35);
   background:rgba(255,255,255,.14); color:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer; opacity:0; transition:opacity .15s ease, background .15s ease; }
 .hero:hover .soz-firca, .soz-firca:focus-visible { opacity:1; }
@@ -22,6 +25,9 @@
 .soz-arac { position:fixed; left:50%; bottom:16px; transform:translateX(-50%); width:min(760px, calc(100vw - 20px)); max-height:56vh; overflow:auto; z-index:150;
   background:#fff; border:1px solid #DCE9EC; border-radius:16px; box-shadow:0 18px 48px rgba(27,58,92,.25); padding:14px; font-family:'Inter',sans-serif; color:#14273B; }
 .soz-arac[hidden] { display:none; }
+.soz-arac.kucuk > :not(.soz-alt) { display:none !important; }
+.soz-arac.kucuk { width:auto; white-space:nowrap; }
+.soz-arac.kucuk .soz-durum { display:none; }
 .soz-arac textarea { width:100%; box-sizing:border-box; min-height:52px; resize:vertical; border:1px solid #DCE9EC; border-radius:10px; padding:8px 10px; font:500 14px 'Inter',sans-serif; color:inherit; }
 .soz-sira { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; margin-top:10px; }
 .soz-arac label { display:flex; align-items:center; gap:6px; font-size:12px; font-weight:600; color:#4C6478; }
@@ -43,7 +49,8 @@
 .soz-fontbtn span { font-size:15px; }
 .soz-fontlar { margin-top:8px; border:1px solid #DCE9EC; border-radius:12px; padding:8px; }
 .soz-fontlar[hidden], .soz-arac [data-panel][hidden] { display:none; }
-.soz-fontlar input { width:100%; box-sizing:border-box; }
+.soz-fontust { display:flex; gap:8px; }
+.soz-fontust input { flex:1; min-width:0; }
 .soz-fontliste { max-height:190px; overflow:auto; display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:2px 6px; margin-top:6px; }
 .soz-fontliste h5 { grid-column:1/-1; margin:8px 0 2px; font:700 10.5px 'Inter',sans-serif; color:#8AA0B2; text-transform:uppercase; letter-spacing:.06em; }
 .soz-fontliste button { border:none; background:none; text-align:left; padding:4px 8px; border-radius:8px; font-size:17px; color:#14273B; cursor:pointer; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -58,4 +65,4 @@
 .soz-alt { justify-content:space-between; border-top:1px solid #DCE9EC; padding:10px 0 14px; position:sticky; bottom:-14px; margin-bottom:-14px; background:#fff; }
 .soz-durum { font-size:12px; color:#8AA0B2; font-weight:600; }
 .soz-grup { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
-@media (max-width:640px) { .soz-arac { bottom:0; width:100vw; box-sizing:border-box; border-radius:16px 16px 0 0; max-height:52vh; } .soz-izgara { grid-template-columns:1fr; } }
+@media (max-width:640px) { .soz-arac { bottom:0; width:100vw; box-sizing:border-box; border-radius:16px 16px 0 0; max-height:44vh; } .soz-arac.kucuk { width:100vw; } .soz-izgara { grid-template-columns:1fr; } }

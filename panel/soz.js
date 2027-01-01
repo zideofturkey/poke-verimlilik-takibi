@@ -35,11 +35,31 @@
     l.href = `https://fonts.googleapis.com/css2?family=${ad.replace(/ /g, '+')}:${eksen}&display=swap`;
     document.head.appendChild(l);
   }
+  // Panele yüklenen (Access arkasında saklanan) fontlar: aile adı -> yüzler
+  const panelde = new Map(), fontStil = document.createElement('style');
+  document.head.appendChild(fontStil);
+  const panelAdlari = ad => (YEREL.has(ad) ? YEREL.get(ad)[1] : [ad]).map(a => a.toLocaleLowerCase('en')).filter(a => panelde.has(a));
+  function yuzEkle(f) {
+    const anahtar = f.aile.toLocaleLowerCase('en');
+    if (!panelde.has(anahtar)) panelde.set(anahtar, { aile: f.aile, idler: new Set() });
+    const g = panelde.get(anahtar);
+    if (g.idler.has(f.id)) return;
+    g.idler.add(f.id);
+    fontStil.textContent += `@font-face{font-family:'pk ${g.aile}';src:url(/api/font/${f.id});font-weight:${f.agirlik};font-style:${f.italik ? 'italic' : 'normal'};font-display:swap}`;
+  }
+  async function panelFontlari() {
+    try {
+      const r = await fetch('/api/font');
+      if (!r.ok) return;
+      (await r.json()).fontlar.forEach(yuzEkle);
+      if (panelde.size) { ciz(); if (duzen) aracDoldur(); }
+    } catch (e) { /* liste alınamadı: kurulu/benzer fontlarla devam */ }
+  }
   function aile(ad) {
-    const y = YEREL.get(ad);
-    if (y) { webYukle(y[2]); return [...y[1], y[2]].map(a => `'${a}'`).join(',') + ', sans-serif'; }
-    webYukle(ad);
-    return `'${ad}', sans-serif`;
+    const y = YEREL.get(ad), yuklu = panelAdlari(ad).map(a => `pk ${panelde.get(a).aile}`);
+    if (!yuklu.length) webYukle(y ? y[2] : ad);
+    const liste = y ? [...yuklu, ...y[1], y[2]] : [...yuklu, ad];
+    return liste.map(a => `'${a}'`).join(',') + ', sans-serif';
   }
   // Kurulu font bu cihazda var mı? (genişlik, yedekten farklıysa var)
   const olcer = document.createElement('canvas').getContext && (() => { try { return document.createElement('canvas').getContext('2d'); } catch (e) { return null; } })();
@@ -52,7 +72,7 @@
     }));
   }
 
-  let katmanlar = [], secili = -1, duzen = false, yedek = [], gecmis = [], sonKayit = '', onizFont = null;
+  let katmanlar = [], dik = true, donuk = false, secili = -1, duzen = false, yedek = [], yedekDik = true, gecmis = [], sonKayit = '', onizFont = null;
 
   const tuval = document.createElement('div'); tuval.className = 'soz-tuval';
   hero.prepend(tuval);
@@ -61,7 +81,20 @@
   firca.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 11.5 18.4 2.6a2.1 2.1 0 0 1 3 3L12.500 14.500"/><path d="M9.5 11.5c-2.5-.3-4.4 1.4-4.6 3.9-.1 2-1 3-2.4 3.6 1.300 1.500 3.200 2 5 2 3.400 0 5.600-2.600 5-6.500z"/></svg>';
   hero.appendChild(firca);
 
-  const olcek = () => sinirla((hero.clientWidth || 1200) / 1200, 0.45, 1.6);
+  const olcek = () => sinirla((tuval.clientWidth || 1200) / 1200, 0.2, 3);
+  // Dar ve dik ekranda tuval 90° döner: masaüstünde enine yayılan yazı telefonda boyuna yayılır
+  function yerlestir() {
+    const W = hero.clientWidth, H = hero.clientHeight;
+    donuk = dik && H > W && !!(window.matchMedia && window.matchMedia('(max-width:640px)').matches);
+    Object.assign(tuval.style, donuk
+      ? { left: W + 'px', top: '0', right: 'auto', bottom: 'auto', width: H + 'px', height: W + 'px', transformOrigin: '0 0', transform: 'rotate(90deg)' }
+      : { left: '', top: '', right: '', bottom: '', width: '', height: '', transformOrigin: '', transform: '' });
+  }
+  // ekran koordinatı -> tuvalin kendi (dönmemiş) koordinatı
+  function yerel(e) {
+    const r = tuval.getBoundingClientRect();
+    return donuk ? { x: e.clientY - r.top, y: r.right - e.clientX } : { x: e.clientX - r.left, y: e.clientY - r.top };
+  }
 
   // ---------- çizim ----------
   function stilVer(el, k) {
@@ -84,6 +117,7 @@
     });
   }
   function ciz() {
+    yerlestir();
     tuval.textContent = '';
     katmanlar.forEach((k, i) => {
       const el = document.createElement('div');
@@ -107,7 +141,7 @@
       t.className = 'soz-tutamac ' + tur; t.dataset.tur = tur; t.dataset.hx = hx; t.dataset.hy = hy;
       t.title = tur === 'don' ? 'Döndür' : hx && hy ? 'Orantılı boyutlandır (Shift: serbest)' : hx ? 'Enine genişlet' : 'Dikine uzat';
       const aci = (Math.atan2(hy, hx) * 180 / Math.PI + k.aci + 360) % 180;
-      if (tur !== 'don') t.style.cursor = ['ew', 'nwse', 'ns', 'nesw'][Math.round(aci / 45) % 4] + '-resize';
+      if (tur !== 'don') t.style.cursor = ['ew', 'nwse', 'ns', 'nesw'][Math.round((aci + (donuk ? 90 : 0)) / 45) % 4] + '-resize';
       // tutamaç görünür alanda kalsın: yazı dışarı taşsa da yakalanabilir
       t.style.left = sinirla(cx + dx * Math.cos(r) - dy * Math.sin(r), 7, Math.max(7, W - 7)) + 'px';
       t.style.top = sinirla(cy + dx * Math.sin(r) + dy * Math.cos(r), 7, Math.max(7, H - 7)) + 'px';
@@ -120,12 +154,12 @@
   // ---------- veri ----------
   function onbellegeYaz(v) { try { localStorage.setItem(ONBELLEK, JSON.stringify(v)); } catch (e) {} }
   async function yukle() {
-    try { const v = JSON.parse(localStorage.getItem(ONBELLEK)); if (v && Array.isArray(v.katmanlar)) { katmanlar = v.katmanlar.map(normalle); ciz(); } } catch (e) {}
+    try { const v = JSON.parse(localStorage.getItem(ONBELLEK)); if (v && Array.isArray(v.katmanlar)) { katmanlar = v.katmanlar.map(normalle); dik = v.dik !== false; ciz(); } } catch (e) {}
     try {
       const r = await fetch(UC, { cache: 'no-store' });
       if (!r.ok) return;
       const v = await r.json();
-      if (!duzen && v && Array.isArray(v.katmanlar)) { katmanlar = v.katmanlar.map(normalle); onbellegeYaz(v); ciz(); }
+      if (!duzen && v && Array.isArray(v.katmanlar)) { katmanlar = v.katmanlar.map(normalle); dik = v.dik !== false; onbellegeYaz(v); ciz(); }
     } catch (e) { /* çevrimdışı: önbellekteki kalır */ }
   }
 
@@ -145,7 +179,7 @@
         <div class="soz-grup">${ac_('italik', '<i>İ</i>', 'İtalik')}${ac_('alti', '<u>A</u>', 'Altı çizili')}${ac_('ustu', '<s>A</s>', 'Üstü çizili')}${ac_('buyuk', 'AA', 'Büyük harf')}</div>
         <div class="soz-grup">${[['left', 'Sol'], ['center', 'Orta'], ['right', 'Sağ']].map(([v, e]) => `<button type="button" class="d" data-hizala="${v}">${e}</button>`).join('')}</div>
       </div>
-      <div class="soz-fontlar" hidden><input type="search" placeholder="Font ara…" aria-label="Font ara"><div class="soz-fontliste"></div></div>
+      <div class="soz-fontlar" hidden><div class="soz-fontust"><input type="search" placeholder="Font ara…" aria-label="Font ara"><button type="button" class="d" data-is="yukle">+ Font yükle</button></div><input type="file" accept=".ttf,.otf" multiple hidden><div class="soz-fontliste"></div></div>
       <div class="soz-izgara">
         ${ayar('boyut', 'Boyut', 8, 400, 1)}${ayar('kalinlik', 'Ağırlık', 100, 900, 10)}
         ${ayar('ek', 'Ek kalınlık', 0, 10, 0.1)}${ayar('aralik', 'Harf aralığı', -0.15, 0.8, 0.005)}
@@ -166,7 +200,7 @@
     </div>
     <div data-panel="donustur" hidden>
       <div class="soz-izgara">${ayar('sx', 'Genişlik ×', 0.1, 8, 0.01)}${ayar('sy', 'Yükseklik ×', 0.1, 8, 0.01)}${ayar('aci', 'Açı °', -180, 180, 1)}${ayar('egim', 'Eğim °', -60, 60, 1)}${ayar('x', 'Yatay %', -40, 140, 0.1)}${ayar('y', 'Dikey %', -40, 140, 0.1)}</div>
-      <div class="soz-sira"><div class="soz-grup">${ac_('aynaX', '⇋ Yatay çevir', 'Yatay ayna')}${ac_('aynaY', '⇅ Dikey çevir', 'Dikey ayna')}<button type="button" class="d" data-is="ortala">Ortala</button><button type="button" class="d" data-is="sifirla">Dönüşümü sıfırla</button></div></div>
+      <div class="soz-sira"><div class="soz-grup">${ac_('aynaX', '⇋ Yatay çevir', 'Yatay ayna')}${ac_('aynaY', '⇅ Dikey çevir', 'Dikey ayna')}<button type="button" class="d" data-is="ortala">Ortala</button><button type="button" class="d" data-is="sifirla">Dönüşümü sıfırla</button><button type="button" class="d" data-is="dik" title="Telefonda tüm kompozisyon 90° döner">Telefonda 90° döndür</button></div></div>
     </div>
     <div class="soz-sira"><div class="soz-grup">
       <button type="button" class="d" data-is="ekle">+ Yazı</button>
@@ -179,13 +213,14 @@
     <div class="soz-sira soz-alt">
       <span class="soz-durum" aria-live="polite"></span>
       <div class="soz-grup">
+        <button type="button" class="d" data-is="kucult">Paneli küçült</button>
         <button type="button" class="d" data-is="vazgec">Vazgeç</button>
         <button type="button" class="d ana" data-is="kaydet">Kaydet</button>
       </div>
     </div>`;
   document.body.appendChild(arac);
   const q = s => arac.querySelector(s), tum = s => arac.querySelectorAll(s);
-  const durum = q('.soz-durum'), fontKutu = q('.soz-fontlar'), fontListe = q('.soz-fontliste'), ara = fontKutu.querySelector('input');
+  const durum = q('.soz-durum'), fontKutu = q('.soz-fontlar'), fontListe = q('.soz-fontliste'), ara = fontKutu.querySelector('input'), dosya = fontKutu.querySelector('input[type=file]');
 
   function aracDoldur() {
     const k = katmanlar[secili];
@@ -200,9 +235,11 @@
     tum('[data-hizala]').forEach(b => { b.disabled = !k; b.classList.toggle('acik', !!(k && k.hizala === b.dataset.hizala)); });
     tum('.soz-renk, [data-is="fontlar"], [data-is="cogalt"], [data-is="one"], [data-is="arkaya"], [data-is="ortala"], [data-is="sifirla"], [data-is="sil"]').forEach(b => { b.disabled = !k; });
     q('[data-is="geri"]').disabled = !gecmis.length;
+    q('[data-is="dik"]').classList.toggle('acik', dik);
     const btn = q('.soz-fontbtn span'); btn.textContent = k ? k.font : 'Font'; btn.style.fontFamily = k ? aile(k.font) : '';
     const y = k && YEREL.get(k.font), w = k && WEB.get(k.font);
-    q('.soz-not').textContent = !k ? '' : y
+    q('.soz-not').textContent = !k ? '' : panelAdlari(k.font).length ? 'Panele yüklü: her cihazda aynı görünür.' + (y && !y[3] ? ' Bazı Türkçe harfleri yok.' : '')
+      : y
       ? (kuruluMu(y[1]) ? 'Bilgisayarındaki font.' : `Bu cihazda kurulu değil: ${y[2]} gösteriliyor.`) + (y[3] ? '' : ' Bazı Türkçe harfleri yok; onlar yedek fontla yazılır.')
       : w ? `Ağırlık aralığı: ${w[2].replace('..', '–').replace(/;/g, ', ')}. Daha kalını için "Ek kalınlık".` : '';
     q('.soz-katlar').innerHTML = katmanlar.map((x, i) => `<button type="button" data-kat="${i}" class="${i === secili ? 'acik' : ''}">${i + 1} · ${esc(x.metin.replace(/\s+/g, ' ').slice(0, 18) || 'boş')}</button>`).join('');
@@ -214,13 +251,32 @@
   }), { root: fontListe }) : null;
   function fontlariDoldur() {
     const ara_ = ara.value.trim().toLocaleLowerCase('tr'), uyar = ad => ad.toLocaleLowerCase('tr').includes(ara_) || ad.toLowerCase().includes(ara.value.trim().toLowerCase());
-    const gruplar = [['Bilgisayarındaki fontlar', KATALOG.yerel.map(f => f[0])]];
+    const katalogda = new Set(KATALOG.yerel.flatMap(f => f[1].map(a => a.toLocaleLowerCase('en'))));
+    const ekler = [...panelde].filter(([a]) => !katalogda.has(a)).map(([, g]) => g.aile);
+    const gruplar = [['Bilgisayarındaki fontlar', [...KATALOG.yerel.map(f => f[0]), ...ekler]]];
     KATALOG.web.forEach(([ad, g]) => { let x = gruplar.find(y => y[0] === g); if (!x) gruplar.push(x = [g, []]); x[1].push(ad); });
     fontListe.innerHTML = gruplar.map(([g, l]) => { const s = l.filter(uyar); return s.length ? `<h5>${esc(g)}</h5>` + s.map(ad => `<button type="button" data-font="${esc(ad)}" class="${katmanlar[secili] && katmanlar[secili].font === ad ? 'acik' : ''}">${esc(ad)}</button>`).join('') : ''; }).join('') || '<h5>Sonuç yok</h5>';
     fontListe.querySelectorAll('[data-font]').forEach(b => gozlemci ? gozlemci.observe(b) : (b.style.fontFamily = aile(b.dataset.font)));
   }
   function fontKapat() { fontKutu.hidden = true; if (onizFont) { onizFont = null; ciz(); } }
   ara.addEventListener('input', fontlariDoldur);
+  dosya.addEventListener('change', async () => {
+    const liste = [...dosya.files], atlanan = [];
+    let tamam = 0;
+    for (const [i, d] of liste.entries()) {
+      durum.textContent = `Yükleniyor ${i + 1}/${liste.length}…`;
+      try {
+        const buf = await d.arrayBuffer(), bilgi = d.size <= 8e6 && window.sozFontOku(buf);
+        if (!bilgi) throw new Error('okunamadı');
+        const r = await fetch('/api/font?' + new URLSearchParams(bilgi), { method: 'PUT', body: buf });
+        if (!r.ok) throw new Error(r.status);
+        yuzEkle(await r.json()); tamam++;
+      } catch (e) { atlanan.push(d.name); }
+    }
+    dosya.value = '';
+    durum.textContent = `${tamam} font dosyası yüklendi.` + (atlanan.length ? ` Atlanan (${atlanan.length}): ${atlanan.slice(0, 3).join(', ')}${atlanan.length > 3 ? '…' : ''}` : '');
+    yenile(); if (!fontKutu.hidden) fontlariDoldur();
+  });
   fontListe.addEventListener('pointerover', e => { const b = e.target.closest('[data-font]'); if (b && e.pointerType === 'mouse') { onizFont = b.dataset.font; ciz(); } });
   fontListe.addEventListener('pointerleave', () => { if (onizFont) { onizFont = null; ciz(); } });
 
@@ -239,7 +295,7 @@
   }
 
   function ac() {
-    duzen = true; yedek = kopya(katmanlar); gecmis = []; sonKayit = '';
+    duzen = true; yedek = kopya(katmanlar); yedekDik = dik; gecmis = []; sonKayit = '';
     hero.classList.add('soz-duzen'); arac.hidden = false; durum.textContent = 'Köşe: orantılı · Kenar: en/boy · Üst yuvarlak: döndür';
     if (!katmanlar.length) katmanlar.push(kopya(VARSAYILAN));
     secili = katmanlar.length - 1; yenile();
@@ -249,7 +305,7 @@
   function kapat() { fontKapat(); duzen = false; secili = -1; hero.classList.remove('soz-duzen'); arac.hidden = true; ciz(); }
 
   async function kaydet() {
-    const veri = { katmanlar: katmanlar.filter(k => k.metin.trim()) };
+    const veri = { katmanlar: katmanlar.filter(k => k.metin.trim()), dik };
     const b = q('[data-is="kaydet"]'); b.disabled = true; durum.textContent = 'Kaydediliyor…';
     try {
       const r = await fetch(UC, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(veri) });
@@ -270,6 +326,9 @@
     sifirla() { hatirla(); Object.assign(katmanlar[secili], { sx: 1, sy: 1, aci: 0, egim: 0, aynaX: false, aynaY: false }); },
     sil() { hatirla(); katmanlar.splice(secili, 1); secili = katmanlar.length - 1; },
     geri() { if (!gecmis.length) return; katmanlar = gecmis.pop(); sonKayit = ''; secili = sinirla(secili, katmanlar.length ? 0 : -1, katmanlar.length - 1); },
+    dik() { dik = !dik; },
+    kucult() { fontKapat(); const b = q('[data-is="kucult"]'); b.textContent = arac.classList.toggle('kucuk') ? 'Paneli aç' : 'Paneli küçült'; },
+    yukle() { dosya.click(); },
     fontlar() { if (!fontKutu.hidden) return fontKapat(); fontKutu.hidden = false; ara.value = ''; fontlariDoldur(); ara.focus({ preventScroll: true }); },
   };
 
@@ -284,7 +343,7 @@
     else if (d.ac) degistir(d.ac, !katmanlar[secili][d.ac]);
     else if (d.hizala) degistir('hizala', d.hizala);
     else if (d.is === 'kaydet') kaydet();
-    else if (d.is === 'vazgec') { katmanlar = yedek; kapat(); }
+    else if (d.is === 'vazgec') { katmanlar = yedek; dik = yedekDik; kapat(); }
     else if (isler[d.is]) { isler[d.is](); yenile(); }
   });
   arac.addEventListener('input', e => {
@@ -307,23 +366,23 @@
     e.preventDefault(); fontKapat();
     if (document.activeElement && arac.contains(document.activeElement)) document.activeElement.blur();
     if (katman) secili = Number(katman.dataset.i);
-    const k = katmanlar[secili], r = tuval.getBoundingClientRect(), el = tuval.querySelector(`.soz-katman[data-i="${secili}"]`);
-    const mx = r.left + k.x / 100 * r.width, my = r.top + k.y / 100 * r.height;
+    const k = katmanlar[secili], p = yerel(e), el = tuval.querySelector(`.soz-katman[data-i="${secili}"]`);
+    const W = tuval.clientWidth, H = tuval.clientHeight, mx = k.x / 100 * W, my = k.y / 100 * H;
     hareket = { tur: tutamac ? tutamac.dataset.tur : 'tasi', hx: tutamac ? Number(tutamac.dataset.hx) : 0, hy: tutamac ? Number(tutamac.dataset.hy) : 0,
-      x: e.clientX, y: e.clientY, bas: kopya(k), once: kopya(katmanlar), r, mx, my, w: el.offsetWidth * k.sx, h: el.offsetHeight * k.sy,
-      aci: Math.atan2(e.clientY - my, e.clientX - mx), oynadi: false };
+      x: p.x, y: p.y, bas: kopya(k), once: kopya(katmanlar), r: { width: W, height: H }, mx, my, w: el.offsetWidth * k.sx, h: el.offsetHeight * k.sy,
+      aci: Math.atan2(p.y - my, p.x - mx), oynadi: false };
     yenile();
   });
   window.addEventListener('pointermove', e => {
     if (!hareket) return;
-    const h = hareket, k = katmanlar[secili], dx = e.clientX - h.x, dy = e.clientY - h.y;
+    const h = hareket, k = katmanlar[secili], p = yerel(e), dx = p.x - h.x, dy = p.y - h.y;
     if (!h.oynadi && Math.hypot(dx, dy) < 2) return;
     h.oynadi = true;
     if (h.tur === 'tasi') {
       k.x = sinirla(h.bas.x + dx / h.r.width * 100, -40, 140);
       k.y = sinirla(h.bas.y + dy / h.r.height * 100, -40, 140);
     } else if (h.tur === 'don') {
-      let a = h.bas.aci + (Math.atan2(e.clientY - h.my, e.clientX - h.mx) - h.aci) * 180 / Math.PI;
+      let a = h.bas.aci + (Math.atan2(p.y - h.my, p.x - h.mx) - h.aci) * 180 / Math.PI;
       a = ((a + 540) % 360) - 180;
       k.aci = e.shiftKey ? Math.round(a / 15) * 15 : Math.abs(a) < 3 ? 0 : Math.round(a);
     } else {
@@ -355,7 +414,7 @@
   document.addEventListener('keydown', e => {
     if (!duzen) return;
     const yaziyor = /^(TEXTAREA|INPUT|SELECT)$/.test(document.activeElement && document.activeElement.tagName);
-    if (e.key === 'Escape') { if (!fontKutu.hidden) return fontKapat(); katmanlar = yedek; kapat(); return; }
+    if (e.key === 'Escape') { if (!fontKutu.hidden) return fontKapat(); katmanlar = yedek; dik = yedekDik; kapat(); return; }
     if (yaziyor) return;
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); isler.geri(); yenile(); return; }
     const k = katmanlar[secili]; if (!k) return;
@@ -363,13 +422,33 @@
     if (yon) {
       e.preventDefault(); hatirla('ok' + secili);
       const adim = e.shiftKey ? 5 : 0.5;
-      k.x = sinirla(k.x + yon[0] * adim, -40, 140); k.y = sinirla(k.y + yon[1] * adim, -40, 140); yenile();
+      const [ox, oy] = donuk ? [yon[1], -yon[0]] : yon;
+      k.x = sinirla(k.x + ox * adim, -40, 140); k.y = sinirla(k.y + oy * adim, -40, 140); yenile();
     } else if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); isler.sil(); yenile(); }
   });
+
+  // Görüntüleme modunda farenin altındaki yazı belirginleşir (kart/düğme üstündeyken değil)
+  function altindaki(e) {
+    const p = yerel(e), W = tuval.clientWidth, H = tuval.clientHeight;
+    for (let i = katmanlar.length - 1; i >= 0; i--) {
+      const k = katmanlar[i], el = tuval.querySelector(`.soz-katman[data-i="${i}"]`);
+      if (!el) continue;
+      const r = -k.aci * Math.PI / 180, dx = p.x - k.x / 100 * W, dy = p.y - k.y / 100 * H;
+      if (Math.abs(dx * Math.cos(r) - dy * Math.sin(r)) <= el.offsetWidth * k.sx / 2 && Math.abs(dx * Math.sin(r) + dy * Math.cos(r)) <= el.offsetHeight * k.sy / 2) return el;
+    }
+    return null;
+  }
+  function vurgula(el) { tuval.querySelectorAll('.soz-katman').forEach(x => x.classList.toggle('uzerinde', x === el)); }
+  hero.addEventListener('pointermove', e => {
+    if (duzen || e.pointerType !== 'mouse') return;
+    vurgula(e.target.closest('.hero-stat, button, a') ? null : altindaki(e));
+  });
+  hero.addEventListener('pointerleave', () => vurgula(null));
 
   window.addEventListener('resize', ciz);
   // Hero yüksekliği veri gelince değişir; font geç yüklenince tutamaçlar kayar
   if (window.ResizeObserver) new ResizeObserver(() => ciz()).observe(hero);
   if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', () => tutamaclar());
   yukle();
+  panelFontlari();
 })();

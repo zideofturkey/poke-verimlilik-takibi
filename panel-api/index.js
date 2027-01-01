@@ -1,5 +1,6 @@
 /**
- * Panel worker'ı: statik dosyaları sunar + "günün sözü" yazı katmanlarını saklar (/api/soz).
+ * Panel worker'ı: statik dosyaları sunar + "günün sözü" yazı katmanlarını (/api/soz) ve
+ * kullanıcının yüklediği fontları (/api/font) saklar. Font dosyaları repoya KONMAZ (lisans, repo açık).
  *
  * GÜVENLİK: bu worker'ın adresi Cloudflare Access arkasında - okuma/yazma yalnız oturum
  * açmış kişiye açık. Ek olarak Access başlığı olmayan istek reddedilir. Bu uç ASLA
@@ -18,6 +19,7 @@ const secim = (v, liste) => (liste.includes(v) ? v : liste[0]);
 export function temizle(veri) {
   if (!veri || !Array.isArray(veri.katmanlar)) return null;
   return {
+    dik: veri.dik !== false,
     katmanlar: veri.katmanlar.slice(0, 20).map((k) => ({
       metin: String(k?.metin ?? "").slice(0, 400),
       x: sayi(k?.x, -40, 140, 50), y: sayi(k?.y, -40, 140, 50),
@@ -39,11 +41,44 @@ export function temizle(veri) {
   };
 }
 
+const FONT_IMZA = [0x00010000, 0x4f54544f, 0x74727565];
+const FONT_EN_BUYUK = 8_000_000, FONT_EN_COK = 300;
+
+async function fontListesi(env) {
+  const { keys } = await env.OZET.list({ prefix: "font:" });
+  return keys.map((k) => ({ id: k.name.slice(5), ...k.metadata }));
+}
+
+async function fontUcu(request, env, url) {
+  const id = url.pathname.slice("/api/font/".length);
+  if (request.method === "GET" && !id) return json({ fontlar: await fontListesi(env) });
+  if (request.method === "GET") {
+    const dosya = /^[0-9a-f]{32}$/.test(id) && (await env.OZET.get("font:" + id, "arrayBuffer"));
+    if (!dosya) return json({ hata: "Yok" }, 404);
+    return new Response(dosya, { headers: { "Content-Type": "font/ttf", "Cache-Control": "private, max-age=31536000, immutable", "X-Content-Type-Options": "nosniff" } });
+  }
+  if (request.method !== "PUT" || id) return json({ hata: "Desteklenmiyor" }, 405);
+  if (request.headers.get("Origin") !== url.origin) return json({ hata: "Yetkisiz origin" }, 403);
+  const buf = await request.arrayBuffer();
+  if (buf.byteLength > FONT_EN_BUYUK) return json({ hata: "Çok büyük" }, 413);
+  if (buf.byteLength < 12 || !FONT_IMZA.includes(new DataView(buf).getUint32(0))) return json({ hata: "Font değil" }, 400);
+  const q = url.searchParams, aile = q.get("aile") || "", agirlik = q.get("agirlik") || "400";
+  if (!/^[\p{L}\p{N} _()-]{1,40}$/u.test(aile) || !/^\d{1,4}( \d{1,4})?$/.test(agirlik)) return json({ hata: "Geçersiz bilgi" }, 400);
+  const ozet = await crypto.subtle.digest("SHA-256", buf);
+  const yeniId = [...new Uint8Array(ozet)].slice(0, 16).map((b) => b.toString(16).padStart(2, "0")).join("");
+  if ((await fontListesi(env)).length >= FONT_EN_COK) return json({ hata: "Font sınırı doldu" }, 409);
+  const meta = { aile, agirlik, italik: q.get("italik") === "true" };
+  await env.OZET.put("font:" + yeniId, buf, { metadata: meta });
+  return json({ id: yeniId, ...meta });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.pathname !== "/api/soz") return env.ASSETS.fetch(request);
+    const font = url.pathname === "/api/font" || url.pathname.startsWith("/api/font/");
+    if (url.pathname !== "/api/soz" && !font) return env.ASSETS.fetch(request);
     if (!request.headers.get("Cf-Access-Jwt-Assertion")) return json({ hata: "Yetkisiz" }, 403);
+    if (font) return fontUcu(request, env, url);
 
     if (request.method === "GET") {
       return json((await env.OZET.get(ANAHTAR, "json")) || { katmanlar: [] });

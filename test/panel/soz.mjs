@@ -24,4 +24,13 @@ ok('Yeni alanlar saklanıyor (en/boy, altı çizili, ağırlık, Türkçe font a
 const pencere = {}; new Function('window', fs.readFileSync(new URL('../../panel/soz-fontlar.js', import.meta.url), 'utf8'))(pencere);
 const F = pencere.SOZ_FONT, webAd = new Set(F.web.map(f => f[0]));
 ok('Font kataloğu: 90+ web, 35+ yerel; her yerelin benzeri katalogda', F.web.length >= 90 && F.yerel.length >= 35 && F.yerel.every(f => webAd.has(f[2])));
+const depo = new Map();
+const fenv = { OZET: { list: async () => ({ keys: [...depo].map(([name, x]) => ({ name, metadata: x.m })) }), get: async k => depo.get(k)?.v ?? null, put: async (k, v, o) => depo.set(k, { v, m: o.metadata }) } };
+const fiste = (yol, method = 'GET', body, { jwt = true, origin = 'https://p.test' } = {}) => worker.fetch(new Request('https://p.test' + yol, { method, body, headers: { ...(jwt ? { 'Cf-Access-Jwt-Assertion': 't' } : {}), Origin: origin } }), fenv);
+const ttf = new Uint8Array([0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7]);
+ok('Font ucu Access başlığı olmadan 403', (await fiste('/api/font', 'GET', undefined, { jwt: false })).status === 403);
+ok('Font yükleme yabancı origin 403', (await fiste('/api/font?aile=A', 'PUT', ttf, { origin: 'https://evil.test' })).status === 403 && depo.size === 0);
+ok('Font olmayan dosya ve tehlikeli aile adı reddediliyor', (await fiste('/api/font?aile=A', 'PUT', 'merhaba dünya dünya')).status === 400 && (await fiste("/api/font?aile=A'%7D", 'PUT', ttf)).status === 400 && depo.size === 0);
+const y = await (await fiste('/api/font?aile=Nohemi&agirlik=300&italik=false', 'PUT', ttf)).json();
+ok('Font saklanıyor, listeleniyor ve geri veriliyor', (await (await fiste('/api/font')).json()).fontlar[0].aile === 'Nohemi' && new Uint8Array(await (await fiste('/api/font/' + y.id)).arrayBuffer())[12] === 7);
 process.exit(fails ? 1 : 0);
