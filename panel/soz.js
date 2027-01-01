@@ -9,6 +9,7 @@
   const VARSAYILAN = { metin: 'Günün sözü', x: 50, y: 42, boyut: 44, sx: 1, sy: 1, aci: 0, egim: 0, aynaX: false, aynaY: false,
     font: 'Poppins', kalinlik: 700, ek: 0, italik: false, alti: false, ustu: false, buyuk: false, aralik: 0, satir: 1.2, hizala: 'center',
     renk: '#FFFFFF', opaklik: 0.9, karisim: 'normal', konturG: 0, konturRenk: '#1B3A5C', golgeB: 0, golgeU: 0, golgeRenk: '#0A1E32' };
+  const yeniId = () => Math.random().toString(36).slice(2, 10);
   const kopya = v => JSON.parse(JSON.stringify(v));
   const sinirla = (v, a, u) => Math.min(u, Math.max(a, v));
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -72,7 +73,7 @@
     }));
   }
 
-  // Masaüstü ve telefonun kompozisyonu tamamen ayrı: biri diğerini etkilemez
+  // Metin ve font iki cihazda ortak (sunucu eşitler); yer, boyut, renk vb. cihaza özel
   const dar = window.matchMedia ? window.matchMedia('(max-width:640px)') : { matches: false };
   const hepsi = { masaustu: [], telefon: [] };
   let ekran = dar.matches ? 'telefon' : 'masaustu';
@@ -149,8 +150,9 @@
   // ---------- veri ----------
   function onbellegeYaz(v) { try { localStorage.setItem(ONBELLEK, JSON.stringify(v)); } catch (e) {} }
   function veriAl(v) {
-    hepsi.masaustu = (v.katmanlar || []).map(normalle);
-    hepsi.telefon = (v.telefon || []).map(normalle);
+    const al = l => (l || []).map((k, i) => normalle(Object.assign({ id: 'i' + i }, k)));
+    hepsi.masaustu = al(v.katmanlar);
+    hepsi.telefon = al(v.telefon);
     katmanlar = hepsi[ekran];
   }
   const onbellekVerisi = () => ({ katmanlar: hepsi.masaustu, telefon: hepsi.telefon });
@@ -237,9 +239,9 @@
     tum('[data-hizala]').forEach(b => { b.disabled = !k; b.classList.toggle('acik', !!(k && k.hizala === b.dataset.hizala)); });
     tum('.soz-renk, [data-is="fontlar"], [data-is="cogalt"], [data-is="one"], [data-is="arkaya"], [data-is="ortala"], [data-is="sifirla"], [data-is="sil"]').forEach(b => { b.disabled = !k; });
     q('[data-is="geri"]').disabled = !gecmis.length;
-    q('.soz-ekran').textContent = ekran === 'telefon' ? 'Telefon düzeni (yalnız telefonda görünür)' : 'Masaüstü düzeni (yalnız masaüstünde görünür)';
+    q('.soz-ekran').textContent = ekran === 'telefon' ? 'Telefon görünümü · metin ve font ortak' : 'Masaüstü görünümü · metin ve font ortak';
     const diger = q('[data-is="aktar"]');
-    diger.textContent = ekran === 'telefon' ? 'Masaüstünden kopyala' : 'Telefondan kopyala';
+    diger.textContent = ekran === 'telefon' ? 'Masaüstü görünümünü al' : 'Telefon görünümünü al';
     diger.disabled = !hepsi[ekran === 'telefon' ? 'masaustu' : 'telefon'].length;
     const btn = q('.soz-fontbtn span'); btn.textContent = k ? k.font : 'Font'; btn.style.fontFamily = k ? aile(k.font) : '';
     const y = k && YEREL.get(k.font), w = k && WEB.get(k.font);
@@ -316,10 +318,15 @@
     k[alan] = deger; yenile();
   }
 
-  function ac() {
+  let aciliyor = false;
+  async function ac() {
+    if (aciliyor || duzen) return;
+    aciliyor = true; // eski sekme, diğer cihazda değişen metnin üstüne yazmasın: önce güncelini al
+    await Promise.race([yukle(), new Promise(r => setTimeout(r, 2000))]);
+    aciliyor = false;
     duzen = true; yedek = kopya(katmanlar); gecmis = []; sonKayit = '';
     hero.classList.add('soz-duzen'); arac.hidden = false; durum.textContent = 'Köşe: orantılı · Kenar: en/boy · Üst yuvarlak: döndür';
-    if (!katmanlar.length) katmanlar.push(kopya(VARSAYILAN));
+    if (!katmanlar.length) katmanlar.push(Object.assign(kopya(VARSAYILAN), { id: yeniId() }));
     secili = katmanlar.length - 1; yenile();
     const t = q('textarea'); t.focus({ preventScroll: true }); t.select();
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -333,22 +340,22 @@
       const r = await fetch(`${UC}?ekran=${ekran}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(veri) });
       if (!r.ok) throw new Error(r.status);
       const v = await r.json();
-      katmanlar = v.katmanlar.map(normalle); hepsi[ekran] = katmanlar; onbellegeYaz(onbellekVerisi()); kapat();
+      veriAl(v); onbellegeYaz(onbellekVerisi()); kapat();
     } catch (e) {
       durum.textContent = 'Kaydedilemedi (bağlantı ya da oturum). Yazın duruyor, tekrar dene.';
     } finally { b.disabled = false; }
   }
 
   const isler = {
-    ekle() { if (katmanlar.length >= 20) return; hatirla(); katmanlar.push(Object.assign(kopya(VARSAYILAN), { metin: 'Yeni yazı', y: 55 })); secili = katmanlar.length - 1; },
-    cogalt() { if (katmanlar.length >= 20) return; hatirla(); const k = kopya(katmanlar[secili]); k.x = sinirla(k.x + 3, -40, 140); k.y = sinirla(k.y + 6, -40, 140); katmanlar.push(k); secili = katmanlar.length - 1; },
+    ekle() { if (katmanlar.length >= 20) return; hatirla(); katmanlar.push(Object.assign(kopya(VARSAYILAN), { id: yeniId(), metin: 'Yeni yazı', y: 55 })); secili = katmanlar.length - 1; },
+    cogalt() { if (katmanlar.length >= 20) return; hatirla(); const k = kopya(katmanlar[secili]); k.id = yeniId(); k.x = sinirla(k.x + 3, -40, 140); k.y = sinirla(k.y + 6, -40, 140); katmanlar.push(k); secili = katmanlar.length - 1; },
     one() { if (secili >= katmanlar.length - 1) return; hatirla(); const [k] = katmanlar.splice(secili, 1); katmanlar.splice(++secili, 0, k); },
     arkaya() { if (secili <= 0) return; hatirla(); const [k] = katmanlar.splice(secili, 1); katmanlar.splice(--secili, 0, k); },
     ortala() { hatirla(); Object.assign(katmanlar[secili], { x: 50, y: 42 }); },
     sifirla() { hatirla(); Object.assign(katmanlar[secili], { sx: 1, sy: 1, aci: 0, egim: 0, aynaX: false, aynaY: false }); },
     sil() { hatirla(); katmanlar.splice(secili, 1); secili = katmanlar.length - 1; },
     geri() { if (!gecmis.length) return; katmanlar = gecmis.pop(); sonKayit = ''; secili = sinirla(secili, katmanlar.length ? 0 : -1, katmanlar.length - 1); },
-    // diğer ekranın yazısını başlangıç noktası olarak alır; boyut ekrana göre uyarlanır
+    // diğer ekranın görünümünü (yer, renk, stil) başlangıç noktası olarak alır; boyut ekrana göre uyarlanır
     aktar() {
       const kaynak = hepsi[ekran === 'telefon' ? 'masaustu' : 'telefon'];
       if (!kaynak.length) return;

@@ -6,7 +6,7 @@
  * açmış kişiye açık. Ek olarak Access başlığı olmayan istek reddedilir. Bu uç ASLA
  * Access'siz olan poke-telegram-webhook worker'ına taşınmamalı.
  */
-// Masaüstü ve telefon düzenleri ayrı anahtarlarda: birini kaydetmek diğerine dokunmaz
+// Masaüstü ve telefon görünümleri ayrı anahtarlarda (yalnız metin ve font ortak, bkz. esitle)
 const ANAHTARLAR = { masaustu: "panel_soz", telefon: "panel_soz_telefon" };
 const json = (obj, status = 200) => new Response(JSON.stringify(obj), {
   status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
@@ -20,7 +20,8 @@ const secim = (v, liste) => (liste.includes(v) ? v : liste[0]);
 export function temizle(veri) {
   if (!veri || !Array.isArray(veri.katmanlar)) return null;
   return {
-    katmanlar: veri.katmanlar.slice(0, 20).map((k) => ({
+    katmanlar: veri.katmanlar.slice(0, 20).map((k, i) => ({
+      id: /^[a-z0-9]{1,16}$/.test(k?.id) ? k.id : "i" + i,
       metin: String(k?.metin ?? "").slice(0, 400),
       x: sayi(k?.x, -40, 140, 50), y: sayi(k?.y, -40, 140, 50),
       boyut: sayi(k?.boyut, 8, 400, 44),
@@ -39,6 +40,27 @@ export function temizle(veri) {
       golgeB: sayi(k?.golgeB, 0, 60, 0), golgeU: sayi(k?.golgeU, 0, 30, 0), golgeRenk: renk(k?.golgeRenk, "#0A1E32"),
     })).filter((k) => k.metin.trim()),
   };
+}
+
+/**
+ * Metin ve font iki cihazda ORTAK (yazı ekleme/silme dahil); yer, boyut, renk vb. cihaza özel.
+ * Kaynaktaki her yazı hedefte varsa yalnız metin+font güncellenir; yoksa boyutu uyarlanarak eklenir.
+ */
+export function esitle(kaynak, hedef, hedefTelefonMu) {
+  return kaynak.map((k, i) => {
+    const h = hedef.find((x, j) => (x.id || "i" + j) === (k.id || "i" + i));
+    if (h) return { ...h, id: k.id || "i" + i, metin: k.metin, font: k.font };
+    return { ...k, id: k.id || "i" + i, boyut: sayi((k.boyut ?? 44) * (hedefTelefonMu ? 0.6 : 1 / 0.6), 8, 400, 44) };
+  });
+}
+
+/** İki kaydı okur; daha yeni olanın metin/fontu diğerine uygulanır. */
+async function duzenler(env) {
+  const [m, t] = await Promise.all([env.OZET.get(ANAHTARLAR.masaustu, "json"), env.OZET.get(ANAHTARLAR.telefon, "json")]);
+  let masaustu = m?.katmanlar || [], telefon = t?.katmanlar || [];
+  if (t && (!m || t.guncelleme > m.guncelleme)) masaustu = esitle(telefon, masaustu, false);
+  else if (m) telefon = esitle(masaustu, telefon, true);
+  return { katmanlar: masaustu, telefon };
 }
 
 const FONT_IMZA = [0x00010000, 0x4f54544f, 0x74727565];
@@ -79,10 +101,7 @@ export default {
     if (!request.headers.get("Cf-Access-Jwt-Assertion")) return json({ hata: "Yetkisiz" }, 403);
     if (font) return fontUcu(request, env, url);
 
-    if (request.method === "GET") {
-      const [m, t] = await Promise.all([env.OZET.get(ANAHTARLAR.masaustu, "json"), env.OZET.get(ANAHTARLAR.telefon, "json")]);
-      return json({ katmanlar: m?.katmanlar || [], telefon: t?.katmanlar || [] });
-    }
+    if (request.method === "GET") return json(await duzenler(env));
     if (request.method === "PUT") {
       if (request.headers.get("Origin") !== url.origin) return json({ hata: "Yetkisiz origin" }, 403);
       const ham = await request.text();
@@ -90,9 +109,15 @@ export default {
       let veri;
       try { veri = temizle(JSON.parse(ham)); } catch (e) { veri = null; }
       if (!veri) return json({ hata: "Geçersiz veri" }, 400);
-      veri.guncelleme = new Date().toISOString();
-      await env.OZET.put(url.searchParams.get("ekran") === "telefon" ? ANAHTARLAR.telefon : ANAHTARLAR.masaustu, JSON.stringify(veri));
-      return json(veri);
+      const telefonMu = url.searchParams.get("ekran") === "telefon";
+      const diger = await env.OZET.get(ANAHTARLAR[telefonMu ? "masaustu" : "telefon"], "json");
+      const digerKatmanlar = esitle(veri.katmanlar, diger?.katmanlar || [], !telefonMu);
+      const guncelleme = new Date().toISOString();
+      await Promise.all([
+        env.OZET.put(ANAHTARLAR[telefonMu ? "telefon" : "masaustu"], JSON.stringify({ katmanlar: veri.katmanlar, guncelleme })),
+        env.OZET.put(ANAHTARLAR[telefonMu ? "masaustu" : "telefon"], JSON.stringify({ katmanlar: digerKatmanlar, guncelleme })),
+      ]);
+      return json(telefonMu ? { katmanlar: digerKatmanlar, telefon: veri.katmanlar } : { katmanlar: veri.katmanlar, telefon: digerKatmanlar });
     }
     return json({ hata: "Desteklenmiyor" }, 405);
   },
