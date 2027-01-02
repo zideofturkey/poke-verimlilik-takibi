@@ -141,6 +141,7 @@ button.on,button.ana{background:var(--btn);color:var(--btx)}button[disabled]{opa
 .cips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.cips button{font-size:13px;padding:7px 10px}
 textarea{width:100%;padding:10px;border:0;border-radius:10px;background:var(--bg);color:var(--tx);font:inherit}
 .sat{display:flex;gap:8px;margin-top:8px}.sat .ana{flex:1}.msg{font-size:14px;color:var(--hint);min-height:20px;margin-top:6px}.hata{color:#c0392b}
+.sayac{font-size:12px;color:var(--hint);text-align:right;margin-top:3px}
 .tumu{width:100%}.filtre{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.filtre button{font-size:14px;padding:7px 12px}.filtre span{font-size:13px;color:var(--hint)}
 </style></head><body>
 <div class="tabs" id="tabs"></div>
@@ -154,6 +155,10 @@ const TURLER={gorev:'Günlük görev',hedef:'Haftalık hedef',haftarutin:'Haftal
 let ref=new URLSearchParams(location.search).get('r'),veri=[],sebepler=[],tur='gorev',acik=null,secili='';
 const $=id=>document.getElementById(id);
 function mesaj(t,hata){const m=$('msg');m.textContent=t;m.className='msg'+(hata?' hata':'');}
+// Sınıra yaklaşınca sayaç: maxlength tek başına yazmayı sessizce keser.
+document.addEventListener('input',e=>{const t=e.target,max=t.maxLength;if(!(max>=20))return;
+ let s=t.nextElementSibling;if(!s||!s.classList.contains('sayac')){s=document.createElement('div');s.className='sayac';t.after(s);}
+ const n=t.value.length;s.hidden=n<max*0.8;s.textContent=n>=max?'Karakter sınırına ulaştın ('+max+')':n+' / '+max;});
 window.onerror=x=>mesaj('Form hatası: '+x,true);window.onunhandledrejection=e=>mesaj('Bağlantı hatası, tekrar dene',true);
 const bekle=ms=>new Promise(c=>setTimeout(c,ms));
 // Kota dakikalık sıfırlanır: toplamda bir dakikayı aşacak kadar bekleyip dene.

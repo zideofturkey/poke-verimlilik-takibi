@@ -66,7 +66,7 @@ export function komutMetni(g) {
   if (g.tur === "hedef") {
     const baslik = temiz(g.baslik, 100);
     if (!baslik) return null;
-    const aciklama = temiz(g.aciklama, 150);
+    const aciklama = temiz(g.aciklama, 300);
     const sayi = /^\d{1,6}$/.test(String(g.sayi || "")) ? String(g.sayi) : "";
     const birim = temiz(g.birim, 20);
     const parcalar = [baslik, aciklama || "", sayi ? `${sayi}${birim ? " " + birim : ""}` : ""];
@@ -170,6 +170,7 @@ input,textarea,select{width:100%;padding:11px;border:1px solid transparent;borde
 .kart{background:var(--sec);border-radius:12px;padding:12px;margin-bottom:10px}.kart b{display:block}.kart .alt{font-size:13px;color:var(--hint);margin:2px 0 8px}
 .kart .sat{display:flex;gap:8px;align-items:center}.kart select{flex:1}.art{flex:none;width:auto;padding:10px 14px;border:0;border-radius:10px;background:var(--btn);color:var(--btx);font:inherit}
 .kart input.n{margin-top:8px}
+.sayac{font-size:12px;color:var(--hint);text-align:right;margin-top:3px}
 </style></head><body>
 <div class="tabs" id="tabs"></div>
 <form id="f">
@@ -181,7 +182,7 @@ input,textarea,select{width:100%;padding:11px;border:1px solid transparent;borde
  </div>
  <div id="b-hedef" hidden>
   <label>Hedef</label><input id="hbaslik" maxlength="100" autocomplete="off">
-  <label>Açıklama (isteğe bağlı)</label><input id="aciklama" maxlength="150">
+  <label>Açıklama (isteğe bağlı)</label><textarea id="aciklama" rows="3" maxlength="300"></textarea>
   <div class="row"><div><label>Sayısal hedef (ops.)</label><input id="sayi" inputmode="numeric" pattern="[0-9]*" maxlength="6"></div><div><label>Birim</label><input id="birim" maxlength="20" placeholder="kitap, ülke..."></div></div>
   <div class="ipucu">Sayı girersen +1 ilerlet ve ilerleme çubuğu çalışır.</div>
  </div>
@@ -196,6 +197,10 @@ input,textarea,select{width:100%;padding:11px;border:1px solid transparent;borde
 </form>
 <script>
 const GOOGLE_G=__GOOGLE_G__;
+// Sınıra yaklaşınca sayaç: maxlength tek başına yazmayı sessizce keser.
+document.addEventListener('input',e=>{const t=e.target,max=t.maxLength;if(!(max>=20))return;
+ let s=t.nextElementSibling;if(!s||!s.classList.contains('sayac')){s=document.createElement('div');s.className='sayac';t.after(s);}
+ const n=t.value.length;s.hidden=n<max*0.8;s.textContent=n>=max?'Karakter sınırına ulaştın ('+max+')':n+' / '+max;});
 const tg=window.Telegram&&Telegram.WebApp;if(tg){tg.ready();tg.expand();}
 const Q=new URLSearchParams(location.search);
 const TABS={etkinlik:{ad:'Etkinlik',g:1},gorev:{ad:'Görev',g:1},hedef:{ad:'Yıllık hedef'},yonet:{ad:'Hedefleri güncelle'},gunluk:{ad:'Günlük görev'},haftalik:{ad:'Haftalık hedef'}};
