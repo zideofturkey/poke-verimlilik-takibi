@@ -21,6 +21,7 @@ import datetime
 import json
 import os
 import re
+import secrets
 
 from common import CREDENTIALS_FILE, TR_TZ, get_deger, set_deger
 from common import send_message as _send
@@ -579,6 +580,14 @@ def _baslik_temizle(metin, saat_var):
     return (t[:1].upper() + t[1:]) if t else ""
 
 
+def _bekleyen_sakla(v):
+    """Her onay kendi anahtarında durur (eski mesajdaki düğme yeni eklemeyi onaylamasın, ikinci
+    gönderim ilkini silmesin). "takvim_bekleyen" yalnız yazılı düzeltmeler için SONUNCUYU tutar."""
+    ham = json.dumps(v)
+    set_deger(f"takvim_b_{v['id']}", ham)
+    set_deger("takvim_bekleyen", ham)
+
+
 def _onay_goster(v):
     gun = datetime.date.fromisoformat(v["g"]) if v["g"] else None
     saat = datetime.time.fromisoformat(v["s"]) if v["s"] else None
@@ -593,8 +602,8 @@ def _onay_goster(v):
     if v.get("n"):
         metin += f"\n📝 {v['n']}"
     metin += '\n\n(Düzeltmek için yaz: "saati 10:30 yap" ya da "yarına al")'
-    send_message(metin, buttons=[[{"text": "✅ Ekle", "callback_data": "takvimekle_evet"},
-                                  {"text": "❌ Vazgeç", "callback_data": "takvimekle_hayir"}]])
+    send_message(metin, buttons=[[{"text": "✅ Ekle", "callback_data": f"takvimekle_evet_{v['id']}"},
+                                  {"text": "❌ Vazgeç", "callback_data": f"takvimekle_hayir_{v['id']}"}]])
 
 
 def takvime_ekle_oner(metin):
@@ -614,8 +623,8 @@ def takvime_ekle_oner(metin):
         send_message("Adını anlayamadım. Ör: \"takvime ekle: yarın 14:00 müşteri toplantısı, not olarak da sunumu getir\"")
         return
     v = {"b": baslik, "g": gun.isoformat() if gun else "", "s": saat.strftime("%H:%M") if saat else "",
-         "t": "g" if gorev else "e", "n": notlar, "z": datetime.datetime.now(TR_TZ).isoformat()}
-    set_deger("takvim_bekleyen", json.dumps(v))
+         "t": "g" if gorev else "e", "n": notlar, "z": datetime.datetime.now(TR_TZ).isoformat(), "id": secrets.token_hex(3)}
+    _bekleyen_sakla(v)
     _onay_goster(v)
 
 
@@ -651,14 +660,34 @@ def takvim_bekleyen_duzelt(metin):
             v["g"] = v["g"] or bugun.isoformat()
     if gun is not None:
         v["g"] = gun.isoformat()
-    set_deger("takvim_bekleyen", json.dumps(v))
+    v.setdefault("id", secrets.token_hex(3))
+    _bekleyen_sakla(v)
     _onay_goster(v)
     return True
 
 
-def takvime_ekle_onayla(kabul):
-    ham = get_deger("takvim_bekleyen")
-    set_deger("takvim_bekleyen", "")
+def _bekleyen_al(kimlik):
+    """Onaylanan/reddedilen eklemeyi alıp siler. kimlik yoksa: yalnız kimliksiz (eski sürümden kalan) kayıt."""
+    son = get_deger("takvim_bekleyen")
+    try:
+        son_id = json.loads(son).get("id") if son else None
+    except ValueError:
+        son_id = None
+    if not kimlik:
+        if son_id:
+            return ""
+        set_deger("takvim_bekleyen", "")
+        return son
+    ham = get_deger(f"takvim_b_{kimlik}")
+    if ham:
+        set_deger(f"takvim_b_{kimlik}", "")
+        if son_id == kimlik:
+            set_deger("takvim_bekleyen", "")
+    return ham
+
+
+def takvime_ekle_onayla(kabul, kimlik=""):
+    ham = _bekleyen_al(kimlik)
     if not ham:
         send_message("Bekleyen bir takvim eklemesi yok (zaten işlenmiş olabilir).")
         return

@@ -216,7 +216,6 @@ def _calistir(komut, arg):
     elif komut == "iptal":
         set_deger("slash_bekleyen", "")
         set_deger("yillik_not_bekleyen", "")
-        set_deger("yillik_ekle_bekleyen", "")
         send_message("Tamam, bekleyen komutları temizledim.")
     elif komut == "etkinlik_ekle":
         if arg:

@@ -154,9 +154,10 @@ def process_callback(cq):
         callback_isle(callback_data)
         return
 
-    if callback_data in ("takvimekle_evet", "takvimekle_hayir"):
+    if callback_data.startswith("takvimekle_"):
         from takvim import takvime_ekle_onayla
-        takvime_ekle_onayla(callback_data.endswith("evet"))
+        parcalar = callback_data.split("_")  # takvimekle_<evet|hayir>_<kimlik>
+        takvime_ekle_onayla(parcalar[1] == "evet", parcalar[2] if len(parcalar) > 2 else "")
         return
 
     if callback_data == "fransizca_evet":

@@ -355,6 +355,14 @@
   .hk-ust .yd { flex-shrink:0; }
   .hk-not { font-size:12.5px; color:var(--text-secondary); margin-top:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .hk-ilerleme { margin-top:12px; }
+  .hk-kitap { margin-top:8px; font-size:12px; color:var(--text-secondary); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .kt-liste { margin:0 0 14px; }
+  .kt-satir { display:flex; gap:12px; padding:7px 0; border-bottom:1px solid rgba(127,127,127,.18); font-size:13px; color:var(--text-primary); }
+  .kt-tarih { flex:0 0 64px; color:var(--text-muted); }
+  .kt-ad { flex:1; min-width:0; overflow-wrap:anywhere; }
+  .kt-ad small { display:block; color:var(--text-muted); }
+  .kt-puan { font-weight:600; white-space:nowrap; }
+  .kt-bos { font-size:13px; color:var(--text-muted); }
   .hk-bar { position:relative; }
   .hk-bar .bar-track { overflow:visible; }
   .hk-bar .bar-fill { min-width:0; }
@@ -1585,6 +1593,7 @@
         <div class="hk-ust"><div class="hk-baslik">${esc(h.baslik)}</div><span data-ipucu="${esc(durumIpucu(h))}">${yillikBadge(h.durum)}</span></div>
         ${h.not ? `<div class="hk-not">${esc(h.not)}</div>` : ''}
         ${ilerleme}
+        ${h.kitaplar && h.kitaplar.length ? `<div class="hk-kitap">Son kitap: ${esc(h.kitaplar[h.kitaplar.length - 1].ad)}</div>` : ''}
         <div class="hk-son">${son}<span class="hk-zc">Zaman çizgisi &rsaquo;</span></div>
       </div>`;
     }).join('')}</div></div>` : '<div class="section"><p style="color:var(--text-muted); margin:0;">Bu yıl için hedef yok.</p></div>';
@@ -1649,9 +1658,14 @@
     const ozet = `${h.not ? `<p class="zc-aciklama">${esc(h.not)}</p>` : ''}<div class="zc-ozet">${yillikBadge(h.durum)}
       ${sayisal ? `<span>${ilerlemeYaz(h.mevcut || 0, h.hedef, h.birim)}</span>` : ''}
       ${h.tempo ? `<span>· ${esc(h.tempo.etiket)}</span>` : ''}</div>`;
+    // Notion'dan okunan kitaplar: tablodaki sıranın tersi (en son yazılan üstte)
+    const kitaplar = h.kitaplar ? `<div class="kt-liste">${h.kitaplar.length ? h.kitaplar.slice().reverse().map(k =>
+      `<div class="kt-satir"><span class="kt-tarih">${esc(k.tarih || '—')}</span>
+        <span class="kt-ad">${esc(k.ad)}${k.yazar ? `<small>${esc(k.yazar)}</small>` : ''}</span>
+        <span class="kt-puan">${esc(k.puan)}</span></div>`).join('') : '<div class="kt-bos">Bu yılın tablosunda henüz kitap yok.</div>'}</div>` : '';
     const liste = (h.olaylar || []).length ? olayListesi(h.olaylar, h)
       : '<p style="color:var(--text-muted); margin:0; font-size:13.5px;">Henüz kayıtlı olay yok.</p>';
-    modalAc(h.baslik, ozet + liste);
+    modalAc(h.baslik, ozet + kitaplar + liste);
   }
 
   async function veriyiYukleVeCiz() {

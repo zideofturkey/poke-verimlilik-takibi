@@ -17,6 +17,7 @@ loga YAZILMAZ; yalnızca sayaç/OK.
 import datetime
 import json
 import re
+import secrets
 
 import gspread
 from gspread.utils import rowcol_to_a1
@@ -331,26 +332,20 @@ def hedef_ekle_oner(metin):
         not_ = kalan.pop(0)
         if kalan and sayi_re.match(kalan[0]):
             m = sayi_re.match(kalan[0]); hedef, birim = _sayi(m.group(1)), (m.group(2) or "").strip()
-    onceki = get_deger("yillik_ekle_bekleyen")
-    try:
-        onceki = json.loads(onceki)["b"] if onceki else ""
-    except Exception:  # noqa: BLE001
-        onceki = ""
     v = {"b": baslik, "n": not_[:300], "h": hedef, "u": birim[:20], "z": _simdi().isoformat()}
-    set_deger("yillik_ekle_bekleyen", json.dumps(v))
+    kimlik = secrets.token_hex(3)
+    set_deger(f"yillik_ekle_{kimlik}", json.dumps(v))  # her onay kendi kaydında
     yil = _simdi().year
     metin_o = f"🎯 Yeni yıllık hedef:\n\n{baslik}" + (f"\n📝 {not_}" if not_ else "") \
         + (f"\n🔢 Hedef: {hedef:g} {birim}".rstrip() if hedef is not None else "")
     yillar = [yil] + ([yil + 1] if _simdi().month == 12 else [])
-    butonlar = [[{"text": f"✅ {y} yılına ekle", "callback_data": f"yh_a_{y}"} for y in yillar],
-                [{"text": "❌ Vazgeç", "callback_data": "yh_x"}]]
-    if onceki and onceki != baslik:
-        metin_o += f"\n\n⚠️ Onaylamadığın önceki hedef (“{onceki}”) iptal oldu."
+    butonlar = [[{"text": f"✅ {y} yılına ekle", "callback_data": f"yh_a_{y}_{kimlik}"} for y in yillar],
+                [{"text": "❌ Vazgeç", "callback_data": f"yh_x_{kimlik}"}]]
     send_message(metin_o + "\n\nHangi yıla ekleyeyim?", butonlar)
 
 
-def hedef_ekle_onayli(yil):
-    ham = get_deger("yillik_ekle_bekleyen")
+def hedef_ekle_onayli(yil, kimlik):
+    ham = get_deger(f"yillik_ekle_{kimlik}") if kimlik else ""
     if not ham:
         send_message("Bekleyen bir hedef görünmüyor (süre dolmuş ya da zaten eklenmiş olabilir).")
         return
@@ -361,7 +356,7 @@ def hedef_ekle_onayli(yil):
     except Exception:  # noqa: BLE001
         send_message("Bekleyen hedef süresi dolmuş, /yillik_hedef_ekle ile yeniden dene.")
         return
-    set_deger("yillik_ekle_bekleyen", "")  # çift tıklamada iki kez eklenmesin
+    set_deger(f"yillik_ekle_{kimlik}", "")  # çift tıklamada iki kez eklenmesin
     sira = max([int(_sayi(d.get("Sıra")) or 0) for d in hedefleri_oku(yil, canli=False)] + [0]) + 1
     simdi = _zaman()
     guvenli_append_row(_hedef_ws(), [
@@ -572,9 +567,11 @@ def callback_isle(veri):
         d = durum_ayarla(p[2], KOD[p[3]])
         send_message(_donustur_durum_mesaji(d, KOD[p[3]]) if d else "Hedefi bulamadım.")
         _yilsonu_devam_et()
-    elif islem == "a" and len(p) == 3 and p[2].isdigit():
-        hedef_ekle_onayli(int(p[2]))
+    elif islem == "a" and len(p) >= 3 and p[2].isdigit():
+        hedef_ekle_onayli(int(p[2]), p[3] if len(p) > 3 else "")  # kimliksiz = eski sürüm düğmesi
     elif islem == "x":
+        if len(p) > 2:
+            set_deger(f"yillik_ekle_{p[2]}", "")  # vazgeçilen kayıt sonradan eklenemesin
         send_message("Tamam, dokunmadım.")
     elif islem == "n" and len(p) == 3:
         d = _hedef_bul(p[2])
@@ -952,6 +949,14 @@ def panel_verisi(yil=None, tohum=True):
         ozet[anahtar[d["Durum"]]] += 1
         o = [x for x in olaylar if x["HedefID"] == d["HedefID"]]
         h = {"id": d["HedefID"], "baslik": d["Başlık"], "not": d["Not"], "durum": d["Durum"]}
+        if d.get("Kaynak Ayarı") == "notion_kitap_sayisi":
+            try:
+                from notion_kitap import kitaplar
+                liste = kitaplar(yil)
+                if liste is not None:
+                    h["kitaplar"] = liste
+            except Exception as e:  # noqa: BLE001 - kitap listesi yoksa kart yine çizilir
+                print(f"[yillik] kitap listesi okunamadı: {type(e).__name__}")
         if d["hedef"] is not None:
             h.update({"hedef": d["hedef"], "birim": d.get("Birim", ""), "mevcut": d["mevcut"] or 0,
                       "ilerleme": round(min(1.0, (d["mevcut"] or 0) / d["hedef"]), 3) if d["hedef"] else 0})

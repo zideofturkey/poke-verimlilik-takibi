@@ -161,6 +161,14 @@ const T=ms=>new Promise(r=>setTimeout(r,ms));
  click(w,d.getElementById('yilTumu')); const sel=d.getElementById('yilSec'); sel.value='2026'; sel.dispatchEvent(new w.Event('change'));
  ok('Oradan 2026 seçilebiliyor',d.querySelectorAll('.hedef-kart').length===5&&errs.length===0);
  }
+ // --- Kitap hedefi: Notion'dan gelen liste kartta ve zaman çizgisi penceresinde
+ const kv=mk(); kv.yillikHedefler.hedefler=[{id:'2026-06',baslik:'3 kitap',not:'',durum:'İşleniyor',hedef:3,birim:'kitap',mevcut:2,ilerleme:0.667,olaylar:[],
+   kitaplar:[{ad:'Örnek Kitap A',yazar:'Yazar A',puan:'8',tarih:'3 Mar'},{ad:'Örnek <b>B</b>',yazar:'',puan:'',tarih:''}]}];
+ ({w,d,errs}=await ac(kv,'#yillik'));
+ ok('Kartta son kitap',d.querySelector('.hk-kitap').textContent==='Son kitap: Örnek <b>B</b>');
+ click(w,d.querySelector('.hedef-kart'));
+ ok('Pencerede liste yeniden eskiye, XSS kaçışlı',[...d.querySelectorAll('.kt-ad')].map(x=>x.firstChild.textContent.trim()).join('|')==='Örnek <b>B</b>|Örnek Kitap A'&&!d.querySelector('.kt-ad b')&&errs.length===0);
+ ok('Tarih, puan; tarihsiz "—"',[...d.querySelectorAll('.kt-tarih')].map(x=>x.textContent).join('|')==='—|3 Mar'&&d.querySelectorAll('.kt-puan')[1].textContent==='8');
  // --- Notlar
  const nv=mk(); nv.notlar=[{tur:'hedef',tarih:'2026-12-14',ad:'Hedef <A>',sebep:'Unuttum',metin:'<b>x</b>'},{tur:'gorev',tarih:'2026-12-19',ad:'Görev B',sebep:'',metin:'not'}];
  nv.gunlukGorevGecmisi[0].tarih_iso='2026-12-19'; nv.gunlukGorevGecmisi[0].gorevler=[{metin:'Görev B',durum:'Yapılmadı'},{metin:'Notsuz',durum:'Yapıldı'}];
