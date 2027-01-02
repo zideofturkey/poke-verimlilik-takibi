@@ -950,10 +950,48 @@ def get_aktif_haftalik_rutinler():
     ws = get_haftalik_rutinler_sheet()
     rows = ws.get_all_records()
     return [
-        {"id": r["RutinID"], "isim": r["Isim"]}
+        {"id": r["RutinID"], "isim": r["Isim"], "gun": rutin_gunu(r.get("Gun", ""))}
         for r in rows
         if str(r.get("Aktif", "TRUE")).strip().upper() != "FALSE"
     ]
+
+
+# Belirli güne bağlı haftalık rutinler (HaftalikRutinler > Gun sütunu; boş = haftanın herhangi günü).
+GUN_ADLARI = ["pazartesi", "salı", "çarşamba", "perşembe", "cuma", "cumartesi", "pazar"]
+HAFTALIK_KONTROL_GUNLERI = {2, 6}  # Çarşamba (hafta_ortasi) ve Pazar (pazar): ayrı mesaj gönderilmez
+
+
+def rutin_gunu(metin):
+    """"Cumartesi" -> 5; boş ya da tanınmayan -> None (gün şartı yok)."""
+    ad = str(metin or "").strip().replace("İ", "i").replace("I", "ı").lower()
+    return GUN_ADLARI.index(ad) if ad in GUN_ADLARI else None
+
+
+def vakti_gelmemis_rutinler(rutinler, bugun=None):
+    """Günü bu hafta henüz gelmemiş rutinlerin ID kümesi: bunlar sorulmaz."""
+    gun = (bugun or datetime.datetime.now(TR_TZ).date()).weekday()
+    return {r["id"] for r in rutinler if r.get("gun") is not None and r["gun"] > gun}
+
+
+def bugunun_gunlu_rutinleri():
+    """Günü BUGÜN olan ve hâlâ Bekliyor haftalık rutinler: [(satır no, isim)].
+    Haftanın takip satırı yoksa oluşturur."""
+    bugun = datetime.datetime.now(TR_TZ).date()
+    gunluler = [r for r in get_aktif_haftalik_rutinler() if r["gun"] == bugun.weekday()]
+    if not gunluler:
+        return []
+    ws = get_haftalik_rutin_takip_sheet()
+    hafta = hafta_baslangic_str()
+    rows = ws.get_all_values()
+    mevcut = {row[1] for row in rows[1:] if len(row) >= 2 and row[0] == hafta}
+    eksik = [r for r in gunluler if r["id"] not in mevcut]
+    for r in eksik:
+        guvenli_append_row(ws, [hafta, r["id"], r["isim"], "Bekliyor"])
+    if eksik:
+        rows = ws.get_all_values()
+    idler = {r["id"] for r in gunluler}
+    return [(no, row[2]) for no, row in enumerate(rows[1:], start=2)
+            if len(row) >= 4 and row[0] == hafta and row[1] in idler and row[3] == "Bekliyor"]
 
 
 def get_haftalik_rutin_takip_sheet():

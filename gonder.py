@@ -20,6 +20,7 @@ import random
 import datetime
 from takvim import takvim_kontrol
 from common import (
+    HAFTALIK_KONTROL_GUNLERI, bugunun_gunlu_rutinleri, vakti_gelmemis_rutinler,
     send_message,
     set_bekleyen_soru,
     get_bekleyen_soru,
@@ -217,6 +218,9 @@ def sabah():
     _gecen_hafta_rutin_cevapsizlari_kapat()
     if datetime.datetime.now(TR_TZ).weekday() == 0:  # Pazartesi
         _gecen_hafta_rutin_son_sans_ver()
+    if datetime.datetime.now(TR_TZ).weekday() not in HAFTALIK_KONTROL_GUNLERI:
+        for _, isim in bugunun_gunlu_rutinleri():
+            send_message(f"📖 Bugün “{isim}” günü. Akşam 21:00'de soracağım.")
 
     # Son birkaç günün kaçırılan görevlerine bak (telafi mantığı)
     ws = get_gorevler_sheet()
@@ -273,16 +277,17 @@ def sabah():
         )
 
 
-def rutin_sorulari_gonder(baslik="🔔 Hatırlatma — henüz cevaplamadığın rutinler:"):
+def rutin_sorulari_gonder(baslik="🔔 Hatırlatma — henüz cevaplamadığın rutinler:", ek=()):
     """Sadece BUGÜN için henüz cevaplanmamış rutinleri sorar. Zaten
     cevaplanmışsa (buton basılmış ya da serbest metinle bildirilmişse)
     bir daha sorulmaz - sessiz kalır. Hem akşam kontrolünde hem günün
-    farklı saatlerindeki periyodik hatırlatmalarda kullanılır."""
+    farklı saatlerindeki periyodik hatırlatmalarda kullanılır.
+    ek: aynı mesaja eklenecek günlü haftalık rutinler [(satır no, isim)]."""
     rutinler = get_aktif_rutinler()
     cevaplanan = cevaplanan_rutinler()
     cevaplanmamislar = [r for r in rutinler if r["isim"] not in cevaplanan]
 
-    if not cevaplanmamislar:
+    if not cevaplanmamislar and not ek:
         print("Tüm rutinler bugün için zaten cevaplanmış, hatırlatma gönderilmiyor.")
         return
 
@@ -314,6 +319,13 @@ def rutin_sorulari_gonder(baslik="🔔 Hatırlatma — henüz cevaplamadığın 
                 {"text": f"{i}️⃣ 🔁", "callback_data": f"rutin_{rutin['id']}_{butonlar_icin_bugun}_telafi"}
             )
         buton_satirlari.append(butonlar)
+
+    for i, (satir_no, isim) in enumerate(ek, start=len(satir_metinleri) + 1):
+        satir_metinleri.append(f"{i}. 🗓️ {isim} (bu haftalık)")
+        buton_satirlari.append([
+            {"text": f"{i}️⃣ ✅", "callback_data": f"haftarutin_{satir_no}_evet"},
+            {"text": f"{i}️⃣ ❌", "callback_data": f"haftarutin_{satir_no}_hayir"},
+        ])
 
     mesaj = f"{baslik}\n\n" + "\n".join(satir_metinleri)
     send_message(mesaj, buttons=buton_satirlari)
@@ -349,10 +361,11 @@ def haftalik_rutin_sorulari_gonder():
 
     # Taze durumu tekrar oku (az önce eklenen satırlar dahil)
     rows = ws.get_all_values()
+    erken = vakti_gelmemis_rutinler(rutinler)  # günü gelmemiş olan sorulmaz
     bekleyenler = [
         (i + 1, row[2])  # satır no (1-indexed, header dahil), isim
         for i, row in enumerate(rows[1:], start=1)
-        if row[0] == hafta and row[3] == "Bekliyor"
+        if row[0] == hafta and row[3] == "Bekliyor" and row[1] not in erken
     ]
 
     if not bekleyenler:
@@ -391,8 +404,18 @@ def hatirlat():
 def aksam():
     _sabah_kacti_mi_kontrol_et()
 
-    # 1) Rutinler - sadece bugün henüz cevaplanmamış olanlar sorulur
-    rutin_sorulari_gonder(baslik="🌙 Akşam kontrolü — günlük rutinlerin:")
+    # 1) Rutinler - sadece bugün henüz cevaplanmamış olanlar sorulur. Günlü haftalık rutin:
+    # haftalık kontrol günüyse aynı mesajın içinde, değilse ayrı mesajla.
+    gunluler = bugunun_gunlu_rutinleri()
+    kontrol_gunu = datetime.datetime.now(TR_TZ).weekday() in HAFTALIK_KONTROL_GUNLERI
+    rutin_sorulari_gonder(baslik="🌙 Akşam kontrolü — günlük rutinlerin:", ek=gunluler if kontrol_gunu else ())
+    if gunluler and not kontrol_gunu:
+        send_message(
+            "📖 Bugünün haftalık rutini:\n\n" + "\n".join(f"{i}. {isim}" for i, (_, isim) in enumerate(gunluler, 1)),
+            buttons=[[{"text": f"{i}️⃣ ✅", "callback_data": f"haftarutin_{no}_evet"},
+                      {"text": f"{i}️⃣ ❌", "callback_data": f"haftarutin_{no}_hayir"}]
+                     for i, (no, _) in enumerate(gunluler, 1)],
+        )
 
     # 2) Ad-hoc (sabah tanımlanan) günlük görevler - hepsi TEK mesajda
     ws = get_gorevler_sheet()

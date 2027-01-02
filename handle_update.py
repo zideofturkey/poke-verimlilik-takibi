@@ -58,6 +58,7 @@ def satirlari_ayikla(text):
             maddeler.append(satir)
     return maddeler
 from common import (
+    vakti_gelmemis_rutinler,
     send_message,
     answer_callback,
     callback_satirini_coz,
@@ -858,9 +859,10 @@ def _haftalik_rutin_durumu_cevapla():
     # rutin hatırlatması) ile BİREBİR TUTARLI - zaten cevaplanmış
     # (Yapıldı/Yapılmadı) rutinler mesaja HİÇ GİRMİYOR. Önceki sürüm
     # hepsini (✅/❌ işaretiyle de olsa) listeliyordu.
+    erken = vakti_gelmemis_rutinler(haftalik_rutinler)
     bekleyenler = []  # (satir_no, isim) - sadece 'Bekliyor' durumundakiler
     for i, row in enumerate(rows[1:], start=1):
-        if len(row) < 4 or row[0] != hafta:
+        if len(row) < 4 or row[0] != hafta or row[1] in erken:
             continue
         if row[3] == "Bekliyor":
             bekleyenler.append((i + 1, row[2]))  # +1: header satırı + 1-index
