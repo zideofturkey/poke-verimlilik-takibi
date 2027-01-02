@@ -1360,7 +1360,7 @@
     const b = birim || '';
     return b === '%' ? `${sayiYaz(v)}%` : `${sayiYaz(v)}${b ? ' ' + esc(b) : ''}`;
   }
-  // "118% / 233%" · "1 / 2 ülke" (birim yalnız bir kez)
+  // "90% / 233%" · "1 / 2 ülke" (birim yalnız bir kez)
   function ilerlemeYaz(mevcut, hedef, birim) {
     if (birim === '%') return `${sayiYaz(mevcut)}% / ${sayiYaz(hedef)}%`;
     return `${sayiYaz(mevcut)} / ${sayiYaz(hedef)}${birim ? ' ' + esc(birim) : ''}`;
