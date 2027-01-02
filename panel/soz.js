@@ -77,6 +77,7 @@
   const dar = window.matchMedia ? window.matchMedia('(max-width:640px)') : { matches: false };
   const hepsi = { masaustu: [], telefon: [] };
   let ekran = dar.matches ? 'telefon' : 'masaustu';
+  let vurgulu = -1; // belirginleştirilen yazı; yeniden çizimde (telefonda sık olur) korunur
   let katmanlar = [], secili = -1, duzen = false, yedek = [], gecmis = [], sonKayit = '', onizFont = null;
 
   const tuval = document.createElement('div'); tuval.className = 'soz-tuval';
@@ -117,7 +118,7 @@
     tuval.textContent = '';
     katmanlar.forEach((k, i) => {
       const el = document.createElement('div');
-      el.className = 'soz-katman' + (duzen && i === secili ? ' secili' : '');
+      el.className = 'soz-katman' + (duzen && i === secili ? ' secili' : '') + (!duzen && i === vurgulu ? ' uzerinde' : '');
       el.dataset.i = i; el.lang = 'tr';
       stilVer(el, k);
       tuval.appendChild(el);
@@ -369,7 +370,12 @@
     fontlar() { if (!fontKutu.hidden) return fontKapat(); fontKutu.hidden = false; ara.value = ''; fontlariDoldur(); ara.focus({ preventScroll: true }); },
   };
 
-  firca.addEventListener('click', ac);
+  // Dokunmatikte ilk dokunuş fırçayı yalnız gösterir, ikincisi editörü açar
+  firca.addEventListener('click', e => {
+    if (sonDokunus && e.detail && !firca.classList.contains('gorunur')) { firca.classList.add('gorunur'); return; }
+    firca.classList.remove('gorunur');
+    ac();
+  });
   arac.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b || b.disabled) return;
     const d = b.dataset;
@@ -474,12 +480,28 @@
     }
     return null;
   }
-  function vurgula(el) { tuval.querySelectorAll('.soz-katman').forEach(x => x.classList.toggle('uzerinde', x === el)); }
+  function vurgula(el) {
+    vurgulu = el ? Number(el.dataset.i) : -1;
+    tuval.querySelectorAll('.soz-katman').forEach(x => x.classList.toggle('uzerinde', x === el));
+  }
   hero.addEventListener('pointermove', e => {
     if (duzen || e.pointerType !== 'mouse') return;
     vurgula(e.target.closest('.hero-stat, button, a') ? null : altindaki(e));
   });
-  hero.addEventListener('pointerleave', () => vurgula(null));
+  // dokunmada parmak kalkınca da pointerleave gelir: yalnız fare için geri al
+  hero.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') vurgula(null); });
+
+  // Dokunmatik ekranda üzerine gelme yok: aynı efektler dokunmayla açılıp kapanır
+  let sonDokunus = false;
+  document.addEventListener('pointerdown', e => { sonDokunus = e.pointerType !== 'mouse'; }, true);
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.soz-firca')) firca.classList.remove('gorunur');
+    if (duzen || !sonDokunus) return;
+    const icerde = hero.contains(e.target), kart = icerde && e.target.closest('.hero-stat');
+    hero.querySelectorAll('.hero-stat').forEach(k => k.classList.toggle('dokunuldu', k === kart && !k.classList.contains('dokunuldu')));
+    const yazi = icerde && !kart && !e.target.closest('button, a') ? altindaki(e) : null;
+    vurgula(yazi && Number(yazi.dataset.i) !== vurgulu ? yazi : null);
+  });
 
   // Pencere dar/geniş sınırını geçerse o ekranın düzeni gösterilir (düzenleme sırasında değişmez)
   function ekranSec() {

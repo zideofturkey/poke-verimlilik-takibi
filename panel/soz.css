@@ -4,13 +4,15 @@
 .hero:not(.soz-duzen) .soz-katman.uzerinde { opacity:1 !important; }
 .hero-stat { transition:background-color .5s ease, border-color .5s ease; }
 @media (hover:hover) { .hero:not(.soz-duzen) .hero-stat:hover { background:rgba(255,255,255,.32); border-color:rgba(255,255,255,.45); } }
+.hero:not(.soz-duzen) .hero-stat.dokunuldu { background:rgba(255,255,255,.32); border-color:rgba(255,255,255,.45); }
+.hero { -webkit-tap-highlight-color:transparent; }
 .soz-firca { position:absolute; top:10px; left:12px; z-index:5; width:32px; height:32px; border-radius:10px; border:1px solid rgba(255,255,255,.35);
   background:rgba(255,255,255,.14); color:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer; opacity:0; transition:opacity .15s ease, background .15s ease; }
-.soz-firca:hover, .soz-firca:focus-visible { opacity:1; }
+.soz-firca.gorunur, .soz-firca:focus-visible { opacity:1; }
+@media (hover:hover) { .soz-firca:hover { opacity:1; } }
 .soz-firca::after { content:""; position:absolute; inset:-11px -40px -40px -13px; }
 .soz-firca:hover { background:rgba(255,255,255,.28); }
 .soz-firca svg { width:17px; height:17px; }
-@media (hover:none) { .soz-firca { opacity:.55; } }
 
 /* düzenleme modu: panel öğeleri geri çekilir, sürüklemeyi engellemez */
 .hero.soz-duzen { touch-action:none; cursor:default; }
