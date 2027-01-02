@@ -57,7 +57,7 @@ def ozet_topla():
         sheet = d.get("Kaynak") == "sheet"
         hedefler.append({"i": d["HedefID"], "b": d["Başlık"], "d": d["Durum"],
                          "h": None if sheet else d["hedef"], "m": None if sheet else d["mevcut"],
-                         "u": d.get("Birim", ""), "k": d.get("Kaynak", "")})
+                         "u": d.get("Birim", ""), "k": d.get("Kaynak", "")})  # k: takip kaynağı (formdaki seçim)
     return {"z": bugun.strftime("%H:%M"), "gunluk": gunluk, "haftalik": haftalik, "hedefler": hedefler}
 
 

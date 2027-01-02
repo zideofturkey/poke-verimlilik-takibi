@@ -44,6 +44,14 @@ KONTROL_AYLARI = [2, 4, 6, 8, 10, 12]
 AY_ADLARI = {2: "Şubat", 4: "Nisan", 6: "Haziran", 8: "Ağustos", 10: "Ekim", 12: "Aralık"}
 TEMPO_ESIGI = 10.0  # hedefin yüzdesi olarak ±: Uyumlu
 
+# Takip kaynakları (formdaki "Takip" seçimi): kod -> (Kaynak, Kaynak Ayarı, sabit birim, Tempo Modu, ad)
+KAYNAKLAR = {
+    "elle": ("manuel", "", None, "yok", "Elle"),
+    "portfoy": ("sheet", "portfoy_yil_degisim", "%", "bilesik", "Portföy yıllık değişimi"),
+    "kitap": ("notion", "notion_kitap_sayisi", "kitap", "dogrusal", "Notion'da okunan kitaplar"),
+}
+OTOMATIK = ("sheet", "notion")  # değeri kaynaktan okunan hedefler (+1 ve elle giriş yok)
+
 # Ediz'in 2026 hedefleri (20 Aralık 2026'da kendisi yazdı). Durumlarını sistem kurulunca kendisi işaretler.
 TOHUM_2026 = [
     # başlık, not, hedef, birim, başlangıç, kaynak, kaynak ayarı, tempo
@@ -128,7 +136,7 @@ def tohumla(yil=None):
 
 
 def hedefleri_oku(yil=None, canli=True):
-    """Hedef listesi (sözlükler). canli=True: Kaynak=sheet hedeflerin güncel değerini kaynaktan okur."""
+    """Hedef listesi (sözlükler). canli=True: otomatik kaynaklı hedeflerin güncel değerini kaynaktan okur."""
     yil = yil or _simdi().year
     ws = _hedef_ws()
     tum = ws.get_all_values()
@@ -148,7 +156,7 @@ def hedefleri_oku(yil=None, canli=True):
     sonuc.sort(key=lambda d: int(_sayi(d.get("Sıra")) or 0))
     if canli:
         for d in sonuc:
-            if d.get("Kaynak") == "sheet":
+            if d.get("Kaynak") in OTOMATIK:
                 v = _kaynak_degeri(d, yil)
                 if v is not None:
                     d["mevcut"] = v
@@ -170,10 +178,15 @@ def _kaynak_sakla(ws, basl, d, v):
 
 
 def _kaynak_degeri(d, yil):
-    """Portföy yıllık değişimi (yüzde puan) - D29; yalnızca E29 aynı yılı gösteriyorsa. Hata -> None."""
-    if d.get("Kaynak Ayarı") != "portfoy_yil_degisim":
+    """Kaynağın o yıla ait güncel değeri; bilinmeyen kaynak ya da hata -> None.
+    Portföy: yıllık değişim (yüzde puan, D29; yalnızca E29 aynı yılı gösteriyorsa). Kitap: Notion tablosu."""
+    ayar = d.get("Kaynak Ayarı")
+    if ayar not in ("portfoy_yil_degisim", "notion_kitap_sayisi"):
         return None
     try:
+        if ayar == "notion_kitap_sayisi":
+            from notion_kitap import kitap_sayisi
+            return kitap_sayisi(yil)
         from google.oauth2.service_account import Credentials
         from common import CREDENTIALS_FILE, SCOPES
         istemci = gspread.authorize(Credentials.from_service_account_file(CREDENTIALS_FILE, scopes=SCOPES))
@@ -318,6 +331,11 @@ def hedef_ekle_oner(metin):
         not_ = kalan.pop(0)
         if kalan and sayi_re.match(kalan[0]):
             m = sayi_re.match(kalan[0]); hedef, birim = _sayi(m.group(1)), (m.group(2) or "").strip()
+    onceki = get_deger("yillik_ekle_bekleyen")
+    try:
+        onceki = json.loads(onceki)["b"] if onceki else ""
+    except Exception:  # noqa: BLE001
+        onceki = ""
     v = {"b": baslik, "n": not_[:300], "h": hedef, "u": birim[:20], "z": _simdi().isoformat()}
     set_deger("yillik_ekle_bekleyen", json.dumps(v))
     yil = _simdi().year
@@ -326,6 +344,8 @@ def hedef_ekle_oner(metin):
     yillar = [yil] + ([yil + 1] if _simdi().month == 12 else [])
     butonlar = [[{"text": f"✅ {y} yılına ekle", "callback_data": f"yh_a_{y}"} for y in yillar],
                 [{"text": "❌ Vazgeç", "callback_data": "yh_x"}]]
+    if onceki and onceki != baslik:
+        metin_o += f"\n\n⚠️ Onaylamadığın önceki hedef (“{onceki}”) iptal oldu."
     send_message(metin_o + "\n\nHangi yıla ekleyeyim?", butonlar)
 
 
@@ -348,7 +368,78 @@ def hedef_ekle_onayli(yil):
         f"{yil}-{sira:02d}", yil, sira, v["b"], v["n"], "Bekliyor",
         "" if v["h"] is None else v["h"], v["u"], "" if v["h"] is None else 0, "" if v["h"] is None else 0,
         "manuel", "", "yok", simdi, simdi, ""])
-    send_message(f"🎯 Eklendi ({yil}): {v['b']}")
+    from komutlar import _form_butonu
+    send_message(f"🎯 Eklendi ({yil}): {v['b']}\n\nElle takip ediliyor. Otomatik kaynağa bağlamak için:",
+                 _form_butonu("yonet", "📱 Takip kaynağını seç"))
+
+
+def hedef_kur(v):
+    """Mini App formundan hedef ekler. Formda "Gönder" açık bir karardır: ikinci onay istenmez."""
+    simdi_dt = _simdi()
+    izinli = [simdi_dt.year] + ([simdi_dt.year + 1] if simdi_dt.month == 12 else [])
+    yil = int(_sayi(v.get("yil")) or simdi_dt.year)
+    baslik = str(v.get("baslik") or "").strip()[:100]
+    kod = v.get("kaynak") or "elle"
+    hedef = _sayi(v.get("sayi"))
+    if yil not in izinli or not baslik or kod not in KAYNAKLAR:
+        send_message("⚠️ Hedef eklenemedi: form alanları geçersiz. Formu kapatıp tekrar açar mısın?")
+        return
+    kaynak, ayar, sabit_birim, tempo_modu, ad = KAYNAKLAR[kod]
+    if kaynak in OTOMATIK and not hedef:
+        send_message(f"⚠️ Hedef eklenemedi: “{ad}” takibi için sayısal hedef gerekli.")
+        return
+    mevcutlar = hedefleri_oku(yil, canli=False)
+    if any(d["Başlık"].strip().lower() == baslik.lower() for d in mevcutlar):
+        send_message(f"⚠️ {yil} için “{baslik}” zaten var; ikinci kez eklemedim.")
+        return
+    sira = max([int(_sayi(d.get("Sıra")) or 0) for d in mevcutlar] + [0]) + 1
+    birim = sabit_birim or str(v.get("birim") or "").strip()[:20]
+    deger = _kaynak_degeri({"Kaynak Ayarı": ayar}, yil) if kaynak in OTOMATIK else None
+    zaman = _zaman()
+    guvenli_append_row(_hedef_ws(), [
+        f"{yil}-{sira:02d}", yil, sira, baslik, str(v.get("aciklama") or "").strip()[:300], "Bekliyor",
+        "" if hedef is None else hedef, birim if hedef is not None else "",
+        "" if hedef is None else 0, "" if hedef is None else (deger or 0),
+        kaynak, ayar, tempo_modu, zaman, zaman, ""])
+    metin = f"🎯 Eklendi ({yil}): {baslik}"
+    if hedef is not None:
+        metin += f"\n🔢 Hedef: {hedef:g} {birim}".rstrip()
+    metin += f"\n🔗 Takip: {ad}" + _deger_notu(kaynak, deger, birim)
+    send_message(metin)
+
+
+def _deger_notu(kaynak, deger, birim):
+    if kaynak not in OTOMATIK:
+        return ""
+    if deger is None:
+        return " (değer şu an okunamadı; sonraki güncellemede gelecek)"
+    return f" (şu an {deger:g} {birim})"
+
+
+def kaynak_ayarla(hedef_id, kod, sayi=None, kanal="telegram"):
+    """Mevcut hedefin takip kaynağını değiştirir. Döner: (hedef | None, açıklama satırı)."""
+    d = _hedef_bul(hedef_id)
+    if not d or kod not in KAYNAKLAR:
+        return None, "kaynak değiştirilemedi"
+    kaynak, ayar, sabit_birim, tempo_modu, ad = KAYNAKLAR[kod]
+    hedef = _sayi(sayi) or d["hedef"]
+    if kaynak in OTOMATIK and not hedef:
+        return d, f"“{ad}” için sayısal hedef yaz"
+    alan = {"Kaynak": kaynak, "Kaynak Ayarı": ayar, "Tempo Modu": tempo_modu}
+    if hedef is not None:
+        alan["Hedef Değer"] = hedef
+    birim = sabit_birim or d.get("Birim", "")
+    deger = None
+    if kaynak not in OTOMATIK and d.get("Kaynak") in OTOMATIK:
+        alan["Mevcut Değer"] = d["mevcut"] = 0  # otomatik değer elle takibe taşınmaz
+    if kaynak in OTOMATIK:
+        deger = _kaynak_degeri({"Kaynak Ayarı": ayar}, int(_sayi(d["Yıl"])))
+        alan.update({"Birim": birim, "Başlangıç Değeri": 0, "Mevcut Değer": deger or 0})
+    _guncelle(d, **alan)
+    d.update({"Kaynak": kaynak, "Kaynak Ayarı": ayar, "Tempo Modu": tempo_modu, "Birim": birim,
+              "hedef": hedef, "mevcut": deger if kaynak in OTOMATIK else d["mevcut"]})
+    _olay_yaz(d, "deger", f"Takip kaynağı: {ad}", kanal)
+    return d, f"takip → {ad}" + _deger_notu(kaynak, deger, birim)
 
 
 def olaylari_oku(hedef_id=None):

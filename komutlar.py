@@ -53,7 +53,8 @@ def _satirlari_al(arg):
 
 
 def _hedef_islem(arg):
-    """Form çıktısı: satır başına `<HedefID>|durum|<Durum>` / `|ilerlet|<n>` / `|not|<metin>`.
+    """Form çıktısı: satır başına `<HedefID>|durum|<Durum>` / `|ilerlet|<n>` / `|not|<metin>` /
+    `|kaynak|<kod>[:<sayısal hedef>]`.
     Form seçimi açık bir karardır, ek onay istenmez; sonuç tek özet mesajıdır."""
     import yillik
     islemler = {}
@@ -68,9 +69,14 @@ def _hedef_islem(arg):
     cikti = []
     for hid, liste in islemler.items():
         baslik = hid
-        for tur, deger in sorted(liste, key=lambda x: {"ilerlet": 0, "not": 1, "durum": 2}.get(x[0], 3)):
+        for tur, deger in sorted(liste, key=lambda x: {"kaynak": 0, "ilerlet": 1, "not": 2, "durum": 3}.get(x[0], 4)):
             try:
-                if tur == "ilerlet":
+                if tur == "kaynak":
+                    kod, _, sayi = deger.partition(":")
+                    d, aciklama = yillik.kaynak_ayarla(hid, kod, sayi)
+                    baslik = d["Başlık"] if d else hid
+                    cikti.append(f"• {baslik}: {aciklama}")
+                elif tur == "ilerlet":
                     d = yillik.ilerlet(hid, adet=min(int(deger), 12))
                     if d:
                         baslik = d["Başlık"]
@@ -247,6 +253,13 @@ def _calistir(komut, arg):
         _gecmis_kalanlar()
     elif komut == "haftalik_durum":
         _ho()._haftalik_hedef_durumu_cevapla()
+    elif komut == "hedef_form":
+        try:
+            veri = json.loads(arg)
+        except ValueError:
+            send_message("⚠️ Hedef formu okunamadı, tekrar dener misin?")
+            return
+        yillik.hedef_kur(veri)
     elif komut == "hedef_islem":
         _hedef_islem(arg)
     elif komut == "notlar":

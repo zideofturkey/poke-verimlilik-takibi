@@ -48,6 +48,7 @@ jobs:
       - name: Callback'i işle
         id: isle
         env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
           CHAT_ID: ${{ secrets.CHAT_ID }}
           SHEET_ID: ${{ secrets.SHEET_ID }}
